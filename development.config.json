@@ -1,0 +1,20 @@
+{
+    "database": {
+        "client": "postgresql",
+        "name": "momokado_dev",
+        "user": "momokado",
+        "password": "momokado",
+        "pool": {
+            "min": 2,
+            "max": 10
+        },
+        "migrations": {
+            "tableName": "knex_migrations",
+            "directory": "./src/shared/infrastructure/database/migrations"
+        },
+        "seeds": {
+            "directory": "./src/shared/infrastructure/database/seeds"
+        },
+        "debug": true
+    }
+}

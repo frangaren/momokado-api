@@ -1,0 +1,20 @@
+{
+    "reporters": ["default", "github-actions"],
+    "moduleFileExtensions": ["js", "json", "ts"],
+    "rootDir": ".",
+    "moduleDirectories": ["node_modules", "../src"],
+    "testRegex": ".*\\.e2e-spec\\.ts$",
+    "transform": {
+        "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "collectCoverageFrom": ["**/*.(t|j)s"],
+    "coveragePathIgnorePatterns": [
+        "^<rootDir>/main\\.ts$",
+        "^<rootDir>/app\\.ts$",
+        "\\.module\\.ts$",
+        "\\.configuration\\.ts$"
+    ],
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node",
+    "restoreMocks": true
+}
