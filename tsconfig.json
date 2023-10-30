@@ -34,19 +34,23 @@
         "jsx": "preserve",
         "jsxImportSource": "solid-js",
         "outDir": "./dist",
-        "baseUrl": "./src",
+        "baseUrl": ".",
         "lib": ["ESNext"],
-        "rootDirs": ["./src", "./test"]
+        "rootDirs": ["src", "test"],
+        "paths": {
+            "@momokado/*": ["src/*"],
+            "@test/*": ["test/*"]
+        }
     },
     "include": [
-        "src/*.ts",
-        "src/*.js",
-        "src/*.tsx",
-        "src/*.jsx",
-        "test/*.ts",
-        "test/*.js",
-        "test/*.tsx",
-        "test/*.jsx",
+        "src/**/*.ts",
+        "src/**/*.js",
+        "src/**/*.tsx",
+        "src/**/*.jsx",
+        "test/**/*.ts",
+        "test/**/*.js",
+        "test/**/*.tsx",
+        "test/**/*.jsx",
         "*.d.ts"
     ],
     "exclude": ["coverage", "dist"]
