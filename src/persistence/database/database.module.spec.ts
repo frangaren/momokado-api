@@ -1,3 +1,4 @@
+import { DatabaseConfiguration } from '@momokado/configuration/dtos/database/database-configuration.dto';
 import { ConfigurationService } from '@momokado/configuration/services/configuration.service';
 import { DatabaseConnection } from '@momokado/persistence/database/database-connection';
 import { createDatabaseConnection } from '@momokado/persistence/database/database-connection.factory';
@@ -16,6 +17,7 @@ describe('DatabaseModule', () => {
             typeof createDatabaseConnection
         >;
 
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     const connectionDestroyMock = CONNECTION.destroy as jest.MockedFn<
         typeof CONNECTION.destroy
     >;
@@ -26,23 +28,13 @@ describe('DatabaseModule', () => {
     });
 
     afterEach(() => {
+        connectionDestroyMock.mockRestore();
+
         jest.restoreAllMocks();
     });
 
     it('should export `DatabaseConnection`', async () => {
-        const module = await Test.createTestingModule({
-            imports: [DatabaseModule],
-            providers: [
-                {
-                    provide: 'mock-provider',
-                    useFactory: (connection: DatabaseConnection) => {
-                        expect(connection).toBe(CONNECTION);
-                    },
-                    inject: [DatabaseConnection],
-                },
-            ],
-        }).compile();
-        await module.close();
+        await expect(DatabaseModule).toExport(DatabaseConnection, CONNECTION);
     });
 
     it('should call `createDatabaseConnection`', async () => {
@@ -52,7 +44,8 @@ describe('DatabaseModule', () => {
 
         const configService =
             module.get<ConfigurationService>(ConfigurationService);
-        const databaseConfig = configService.get('database');
+        const databaseConfig =
+            configService.get<DatabaseConfiguration>('database');
 
         expect(createDatabaseConnectionMock).toBeCalledWith(databaseConfig);
 
@@ -65,6 +58,7 @@ describe('DatabaseModule', () => {
         }).compile();
         await module.close();
 
+        // eslint-disable-next-line @typescript-eslint/unbound-method
         expect(CONNECTION.destroy).toBeCalledTimes(1);
     });
 });

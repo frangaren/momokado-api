@@ -83,7 +83,7 @@ describe('Configuration', () => {
         });
     });
 
-    it('should validate if every condition is meet', () => {
+    it('should validate if every condition is met', () => {
         expect(() => validate(config)).not.toThrow();
     });
 });

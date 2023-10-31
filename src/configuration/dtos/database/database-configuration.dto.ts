@@ -60,7 +60,7 @@ export class DatabaseConfiguration {
         allow_wildcard: false,
     })
     @IsOptional()
-    public readonly host = 'localhost';
+    public readonly host: string = 'localhost';
 
     /**
      * Port for the database.
@@ -69,7 +69,7 @@ export class DatabaseConfiguration {
     @Min(0)
     @Max(65_535)
     @IsOptional()
-    public readonly port = 5432;
+    public readonly port: number = 5432;
 
     /**
      * Database pool settings.

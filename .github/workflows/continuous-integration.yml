@@ -3,7 +3,6 @@ run-name: Continuous integration
 
 on:
     push:
-        branches: 'dev'
     pull_request:
     workflow_dispatch:
 

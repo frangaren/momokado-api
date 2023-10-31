@@ -32,7 +32,7 @@ export class DatabaseModule implements OnModuleDestroy {
     /**
      * Performs database connection disposal on destroy.
      */
-    public async onModuleDestroy() {
+    public async onModuleDestroy(): Promise<void> {
         await this.connection.destroy();
     }
 }

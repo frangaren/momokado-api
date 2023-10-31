@@ -5,9 +5,10 @@ import { Client as PostgreSqlClient } from 'pg';
 
 export default async function setup(): Promise<void> {
     const config = loadConfiguration();
+    const databaseConfig = config['database'] as Record<string, unknown>;
 
     const client = await createPostgreSqlClient(config);
-    const databaseName = config.database.name;
+    const databaseName = databaseConfig['name'] as string;
     await dropDatabase(client, databaseName);
     await createDatabase(client, databaseName);
     await client.end();
@@ -15,12 +16,14 @@ export default async function setup(): Promise<void> {
     const database = createKnexClient(config);
     await database.migrate.latest();
     await database.seed.run();
-    await new Promise(resolve => database.destroy(resolve));
+    await new Promise(resolve => {
+        database.destroy(resolve);
+    });
 }
 
 const CONFIG_FILE_SUFFIX = '.config.json';
 
-function loadConfiguration(): any {
+function loadConfiguration(): Record<string, unknown> {
     const environment = (
         process.env['NODE_ENV'] ?? 'development'
     ).toLowerCase();
@@ -30,41 +33,46 @@ function loadConfiguration(): any {
 
     const configBuffer = readFileSync(configPath, 'utf8');
     const configString = configBuffer.toString();
-    const config = JSON.parse(configString) as object;
+    const config = JSON.parse(configString) as Record<string, unknown>;
 
     return config;
 }
 
-function createKnexClient(config: any): Knex {
+function createKnexClient(config: Record<string, unknown>): Knex {
+    const poolConfig = config['pool'] as Record<string, unknown>;
+    const migrationsConfig = config['migrations'] as Record<string, unknown>;
+    const seedsConfig = config['seeds'] as Record<string, unknown>;
     return knex({
-        client: config.database.client,
-        debug: config.database.debug,
+        client: config['client'] as string,
+        debug: config['debug'] as boolean,
         connection: {
-            user: config.database.user,
-            database: config.database.name,
-            password: config.database.password,
-            port: config.database.port,
-            host: config.database.host,
+            user: config['user'] as string,
+            database: config['name'] as string,
+            password: config['password'] as string,
+            port: config['port'] as number,
+            host: config['host'] as string,
         },
         pool: {
-            min: config.database.pool.min,
-            max: config.database.pool.max,
+            min: poolConfig['min'] as number,
+            max: poolConfig['max'] as number,
         },
         migrations: {
-            tableName: config.database.migrations.tableName,
-            directory: config.database.migrations.directory,
+            tableName: migrationsConfig['tableName'] as string,
+            directory: migrationsConfig['directory'] as string,
         },
         seeds: {
-            directory: config.database.seeds.directory,
+            directory: seedsConfig['directory'] as string,
         },
     });
 }
 
-async function createPostgreSqlClient(config: any): Promise<PostgreSqlClient> {
-    const user = config.database.user;
-    const password = config.database.password;
-    const host = config.database.host;
-    const port = config.database.port;
+async function createPostgreSqlClient(
+    config: Record<string, unknown>,
+): Promise<PostgreSqlClient> {
+    const user = config['user'] as string;
+    const password = config['password'] as string;
+    const port = config['port'] as number;
+    const host = config['host'] as string;
     const client = new PostgreSqlClient({
         user: user,
         database: 'postgres',

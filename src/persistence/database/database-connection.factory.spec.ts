@@ -29,7 +29,9 @@ describe('createDatabaseConnection(config)', () => {
         },
     } as unknown as DatabaseConfiguration;
 
-    const KNEX_RETURN_VALUE: Knex = Symbol('knex return') as unknown as Knex;
+    const KNEX_RETURN_VALUE: Knex<object, unknown> = Symbol(
+        'knex return',
+    ) as unknown as Knex<object, unknown>;
 
     const knexMock = knex as jest.MockedFn<typeof knex>;
 

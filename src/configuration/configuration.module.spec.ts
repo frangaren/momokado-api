@@ -28,40 +28,14 @@ describe('ConfigurationModule', () => {
     });
 
     it('should export `ConfigurationService`', async () => {
-        const module = await Test.createTestingModule({
-            imports: [ConfigurationModule],
-            providers: [
-                {
-                    provide: 'mock-provider',
-                    useFactory: (
-                        configurationService: ConfigurationService,
-                    ) => {
-                        expect(configurationService).toBeDefined();
-                    },
-                    inject: [ConfigurationService],
-                },
-            ],
-        }).compile();
-        await module.close();
+        await expect(ConfigurationModule).toExport(ConfigurationService);
     });
 
     describe('ConfigurationModule.forRoot()', () => {
         it('should export `ConfigurationService`', async () => {
-            const module = await Test.createTestingModule({
-                imports: [ConfigurationModule.forRoot()],
-                providers: [
-                    {
-                        provide: 'mock-provider',
-                        useFactory: (
-                            configurationService: ConfigurationService,
-                        ) => {
-                            expect(configurationService).toBeDefined();
-                        },
-                        inject: [ConfigurationService],
-                    },
-                ],
-            }).compile();
-            module.close();
+            await expect(ConfigurationModule.forRoot()).toExport(
+                ConfigurationService,
+            );
         });
 
         it('should call `loadConfiguration`', async () => {
@@ -82,7 +56,7 @@ describe('ConfigurationModule', () => {
             const configurationService =
                 module.get<ConfigurationService>(ConfigurationService);
             for (const [key, expectedValue] of Object.entries(CONFIG)) {
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-explicit-any
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
                 const value = configurationService.get<string>(key as any);
                 expect(value).toBe(expectedValue);
             }

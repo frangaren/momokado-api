@@ -9,7 +9,7 @@ async function bootstrap(): Promise<void> {
     const app = await createApp();
 
     const configService = app.get<ConfigurationService>(ConfigurationService);
-    const port = configService.get('port');
+    const port = configService.get<number>('port');
 
     await app.listen(port);
 }

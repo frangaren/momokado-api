@@ -32,5 +32,5 @@ export function createDatabaseConnection(
             directory: config.seeds.directory,
         },
     });
-    return connection;
+    return connection as DatabaseConnection;
 }

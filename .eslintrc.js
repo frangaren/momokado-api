@@ -16,10 +16,7 @@ module.exports = {
         node: true,
         jest: true,
     },
-    ignorePatterns: [
-        '.eslintrc.js',
-        'knexfile.ts',
-    ],
+    ignorePatterns: ['.eslintrc.js', 'knexfile.ts'],
     rules: {
         '@typescript-eslint/explicit-function-return-type': [
             'error',
@@ -51,5 +48,8 @@ module.exports = {
             },
         ],
         '@typescript-eslint/no-non-null-assertion': 'off',
+        '@typescript-eslint/no-explicit-any': 'off',
+        '@typescript-eslint/no-unsafe-assignment': 'warn',
+        '@typescript-eslint/no-unsafe-argument': 'warn',
     },
 };
