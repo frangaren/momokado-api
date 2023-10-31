@@ -6,8 +6,8 @@ import { UseCaseResponse } from '@momokado/domain-driven-design/application/use-
  * An use case.
  */
 export abstract class AbstractUseCase<
-    I extends UseCaseRequest | undefined = undefined,
-    O extends UseCaseResponse = never,
+    I extends UseCaseRequest | void = any,
+    O extends UseCaseResponse = any,
 > implements UseCase<I, O>
 {
     /**
@@ -15,7 +15,5 @@ export abstract class AbstractUseCase<
      * @param request The execution request.
      * @returns The response of the execution.
      */
-    public abstract execute(
-        ...args: I extends UseCaseRequest ? [I] : []
-    ): Promise<O>;
+    public abstract execute(request: I): Promise<O>;
 }

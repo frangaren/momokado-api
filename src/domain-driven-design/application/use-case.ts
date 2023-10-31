@@ -7,7 +7,7 @@ import { TypeOf } from '@momokado/util/types/type-of';
  * An use case.
  */
 export interface UseCase<
-    in I extends UseCaseRequest | undefined = any,
+    in I extends UseCaseRequest | void = any,
     out O extends UseCaseResponse = any,
 > {
     /**

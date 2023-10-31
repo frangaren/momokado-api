@@ -64,7 +64,7 @@ export class TupleMap<in out K extends [unknown, ...unknown[]], in out V> {
      * @returns The value for {@link key} or `undefined`.
      */
     public get(key: K): V | undefined {
-        const index = this.indexer.find(key);
+        const index = this.indexer.get(key);
         if (index === undefined) {
             return undefined;
         }
@@ -235,38 +235,12 @@ class Indexer<T extends [unknown, ...unknown[]]> {
     }
 
     /**
-     * Iterates over the entries in the indexer.
-     * @param callbackfn A callback to be called for each entry.
-     * @param thisArg The `this` value to use in the callback.
-     */
-    public forEach(
-        callbackfn: (value: T, index: Index, indexer: Indexer<T>) => void,
-        thisArg?: unknown,
-    ): void {
-        if (thisArg !== undefined) {
-            callbackfn = callbackfn.bind(thisArg);
-        }
-        for (const [index, value] of this.entries()) {
-            callbackfn(value, index, this);
-        }
-    }
-
-    /**
      * Checks the existence of {@link value} in the indexer.
      * @param value A value.
      * @returns `true` if it exists in the indexer, `false` otherwise.
      */
     public has(value: T): boolean {
-        return this.find(value) !== undefined;
-    }
-
-    /**
-     * Gets the value for {@link index}.
-     * @param index An index.
-     * @returns The value for {@link index}.
-     */
-    public get(index: Index): T | undefined {
-        return this._values.get(index);
+        return this.get(value) !== undefined;
     }
 
     /**
@@ -274,7 +248,7 @@ class Indexer<T extends [unknown, ...unknown[]]> {
      * @param value A value.
      * @returns The index for {@link value} or `undefined`.
      */
-    public find(value: T): Index | undefined {
+    public get(value: T): Index | undefined {
         let map: Map<unknown, unknown> | undefined = this._indices;
         for (let i = 0; i < value.length - 1; i++) {
             const valuePart = value[i];
@@ -293,14 +267,6 @@ class Indexer<T extends [unknown, ...unknown[]]> {
      */
     public entries(): IterableIterator<[Index, T]> {
         return this._values.entries();
-    }
-
-    /**
-     * Creates an iterable iterator of indices in the indexer.
-     * @returns An iterable iterator of indices in the indexer.
-     */
-    public indices(): IterableIterator<Index> {
-        return this._indices.values();
     }
 
     /**
