@@ -1,6 +1,6 @@
 import { createInjectionToken } from '@momokado/util/nestjs/tokens/injection-token.factory';
 
-describe('createToken(description)', () => {
+describe('createInjectionToken(description)', () => {
     it('should return an unique symbol', () => {
         const tokenA = createInjectionToken('Token A');
         const tokenB = createInjectionToken('Token B');

@@ -1,7 +1,7 @@
-import { DatabaseConnection } from '@momokado/persistence/database/database-connection';
+import { DATABASE_CONNECTION_TOKEN } from '@momokado/persistence/database/database-connection';
 
-describe('DatabaseConnection', () => {
+describe('DATABASE_CONNECTION_TOKEN', () => {
     it('should be defined', () => {
-        expect(DatabaseConnection).toBeDefined();
+        expect(DATABASE_CONNECTION_TOKEN).toBeDefined();
     });
 });

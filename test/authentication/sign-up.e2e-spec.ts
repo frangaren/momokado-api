@@ -1,7 +1,10 @@
 import { configureApp } from '@momokado/app';
 import { AppModule } from '@momokado/app.module';
-import { SignUpResponse } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up-response.dto';
-import { DatabaseConnection } from '@momokado/persistence/database/database-connection';
+import { SignUpResponse } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up.response';
+import {
+    DATABASE_CONNECTION_TOKEN,
+    DatabaseConnection,
+} from '@momokado/persistence/database/database-connection';
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
@@ -15,7 +18,7 @@ describe('POST /api/1/authentication/accounts', () => {
             imports: [AppModule],
         }).compile();
 
-        database = module.get<DatabaseConnection>(DatabaseConnection);
+        database = module.get<DatabaseConnection>(DATABASE_CONNECTION_TOKEN);
 
         app = module.createNestApplication();
         configureApp(app);

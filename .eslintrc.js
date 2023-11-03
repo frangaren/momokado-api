@@ -28,7 +28,7 @@ module.exports = {
             },
         ],
         '@typescript-eslint/no-extraneous-class': [
-            'error',
+            'warn',
             { allowWithDecorator: true },
         ],
         '@typescript-eslint/explicit-member-accessibility': 'error',
@@ -52,5 +52,7 @@ module.exports = {
         '@typescript-eslint/no-unsafe-assignment': 'warn',
         '@typescript-eslint/no-unsafe-argument': 'warn',
         '@typescript-eslint/no-invalid-void-type': 'off',
+        '@typescript-eslint/no-empty-interface': 'warn',
+        '@typescript-eslint/no-empty-function': 'warn',
     },
 };

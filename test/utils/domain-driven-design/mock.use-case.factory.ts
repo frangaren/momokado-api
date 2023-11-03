@@ -1,4 +1,4 @@
-import { UseCase } from '@momokado/domain-driven-design/application/use-case';
+import { UseCase } from '@momokado/domain-driven-design/application/use-case/use-case.supertype';
 
 /**
  * Creates a mock use case.

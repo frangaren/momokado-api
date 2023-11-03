@@ -1,7 +1,7 @@
-import { ConfigurationService } from '@momokado/configuration/services/configuration.service';
+import { CONFIGURATION_SERVICE_TOKEN } from '@momokado/configuration/services/configuration.service';
 
-describe('ConfigurationService', () => {
+describe('CONFIGURATION_SERVICE_TOKEN', () => {
     it('should be defined', () => {
-        expect(ConfigurationService).toBeDefined();
+        expect(CONFIGURATION_SERVICE_TOKEN).toBeDefined();
     });
 });

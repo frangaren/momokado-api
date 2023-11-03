@@ -1,16 +1,14 @@
 import { configureApp } from '@momokado/app';
-import { SignUpRequest } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up-request.dto';
-import { SignUpResponse } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up-response.dto';
+import { SignUpResponse } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up.response';
 import { SignUpController } from '@momokado/authentication/use-cases/sign-up/sign-up.controller';
-import { UseCase } from '@momokado/domain-driven-design/application/use-case';
+import { SignUp } from '@momokado/authentication/use-cases/sign-up/sign-up.use-case';
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { createMockUseCase } from '@test/utils/domain-driven-design/mock-use-case.factory';
+import { createMockUseCase } from '@test/utils/domain-driven-design/mock.use-case.factory';
 import request from 'supertest';
 
 describe('SignUpController', () => {
-    const signUpMock =
-        createMockUseCase<UseCase<SignUpRequest, SignUpResponse>>();
+    const signUpMock = createMockUseCase<SignUp>();
 
     let app: INestApplication;
 
@@ -23,7 +21,7 @@ describe('SignUpController', () => {
             controllers: [SignUpController],
             providers: [
                 {
-                    provide: UseCase(SignUpRequest, SignUpResponse),
+                    provide: SignUp,
                     useValue: signUpMock,
                 },
             ],

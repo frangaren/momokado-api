@@ -17,14 +17,21 @@ const toExport: MatcherFunction<
         promise: this.promise,
     };
 
-    const module = await Test.createTestingModule({
-        imports: [receivedModule as any],
-    }).compile();
+    let receivedValue: unknown = undefined;
+    try {
+        const module = await Test.createTestingModule({
+            imports: [receivedModule as any],
+            providers: [
+                {
+                    provide: Symbol('expect.toExport'),
+                    useFactory: value => (receivedValue = value as unknown),
+                    inject: [expectedToken as any],
+                },
+            ],
+        }).compile();
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument
-    const receivedValue = module.get(expectedToken as any);
-
-    await module.close();
+        await module.close();
+    } catch {}
 
     const isProvided = receivedValue !== undefined;
     const isValue =

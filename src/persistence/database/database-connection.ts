@@ -1,3 +1,4 @@
+import { createInjectionToken } from '@momokado/util/nestjs/tokens/injection-token.factory';
 import knex from 'knex';
 
 /**
@@ -8,4 +9,8 @@ export type DatabaseConnection<
     TResult = unknown[],
 > = knex.Knex<TRecord, TResult>;
 
-export const DatabaseConnection = Symbol('DatabaseConnection');
+/**
+ * The token for the {@link DatabaseConnection}.
+ */
+export const DATABASE_CONNECTION_TOKEN =
+    createInjectionToken('DatabaseConnection');

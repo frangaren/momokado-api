@@ -1,5 +1,5 @@
 import { loadConfiguration } from '@momokado/configuration/load-configuration';
-import { ConfigurationService } from '@momokado/configuration/services/configuration.service';
+import { CONFIGURATION_SERVICE_TOKEN } from '@momokado/configuration/services/configuration.service';
 import { DynamicModule, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 
@@ -10,11 +10,11 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     imports: [ConfigModule],
     providers: [
         {
-            provide: ConfigurationService,
+            provide: CONFIGURATION_SERVICE_TOKEN,
             useExisting: ConfigService,
         },
     ],
-    exports: [ConfigurationService],
+    exports: [CONFIGURATION_SERVICE_TOKEN],
 })
 export class ConfigurationModule {
     /**
@@ -36,11 +36,11 @@ export class ConfigurationModule {
             ],
             providers: [
                 {
-                    provide: ConfigurationService,
+                    provide: CONFIGURATION_SERVICE_TOKEN,
                     useExisting: ConfigService,
                 },
             ],
-            exports: [ConfigurationService],
+            exports: [CONFIGURATION_SERVICE_TOKEN],
         };
     }
 }

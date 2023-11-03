@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-dynamic-delete */
-import { SignUpRequest } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up-request.dto';
+import { SignUpRequest } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up.request';
 import { validateSyncDto } from '@test/utils/dto';
 import clone from 'just-clone';
 

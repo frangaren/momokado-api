@@ -1,6 +1,12 @@
 import { ConfigurationModule } from '@momokado/configuration/configuration.module';
-import { ConfigurationService } from '@momokado/configuration/services/configuration.service';
-import { DatabaseConnection } from '@momokado/persistence/database/database-connection';
+import {
+    CONFIGURATION_SERVICE_TOKEN,
+    ConfigurationService,
+} from '@momokado/configuration/services/configuration.service';
+import {
+    DATABASE_CONNECTION_TOKEN,
+    DatabaseConnection,
+} from '@momokado/persistence/database/database-connection';
 import { createDatabaseConnection } from '@momokado/persistence/database/database-connection.factory';
 import { Inject, Module, OnModuleDestroy } from '@nestjs/common';
 
@@ -11,13 +17,13 @@ import { Inject, Module, OnModuleDestroy } from '@nestjs/common';
     imports: [ConfigurationModule],
     providers: [
         {
-            provide: DatabaseConnection,
+            provide: DATABASE_CONNECTION_TOKEN,
             useFactory: (configService: ConfigurationService) =>
                 createDatabaseConnection(configService.get('database')),
-            inject: [ConfigurationService],
+            inject: [CONFIGURATION_SERVICE_TOKEN],
         },
     ],
-    exports: [DatabaseConnection],
+    exports: [DATABASE_CONNECTION_TOKEN],
 })
 export class DatabaseModule implements OnModuleDestroy {
     /**
@@ -25,7 +31,7 @@ export class DatabaseModule implements OnModuleDestroy {
      * @param connection The database connection.
      */
     public constructor(
-        @Inject(DatabaseConnection)
+        @Inject(DATABASE_CONNECTION_TOKEN)
         private readonly connection: DatabaseConnection,
     ) {}
 

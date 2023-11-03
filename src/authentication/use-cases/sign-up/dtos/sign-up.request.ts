@@ -1,4 +1,4 @@
-import { UseCaseRequest } from '@momokado/domain-driven-design/application/use-case-request.dto';
+import { UseCaseRequest } from '@momokado/domain-driven-design/application/use-case/use-case-request.dto';
 import { IsEmail, IsNotEmpty, IsStrongPassword } from 'class-validator';
 
 /**

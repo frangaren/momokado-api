@@ -1,7 +1,10 @@
 import { ConfigurationModule } from '@momokado/configuration/configuration.module';
 import { Configuration } from '@momokado/configuration/dtos/configuration.dto';
 import { loadConfiguration } from '@momokado/configuration/load-configuration';
-import { ConfigurationService } from '@momokado/configuration/services/configuration.service';
+import {
+    CONFIGURATION_SERVICE_TOKEN,
+    ConfigurationService,
+} from '@momokado/configuration/services/configuration.service';
 import { Test } from '@nestjs/testing';
 
 jest.mock('@momokado/configuration/load-configuration');
@@ -28,13 +31,13 @@ describe('ConfigurationModule', () => {
     });
 
     it('should export `ConfigurationService`', async () => {
-        await expect(ConfigurationModule).toExport(ConfigurationService);
+        await expect(ConfigurationModule).toExport(CONFIGURATION_SERVICE_TOKEN);
     });
 
     describe('ConfigurationModule.forRoot()', () => {
         it('should export `ConfigurationService`', async () => {
             await expect(ConfigurationModule.forRoot()).toExport(
-                ConfigurationService,
+                CONFIGURATION_SERVICE_TOKEN,
             );
         });
 
@@ -53,8 +56,9 @@ describe('ConfigurationModule', () => {
                 imports: [ConfigurationModule.forRoot()],
             }).compile();
 
-            const configurationService =
-                module.get<ConfigurationService>(ConfigurationService);
+            const configurationService = module.get<ConfigurationService>(
+                CONFIGURATION_SERVICE_TOKEN,
+            );
             for (const [key, expectedValue] of Object.entries(CONFIG)) {
                 // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
                 const value = configurationService.get<string>(key as any);

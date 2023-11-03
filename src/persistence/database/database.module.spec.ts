@@ -1,6 +1,12 @@
 import { DatabaseConfiguration } from '@momokado/configuration/dtos/database/database-configuration.dto';
-import { ConfigurationService } from '@momokado/configuration/services/configuration.service';
-import { DatabaseConnection } from '@momokado/persistence/database/database-connection';
+import {
+    CONFIGURATION_SERVICE_TOKEN,
+    ConfigurationService,
+} from '@momokado/configuration/services/configuration.service';
+import {
+    DATABASE_CONNECTION_TOKEN,
+    DatabaseConnection,
+} from '@momokado/persistence/database/database-connection';
 import { createDatabaseConnection } from '@momokado/persistence/database/database-connection.factory';
 import { DatabaseModule } from '@momokado/persistence/database/database.module';
 import { Test } from '@nestjs/testing';
@@ -28,13 +34,16 @@ describe('DatabaseModule', () => {
     });
 
     afterEach(() => {
-        connectionDestroyMock.mockRestore();
+        connectionDestroyMock.mockReset();
 
         jest.restoreAllMocks();
     });
 
     it('should export `DatabaseConnection`', async () => {
-        await expect(DatabaseModule).toExport(DatabaseConnection, CONNECTION);
+        await expect(DatabaseModule).toExport(
+            DATABASE_CONNECTION_TOKEN,
+            CONNECTION,
+        );
     });
 
     it('should call `createDatabaseConnection`', async () => {
@@ -42,8 +51,9 @@ describe('DatabaseModule', () => {
             imports: [DatabaseModule],
         }).compile();
 
-        const configService =
-            module.get<ConfigurationService>(ConfigurationService);
+        const configService = module.get<ConfigurationService>(
+            CONFIGURATION_SERVICE_TOKEN,
+        );
         const databaseConfig =
             configService.get<DatabaseConfiguration>('database');
 

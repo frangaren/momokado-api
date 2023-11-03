@@ -2,6 +2,9 @@ import { ConfigurationModule } from '@momokado/configuration/configuration.modul
 import { DatabaseModule } from '@momokado/persistence/database/database.module';
 import { Module } from '@nestjs/common';
 
+/**
+ * The application module.
+ */
 @Module({
     imports: [ConfigurationModule.forRoot(), DatabaseModule],
 })
