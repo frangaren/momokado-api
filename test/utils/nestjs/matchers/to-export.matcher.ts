@@ -29,7 +29,7 @@ const toExport: MatcherFunction<
                 },
             ],
         }).compile();
-
+        await module.init();
         await module.close();
     } catch {}
 

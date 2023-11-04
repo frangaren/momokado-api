@@ -45,6 +45,7 @@ describe('ConfigurationModule', () => {
             const module = await Test.createTestingModule({
                 imports: [ConfigurationModule.forRoot()],
             }).compile();
+            await module.init();
 
             expect(loadConfiguration).toBeCalledWith();
 
@@ -55,6 +56,7 @@ describe('ConfigurationModule', () => {
             const module = await Test.createTestingModule({
                 imports: [ConfigurationModule.forRoot()],
             }).compile();
+            await module.init();
 
             const configurationService = module.get<ConfigurationService>(
                 CONFIGURATION_SERVICE_TOKEN,

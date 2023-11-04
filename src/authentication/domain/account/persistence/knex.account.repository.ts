@@ -17,7 +17,7 @@ export class KnexAccountRepository
     extends KnexRepository<Account>
     implements AccountRepository
 {
-    public async existWithEmail(email: Email): Promise<boolean> {
+    public async existsWithEmail(email: Email): Promise<boolean> {
         const accounts = (): Knex.QueryBuilder<DbAccount, DbAccount[]> =>
             this.connection('accounts');
         const results = await accounts()

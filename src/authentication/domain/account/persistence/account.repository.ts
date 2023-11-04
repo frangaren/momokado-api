@@ -12,5 +12,5 @@ export interface AccountRepository extends Repository<Account> {
      * @returns Promise that resolves to `true` if some account exists with
      * {@link email}, `false` otherwise.
      */
-    existWithEmail(email: Email): Promise<boolean>;
+    existsWithEmail(email: Email): Promise<boolean>;
 }

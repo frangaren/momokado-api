@@ -38,6 +38,7 @@ describe('KnexAccountRepository', () => {
                 },
             ],
         }).compile();
+        await module.init();
 
         database = module.get<DatabaseConnection>(DATABASE_CONNECTION_TOKEN);
         repository = module.get(KnexAccountRepository);
@@ -51,7 +52,7 @@ describe('KnexAccountRepository', () => {
 
     describe('existsWithEmail(email)', () => {
         it('should return false if no account exists with the given email', async () => {
-            const exists = await repository.existWithEmail(
+            const exists = await repository.existsWithEmail(
                 Email.from('someone@test.momokado.com'),
             );
 
@@ -73,7 +74,7 @@ describe('KnexAccountRepository', () => {
                 password_hash: passwordHash.value,
             });
 
-            const exists = await repository.existWithEmail(
+            const exists = await repository.existsWithEmail(
                 Email.from('someone@test.momokado.com'),
             );
 

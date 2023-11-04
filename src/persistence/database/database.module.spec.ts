@@ -50,6 +50,7 @@ describe('DatabaseModule', () => {
         const module = await Test.createTestingModule({
             imports: [DatabaseModule],
         }).compile();
+        await module.init();
 
         const configService = module.get<ConfigurationService>(
             CONFIGURATION_SERVICE_TOKEN,
@@ -66,6 +67,7 @@ describe('DatabaseModule', () => {
         const module = await Test.createTestingModule({
             imports: [DatabaseModule],
         }).compile();
+        await module.init();
         await module.close();
 
         // eslint-disable-next-line @typescript-eslint/unbound-method

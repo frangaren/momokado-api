@@ -4,7 +4,7 @@ import { SignUpController } from '@momokado/authentication/use-cases/sign-up/sig
 import { SignUp } from '@momokado/authentication/use-cases/sign-up/sign-up.use-case';
 import { PersistenceModule } from '@momokado/persistence/persistence.module';
 import { UnitOfWorkFactory } from '@momokado/persistence/unit-of-work/unit-of-work.factory.supertype';
-import { Inject, Module, OnApplicationBootstrap } from '@nestjs/common';
+import { Inject, Module, OnModuleInit } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 
 /**
@@ -15,14 +15,15 @@ import { ModuleRef } from '@nestjs/core';
     controllers: [SignUpController],
     providers: [SignUp],
 })
-export class AuthenticationModule implements OnApplicationBootstrap {
+export class AuthenticationModule implements OnModuleInit {
     @Inject()
     private readonly unitOfWorkFactory!: UnitOfWorkFactory;
 
     @Inject()
     private readonly moduleRef!: ModuleRef;
 
-    public onApplicationBootstrap(): void {
+    public onModuleInit(): void {
+        console.log('asdf');
         this.unitOfWorkFactory.registerRepositoryFor(Account, () =>
             this.moduleRef.create(KnexAccountRepository),
         );

@@ -8,7 +8,10 @@ import { PasswordHash } from '@momokado/authentication/domain/password-hash/pass
 import { Password } from '@momokado/authentication/domain/password/password.value';
 import { SignUpRequest } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up.request';
 import { SignUpResponse } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up.response';
-import { SignUp } from '@momokado/authentication/use-cases/sign-up/sign-up.use-case';
+import {
+    EmailAlreadyExistsError,
+    SignUp,
+} from '@momokado/authentication/use-cases/sign-up/sign-up.use-case';
 import { PersistenceModule } from '@momokado/persistence/persistence.module';
 import { MockUnitOfWork } from '@momokado/persistence/unit-of-work/__mocks__/mock.unit-of-work';
 import { MockUnitOfWorkFactory } from '@momokado/persistence/unit-of-work/__mocks__/mock.unit-of-work.factory';
@@ -35,6 +38,7 @@ describe('SignUp', () => {
         mockUnitOfWork.ignoreFactories = true;
 
         mockAccountRepository = await mockUnitOfWork.getRepositoryFor(Account);
+        mockAccountRepository.existsWithEmail.mockResolvedValue(false);
 
         mockUnitOfWorkFactory = module.get(UnitOfWorkFactory);
         mockUnitOfWorkFactory.create.mockReturnValue(mockUnitOfWork);
@@ -119,5 +123,20 @@ describe('SignUp', () => {
         );
 
         expect(response).toStrictEqual(expectedResponse);
+    });
+
+    it('should throw an `EmailAlreadyExistsError` when the `repository.existsWithEmail` returns true', async () => {
+        mockAccountRepository.existsWithEmail.mockResolvedValue(true);
+
+        const emailValue = 'someone@test.momokado.com';
+        const passwordValue = '4h3b@QPd!d%T!2';
+
+        const request = new SignUpRequest();
+        request.email = emailValue;
+        request.password = passwordValue;
+
+        const result = mockSignUp.execute(request);
+
+        await expect(result).rejects.toThrow(EmailAlreadyExistsError);
     });
 });
