@@ -95,6 +95,7 @@
         "coverageDirectory": "coverage",
         "testEnvironment": "node",
         "restoreMocks": true,
+        "globalSetup": "<rootDir>/test/setup.ts",
         "setupFilesAfterEnv": [
             "<rootDir>/test/setup-after-env.ts"
         ]

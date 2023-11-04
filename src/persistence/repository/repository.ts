@@ -1,4 +1,7 @@
+import { DomainError } from '@momokado/domain-driven-design/domain/domain-error.supertype';
 import { AggregateRoot } from '@momokado/domain-driven-design/domain/entity/aggregate-root.supertype';
+import { Id } from '@momokado/domain-driven-design/domain/value/id/id.value';
+import { Constructor } from '@momokado/util/types/constructor';
 
 /**
  * The repository of an aggregate.
@@ -23,4 +26,18 @@ export interface Repository<A extends AggregateRoot = AggregateRoot> {
      * `UnknownSaveError`.
      */
     save(aggregate: A): Promise<void>;
+}
+
+/**
+ * Error thrown when an aggregate root is not found in a repository.
+ */
+export class AggregateRootNotFoundError extends DomainError {
+    /**
+     * Constructor for {@link AggregateRootNotFoundError}.
+     */
+    public constructor(aggregateTypeRoot: Constructor<AggregateRoot>, id: Id) {
+        super(
+            `could not find '${aggregateTypeRoot.name}' with id '${id.value}'`,
+        );
+    }
 }

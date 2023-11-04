@@ -9,19 +9,21 @@ export abstract class KnexRepository<A extends AggregateRoot = AggregateRoot>
     implements Repository<A>
 {
     /**
-     * The transaction that should be used in this repository.
+     * The connection that should be used in this repository.
      */
-    protected transaction!: Knex.Transaction;
+    protected connection!: Knex;
 
     /**
-     * Sets the transaction for this repository.
-     * @param transaction The transaction to use.
+     * Sets the connection for this repository.
+     * @param connection The connection to use.
      */
-    public setTransaction(transaction: Knex.Transaction): void {
-        this.transaction = transaction;
+    public setConnection(connection: Knex): void {
+        this.connection = connection;
     }
 
     public abstract get(id: A['id']): Promise<A>;
 
-    public abstract save(aggregate: A): Promise<void>;
+    public save(_aggregate: A): Promise<void> {
+        return Promise.resolve();
+    }
 }

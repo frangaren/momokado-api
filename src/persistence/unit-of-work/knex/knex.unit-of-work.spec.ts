@@ -55,7 +55,7 @@ describe('KnexUnitOfWork', () => {
         mockTransaction.commit.mockReset();
         mockTransaction.rollback.mockReset();
 
-        mockRepository.setTransaction.mockReset();
+        mockRepository.setConnection.mockReset();
 
         notARepositoryFactory.mockReset();
         mockRepositoryFactory.mockReset();
@@ -76,10 +76,10 @@ describe('KnexUnitOfWork', () => {
             await expect(result).rejects.toThrow(NotAKnexRepositoryError);
         });
 
-        it('should call `setTransaction` in the repository', async () => {
+        it('should call `setConnection` in the repository', async () => {
             await unitOfWork.getRepositoryFor(MockAggregateRoot);
 
-            expect(mockRepository.setTransaction).toBeCalledWith(
+            expect(mockRepository.setConnection).toBeCalledWith(
                 mockTransaction,
             );
         });
@@ -127,13 +127,13 @@ class MockId extends Id {}
 class MockAggregateRoot extends AggregateRoot<MockId> {}
 
 class MockRepository extends KnexRepository<MockAggregateRoot> {
-    public override setTransaction = jest.fn();
+    public override setConnection = jest.fn();
 
     public get(id: MockId): Promise<MockAggregateRoot> {
         return Promise.resolve(new MockAggregateRoot(id));
     }
 
-    public save(_aggregate: MockAggregateRoot): Promise<void> {
-        return Promise.resolve();
+    public override async save(aggregate: MockAggregateRoot): Promise<void> {
+        await super.save(aggregate);
     }
 }

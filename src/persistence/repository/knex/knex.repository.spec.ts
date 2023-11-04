@@ -20,9 +20,25 @@ describe('KnexRepository', () => {
                 'MOCK_TRANSACTION',
             ) as unknown as Knex.Transaction;
 
-            repository.setTransaction(MOCK_TRANSACTION);
+            repository.setConnection(MOCK_TRANSACTION);
 
-            expect(repository.transaction).toBe(MOCK_TRANSACTION);
+            expect(repository.connection).toBe(MOCK_TRANSACTION);
+        });
+    });
+
+    describe('this.save(aggregate)', () => {
+        it('should just resolve', async () => {
+            const MOCK_TRANSACTION = Symbol(
+                'MOCK_TRANSACTION',
+            ) as unknown as Knex.Transaction;
+
+            repository.setConnection(MOCK_TRANSACTION);
+
+            const result = repository.save(
+                new MockAggregateRoot(MockId.generate()),
+            );
+
+            await expect(result).resolves.not.toBeDefined();
         });
     });
 });
@@ -32,13 +48,13 @@ class MockId extends Id {}
 class MockAggregateRoot extends AggregateRoot<MockId> {}
 
 class MockRepository extends KnexRepository<MockAggregateRoot> {
-    public declare transaction: Knex.Transaction;
+    public declare connection: Knex.Transaction;
 
     public get(id: MockId): Promise<MockAggregateRoot> {
         return Promise.resolve(new MockAggregateRoot(id));
     }
 
-    public save(_aggregate: MockAggregateRoot): Promise<void> {
-        return Promise.resolve();
+    public override async save(aggregate: MockAggregateRoot): Promise<void> {
+        await super.save(aggregate);
     }
 }

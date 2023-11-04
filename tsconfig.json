@@ -51,7 +51,10 @@
         "test/**/*.js",
         "test/**/*.tsx",
         "test/**/*.jsx",
-        "*.d.ts"
+        "*.d.ts",
+        "knexfile.ts",
+        "migrations/**/*.ts",
+        "seeds/**/*.ts"
     ],
     "exclude": ["coverage", "dist"]
 }

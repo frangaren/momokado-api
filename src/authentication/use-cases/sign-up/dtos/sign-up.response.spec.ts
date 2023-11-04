@@ -3,9 +3,11 @@ import {
     AccountId,
 } from '@momokado/authentication/domain/account/account.aggregate-root';
 import { Email } from '@momokado/authentication/domain/email/email.value';
-import { MockHash } from '@momokado/authentication/domain/password-hash/__mocks__/mock-hash.value';
+import { PasswordHash } from '@momokado/authentication/domain/password-hash/password-hash.value';
 import { Password } from '@momokado/authentication/domain/password/password.value';
 import { SignUpResponse } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up.response';
+
+jest.mock('@momokado/authentication/domain/password-hash/password-hash.value');
 
 describe('SignUpResponse', () => {
     describe('constructor(id, email)', () => {
@@ -21,11 +23,11 @@ describe('SignUpResponse', () => {
     });
 
     describe('from(account)', () => {
-        it('should create a `SignUpResponse` instance from an account', () => {
+        it('should create a `SignUpResponse` instance from an account', async () => {
             const id = AccountId.generate();
             const email = Email.from('someone@test.momokado.com');
             const password = Password.from('pND9yUihn6$2jz');
-            const passwordHash = MockHash.from(password);
+            const passwordHash = await PasswordHash.fromHashed(password);
 
             const account = new Account(id, email, passwordHash);
 

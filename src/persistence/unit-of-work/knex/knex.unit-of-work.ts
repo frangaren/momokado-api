@@ -46,7 +46,7 @@ export class KnexUnitOfWork extends UnitOfWork {
                 repository.constructor as Constructor<Repository>,
             );
         }
-        repository.setTransaction(this.transaction);
+        repository.setConnection(this.transaction);
         return repository;
     }
 

@@ -7,13 +7,13 @@ export default async function setup(): Promise<void> {
     const config = loadConfiguration();
     const databaseConfig = config['database'] as Record<string, unknown>;
 
-    const client = await createPostgreSqlClient(config);
+    const client = await createPostgreSqlClient(databaseConfig);
     const databaseName = databaseConfig['name'] as string;
     await dropDatabase(client, databaseName);
     await createDatabase(client, databaseName);
     await client.end();
 
-    const database = createKnexClient(config);
+    const database = createKnexClient(databaseConfig);
     await database.migrate.latest();
     await database.seed.run();
     await new Promise(resolve => {

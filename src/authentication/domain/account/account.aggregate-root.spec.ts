@@ -3,15 +3,17 @@ import {
     AccountId,
 } from '@momokado/authentication/domain/account/account.aggregate-root';
 import { Email } from '@momokado/authentication/domain/email/email.value';
-import { MockHash } from '@momokado/authentication/domain/password-hash/__mocks__/mock-hash.value';
+import { PasswordHash } from '@momokado/authentication/domain/password-hash/password-hash.value';
 import { Password } from '@momokado/authentication/domain/password/password.value';
+
+jest.mock('@momokado/authentication/domain/password-hash/password-hash.value');
 
 describe('Account', () => {
     describe('Account.signUp(id, email, passwordHash)', () => {
-        it('should create an account with id, email and password hash', () => {
+        it('should create an account with id, email and password hash', async () => {
             const email = Email.from('someone@test.momokado.com');
             const password = Password.from('B33$QR2Cp^*ux*');
-            const passwordHash = MockHash.from(password);
+            const passwordHash = await PasswordHash.fromHashed(password);
 
             const account = Account.signUp(email, passwordHash);
 

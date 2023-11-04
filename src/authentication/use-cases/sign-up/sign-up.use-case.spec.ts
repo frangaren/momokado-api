@@ -4,9 +4,7 @@ import {
 } from '@momokado/authentication/domain/account/account.aggregate-root';
 import { AccountRepository } from '@momokado/authentication/domain/account/persistence/account.repository';
 import { Email } from '@momokado/authentication/domain/email/email.value';
-import { MockHash } from '@momokado/authentication/domain/password-hash/__mocks__/mock-hash.value';
-import { MockHasher } from '@momokado/authentication/domain/password-hash/__mocks__/mock-hasher.domain-service';
-import { PASSWORD_HASHER_TOKEN } from '@momokado/authentication/domain/password-hash/password-hasher.domain-service';
+import { PasswordHash } from '@momokado/authentication/domain/password-hash/password-hash.value';
 import { Password } from '@momokado/authentication/domain/password/password.value';
 import { SignUpRequest } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up.request';
 import { SignUpResponse } from '@momokado/authentication/use-cases/sign-up/dtos/sign-up.response';
@@ -19,6 +17,7 @@ import { Test } from '@nestjs/testing';
 
 jest.mock('@momokado/persistence/database/database.module');
 jest.mock('@momokado/persistence/unit-of-work/unit-of-work.module');
+jest.mock('@momokado/authentication/domain/password-hash/password-hash.value');
 
 describe('SignUp', () => {
     let mockAccountRepository: jest.Mocked<AccountRepository>;
@@ -29,10 +28,7 @@ describe('SignUp', () => {
     beforeEach(async () => {
         const module = await Test.createTestingModule({
             imports: [PersistenceModule],
-            providers: [
-                { provide: PASSWORD_HASHER_TOKEN, useClass: MockHasher },
-                SignUp,
-            ],
+            providers: [SignUp],
         }).compile();
 
         mockUnitOfWork = new MockUnitOfWork();
@@ -62,7 +58,7 @@ describe('SignUp', () => {
 
         const email = Email.from(emailValue);
         const password = Password.from(passwordValue);
-        const passwordHash = MockHash.from(password);
+        const passwordHash = await PasswordHash.fromHashed(password);
 
         const request = new SignUpRequest();
         request.email = emailValue;
@@ -85,7 +81,7 @@ describe('SignUp', () => {
 
         const email = Email.from(emailValue);
         const password = Password.from(passwordValue);
-        const passwordHash = MockHash.from(password);
+        const passwordHash = await PasswordHash.fromHashed(password);
 
         const request = new SignUpRequest();
         request.email = emailValue;
