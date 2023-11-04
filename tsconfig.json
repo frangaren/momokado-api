@@ -17,7 +17,7 @@
         "allowUnreachableCode": false,
         "allowUnusedLabels": false,
         "alwaysStrict": true,
-        "exactOptionalPropertyTypes": true,
+        "exactOptionalPropertyTypes": false,
         "noFallthroughCasesInSwitch": true,
         "noImplicitAny": true,
         "noImplicitOverride": true,
@@ -34,20 +34,27 @@
         "jsx": "preserve",
         "jsxImportSource": "solid-js",
         "outDir": "./dist",
-        "baseUrl": "./src",
+        "baseUrl": ".",
         "lib": ["ESNext"],
-        "rootDirs": ["./src", "./test"]
+        "rootDirs": ["src", "test"],
+        "paths": {
+            "@momokado/*": ["src/*"],
+            "@test/*": ["test/*"]
+        }
     },
     "include": [
-        "src/*.ts",
-        "src/*.js",
-        "src/*.tsx",
-        "src/*.jsx",
-        "test/*.ts",
-        "test/*.js",
-        "test/*.tsx",
-        "test/*.jsx",
-        "*.d.ts"
+        "src/**/*.ts",
+        "src/**/*.js",
+        "src/**/*.tsx",
+        "src/**/*.jsx",
+        "test/**/*.ts",
+        "test/**/*.js",
+        "test/**/*.tsx",
+        "test/**/*.jsx",
+        "*.d.ts",
+        "knexfile.ts",
+        "migrations/**/*.ts",
+        "seeds/**/*.ts"
     ],
     "exclude": ["coverage", "dist"]
 }
