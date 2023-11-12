@@ -51,7 +51,9 @@ function createKnexClient(config: Record<string, unknown>): Knex {
             password: config['password'] as string,
             port: config['port'] as number,
             host: config['host'] as string,
+            filename: config['filename'] as string,
         },
+        useNullAsDefault: config['useNullAsDefault'] as boolean,
         pool: {
             min: poolConfig['min'] as number,
             max: poolConfig['max'] as number,
