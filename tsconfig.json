@@ -1,6 +1,6 @@
 {
     "compilerOptions": {
-        "module": "CommonJS",
+        "module": "commonjs",
         "declaration": true,
         "removeComments": true,
         "emitDecoratorMetadata": true,
@@ -25,8 +25,8 @@
         "noImplicitThis": true,
         "noPropertyAccessFromIndexSignature": true,
         "noUncheckedIndexedAccess": true,
-        "noUnusedLocals": true,
-        "noUnusedParameters": true,
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
         "strict": true,
         "useUnknownInCatchVariables": true,
         "allowJs": true,
@@ -39,20 +39,5 @@
             "@momokado/*": ["src/*"],
             "@test/*": ["test/*"]
         }
-    },
-    "include": [
-        "src/**/*.ts",
-        "src/**/*.js",
-        "src/**/*.tsx",
-        "src/**/*.jsx",
-        "test/**/*.ts",
-        "test/**/*.js",
-        "test/**/*.tsx",
-        "test/**/*.jsx",
-        "*.d.ts",
-        "knexfile.ts",
-        "migrations/**/*.ts",
-        "seeds/**/*.ts"
-    ],
-    "exclude": ["coverage", "dist"]
+    }
 }

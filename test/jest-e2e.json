@@ -1,22 +1,17 @@
 {
     "reporters": ["default", "github-actions"],
     "moduleFileExtensions": ["js", "json", "ts"],
-    "rootDir": "../",
     "moduleNameMapper": {
-        "@momokado/(.*)": "<rootDir>/src/$1",
-        "@test/(.*)": "<rootDir>/test/$1"
+        "@momokado/(.*)": "<rootDir>/../src/$1",
+        "@test/(.*)": "<rootDir>/$1"
     },
-    "testRegex": ".*\\.e2e-spec\\.ts$",
+    "testRegex": ".e2e-spec.ts$",
     "transform": {
         "^.+\\.(t|j)s$": "ts-jest"
     },
-    "collectCoverageFrom": ["<rootDir>/src/**/*.(t|j)s"],
-    "coveragePathIgnorePatterns": [
-        "^<rootDir>/src/main\\.ts$",
-        "^<rootDir>/test/"
-    ],
+    "collectCoverageFrom": ["<rootDir>/../src/**/*.(t|j)s"],
+    "coveragePathIgnorePatterns": ["^<rootDir>"],
     "coverageDirectory": "coverage",
     "testEnvironment": "node",
-    "restoreMocks": true,
-    "globalSetup": "<rootDir>/test/setup.ts"
+    "restoreMocks": true
 }
