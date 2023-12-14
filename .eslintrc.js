@@ -61,4 +61,3 @@ module.exports = {
         '@typescript-eslint/no-unsafe-assignment': 'warn',
     },
 };
-s;
