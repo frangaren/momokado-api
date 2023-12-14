@@ -6,7 +6,7 @@ import { SignUpResponse } from '@momokado/auth/account/dtos/sign-up-response.dto
 import { VerifyRequest } from '@momokado/auth/account/dtos/verify-request.dto';
 import { VerifyResponse } from '@momokado/auth/account/dtos/verify-response.dto';
 import { MismatchedVerificationTokenError } from '@momokado/auth/account/errors/mismatched-verification-token-error';
-import { VerificationTokenPayload } from '@momokado/auth/verification-token/verification-token.dto';
+import { VerificationTokenPayload } from '@momokado/auth/verification-token/dtos/verification-token.dto';
 import { IVerificationTokenService } from '@momokado/auth/verification-token/verification-token.service';
 import { IConfig } from '@momokado/framework/config/config.protocol';
 import { IMailer } from '@momokado/framework/mail/mailer.protocol';

@@ -2,10 +2,11 @@ import {
     VerificationToken,
     VerificationTokenPayload,
     validateVerificationTokenPayload,
-} from '@momokado/auth/verification-token/verification-token.dto';
+} from '@momokado/auth/verification-token/dtos/verification-token.dto';
+import { InvalidVerificationTokenError } from '@momokado/auth/verification-token/errors/invalid-verification-token.error';
 import { IConfig } from '@momokado/framework/config/config.protocol';
 import jwt from '@momokado/framework/util/jwt';
-import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { instanceToPlain } from 'class-transformer';
 import { Duration } from 'luxon';
 
@@ -71,19 +72,5 @@ export class VerificationTokenService implements IVerificationTokenService {
 
     public getLifetime(): Duration {
         return this.config.momokado.verification.lifetime;
-    }
-}
-
-/**
- * Error thrown when a verification token is malformed or expired.
- */
-export class InvalidVerificationTokenError extends HttpException {
-    /**
-     * Constructor for {@link InvalidVerificationTokenError}.
-     * @param token The token.
-     * @param cause The cause of the error.
-     */
-    public constructor(token: string, cause?: unknown) {
-        super(`the token "${token}" is malformed or expired`, HttpStatus.UNAUTHORIZED, { cause: cause });
     }
 }
