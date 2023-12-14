@@ -22,7 +22,7 @@ jobs:
             - name: Lint
               run: npm run lint
     run-unit-tests:
-        name: Run unit tests
+        name: Run end to end tests
         runs-on: ubuntu-latest
         needs: lint
         services:
@@ -42,5 +42,5 @@ jobs:
                   node-version-file: '.nvmrc'
             - name: Install dependencies
               run: npm install
-            - name: Run unit tests (with coverage)
-              run: npm run test
+            - name: Run unit tests
+              run: npm run test:e2e
