@@ -1,26 +1,30 @@
 import { configureApp } from '@momokado/app';
 import { AppModule } from '@momokado/app.module';
-import { Account } from '@momokado/auth/account/account.model';
 import { SignUpResponse } from '@momokado/auth/account/dtos/sign-up-response.dto';
+import { IMailer } from '@momokado/framework/mail/mailer.protocol';
+import { MockMailer } from '@momokado/framework/mail/mock.mailer';
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { Sequelize } from 'sequelize-typescript';
+import { AccountTestService } from '@test/utils/auth/account.test-service';
 import request from 'supertest';
 
 describe('POST /api/1/authentication/accounts', () => {
     let app: INestApplication;
-    let _sequelize: Sequelize;
+    let mailer: MockMailer;
+    let accountService: AccountTestService;
 
     beforeEach(async () => {
         const module = await Test.createTestingModule({
             imports: [AppModule],
         }).compile();
 
-        _sequelize = module.get<Sequelize>(Sequelize);
+        mailer = module.get<MockMailer>(IMailer);
 
         app = module.createNestApplication();
         configureApp(app);
         await app.init();
+
+        accountService = new AccountTestService(app.getHttpServer());
     });
 
     afterEach(async () => {
@@ -38,8 +42,7 @@ describe('POST /api/1/authentication/accounts', () => {
 
         expect(response.statusCode).toBe(HttpStatus.CREATED);
 
-        const account = await Account.findByPk(body.id);
-        await account?.destroy();
+        await accountService.delete(body.id);
     });
 
     it('should reply with the account created if the request is valid', async () => {
@@ -56,8 +59,7 @@ describe('POST /api/1/authentication/accounts', () => {
 
         expect(response.body).toEqual(expectedResponse);
 
-        const account = await Account.findByPk(body.id);
-        await account?.destroy();
+        await accountService.delete(body.id);
     });
 
     it('should create an account in the database', async () => {
@@ -68,7 +70,7 @@ describe('POST /api/1/authentication/accounts', () => {
         const response = await request(app.getHttpServer()).post('/api/1/auth/accounts').send(requestDto);
         const body = response.body as SignUpResponse;
 
-        const account = await Account.findByPk(body.id);
+        const account = await accountService.find(body.id);
 
         expect(account).not.toBeNull();
 
@@ -76,16 +78,17 @@ describe('POST /api/1/authentication/accounts', () => {
             id: body.id,
             email: email,
             passwordHash: expect.any(String) as string,
+            verified: false,
             createdAt: expect.any(Date) as Date,
             updatedAt: expect.any(Date) as Date,
         };
 
         expect(account).toMatchObject(expectedAccount);
 
-        await account?.destroy();
+        await accountService.delete(body.id);
     });
 
-    it('should return an error with status 400 status if the request is not valid', async () => {
+    it('should return an error with status 400 if the request is not valid', async () => {
         const noEmail = '';
         const password = '$95ydK\\:>70A';
         const requestDto = { email: noEmail, password };
@@ -94,5 +97,40 @@ describe('POST /api/1/authentication/accounts', () => {
 
         expect(response.statusCode).toBe(HttpStatus.BAD_REQUEST);
         expect(response.body).toHaveProperty('message');
+    });
+
+    it('should send a verification mail to newly created accounts', async () => {
+        const email = 'someone@test.momokado.com';
+        const password = '$95ydK\\:>70A';
+        const requestDto = { email, password };
+
+        const response = await request(app.getHttpServer()).post('/api/1/auth/accounts').send(requestDto);
+        const body = response.body as SignUpResponse;
+
+        const mail = mailer.findOne({ to: [email], template: 'auth/account/verify' });
+        expect(mail).toBeDefined();
+
+        await accountService.delete(body.id);
+    });
+
+    it('should send a mail that notifies the existence of the account to already created accounts', async () => {
+        const email = 'someone@test.momokado.com';
+        const password = '$95ydK\\:>70A';
+        const requestDto = { email, password };
+
+        // Create
+        const response1 = await request(app.getHttpServer()).post('/api/1/auth/accounts').send(requestDto);
+        const body1 = response1.body as SignUpResponse;
+
+        // Try to recreate
+        const response2 = await request(app.getHttpServer()).post('/api/1/auth/accounts').send(requestDto);
+        const body2 = response2.body as SignUpResponse;
+
+        expect(body1).toEqual(body2);
+
+        const mail = mailer.findOne({ to: [email], template: 'auth/account/already-existing' });
+        expect(mail).toBeDefined();
+
+        await accountService.delete(body1.id);
     });
 });

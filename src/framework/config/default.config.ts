@@ -1,10 +1,29 @@
-import { IConfig, IDatabaseConfig, ILoggerConfig } from '@momokado/framework/config/config.protocol';
+import {
+    IConfig,
+    IDatabaseConfig,
+    ILoggerConfig,
+    IMailConfig,
+    IMomokadoConfig,
+} from '@momokado/framework/config/config.protocol';
+import { MailEngine } from '@momokado/framework/mail/mail.module';
+import { Duration } from 'luxon';
 
 /**
  * A default configuration.
  */
 export class DefaultConfig implements IConfig {
-    public readonly port: number = 3000;
+    public readonly momokado: IMomokadoConfig = {
+        web: {
+            url: 'https://momokado.com/',
+        },
+        api: {
+            port: 3000,
+        },
+        verification: {
+            secret: 'KBtfL3JfS5Gr2tV7YAVAbbLzuigmPK3F',
+            lifetime: Duration.fromDurationLike({ days: 2 }),
+        },
+    };
 
     public readonly database: IDatabaseConfig = {
         engine: 'postgres',
@@ -22,5 +41,11 @@ export class DefaultConfig implements IConfig {
             file: 'info',
         },
         file: 'momokado.log',
+    };
+
+    public readonly mail: IMailConfig = {
+        engine: MailEngine.MOCK,
+        origin: 'momo@momokado.com',
+        secure: true,
     };
 }

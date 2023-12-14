@@ -14,7 +14,7 @@ async function bootstrap(): Promise<void> {
     const app = await createApp();
 
     const config = app.get<IConfig>(IConfig);
-    const port = config.port;
+    const port = config.momokado.api.port;
 
     await app.listen(port);
 }

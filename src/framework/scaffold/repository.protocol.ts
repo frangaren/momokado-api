@@ -26,16 +26,16 @@ export interface IRepository<M> {
  */
 export interface IRepositoryOptions {
     /**
-     * The transaction where to run the operation.
+     * The transaction where to run the operation or 'request' to use a request-scoped transaction.
      */
-    transaction?: Transaction;
+    transaction?: Transaction | 'request';
 }
 
 /**
  * The default values of repository options.
  */
 export const DEFAULT_REPOSITORY_OPTIONS: IRepositoryOptions = {
-    transaction: undefined,
+    transaction: 'request',
 };
 
 /**
@@ -53,9 +53,9 @@ export function getRepositoryOptionsOrDefault(options?: Partial<IRepositoryOptio
 /**
  * An error thrown when an entity is not found.
  */
-export class EntityNotFound extends HttpException {
+export class EntityNotFoundError extends HttpException {
     /**
-     * Constructor for {@link EntityNotFound}.
+     * Constructor for {@link EntityNotFoundError}.
      * @param entityName The name of the entity.
      * @param id The id of the entity.
      */

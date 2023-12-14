@@ -1,10 +1,6 @@
 import { Account } from '@momokado/auth/account/account.model';
-import {
-    EntityNotFound,
-    IRepository,
-    IRepositoryOptions,
-    getRepositoryOptionsOrDefault,
-} from '@momokado/framework/scaffold/repository';
+import { AbstractRepository } from '@momokado/framework/scaffold/abstract.repository';
+import { EntityNotFoundError, IRepository, IRepositoryOptions } from '@momokado/framework/scaffold/repository.protocol';
 import { Injectable } from '@nestjs/common';
 
 /**
@@ -25,28 +21,28 @@ export const IAccountRepository = Symbol('IAccountRepository');
  * The implementation of a repository for accounts.
  */
 @Injectable()
-export class AccountRepository implements IAccountRepository {
+export class AccountRepository extends AbstractRepository<Account> implements IAccountRepository {
     public async findByEmail(email: string, options?: IRepositoryOptions | undefined): Promise<Account | null> {
-        options = getRepositoryOptionsOrDefault(options);
+        const sequelizeOptions = this.getSequelizeOptions(options);
         const entity = await Account.findOne({
             where: { email: email },
-            ...options,
+            ...sequelizeOptions,
         });
         return entity;
     }
 
     public async get(id: number, options?: IRepositoryOptions | undefined): Promise<Account> {
-        options = getRepositoryOptionsOrDefault(options);
-        const entity = await Account.findByPk(id, options);
+        const sequelizeOptions = this.getSequelizeOptions(options);
+        const entity = await Account.findByPk(id, sequelizeOptions);
         if (!entity) {
-            throw new EntityNotFound('account', id);
+            throw new EntityNotFoundError('account', id);
         }
         return entity;
     }
 
     public async save(entity: Account, options?: IRepositoryOptions | undefined): Promise<number> {
-        options = getRepositoryOptionsOrDefault(options);
-        const savedEntity = await entity.save(options);
+        const sequelizeOptions = this.getSequelizeOptions(options);
+        const savedEntity = await entity.save(sequelizeOptions);
         return savedEntity.id;
     }
 }

@@ -1,8 +1,17 @@
 import dotenv from 'dotenv';
 
-import { ConfigLoadError, IConfig, IDatabaseConfig, ILoggerConfig } from '@momokado/framework/config/config.protocol';
+import {
+    ConfigLoadError,
+    IConfig,
+    IDatabaseConfig,
+    ILoggerConfig,
+    IMailConfig,
+    IMomokadoConfig,
+} from '@momokado/framework/config/config.protocol';
+import { MailEngine } from '@momokado/framework/mail/mail.module';
 import { DeepPartial } from '@momokado/framework/util/types/deep-partial';
 import { Logger } from '@nestjs/common';
+import { Duration } from 'luxon';
 import { Dialect } from 'sequelize';
 
 /**
@@ -24,17 +33,30 @@ export class EnvironmentConfig implements DeepPartial<IConfig> {
      */
     private readonly _logger = new Logger(EnvironmentConfig.name);
 
-    public readonly port?: number;
+    public readonly momokado?: DeepPartial<IMomokadoConfig>;
     public readonly database?: DeepPartial<IDatabaseConfig>;
     public readonly logger?: DeepPartial<ILoggerConfig>;
+    public readonly mail?: DeepPartial<IMailConfig>;
 
     /**
      * Constructor for {@link EnvironmentConfig}.
      */
     public constructor() {
         this.loadEnvironmentConfig();
-
-        this.port = process.env['MOMOKADO_PORT'] ? parseInt(process.env['MOMOKADO_PORT']) : undefined;
+        this.momokado = {
+            web: {
+                url: process.env['MOMOKADO_WEB_URL'],
+            },
+            api: {
+                port: process.env['MOMOKADO_API_PORT'] ? parseInt(process.env['MOMOKADO_API_PORT']) : undefined,
+            },
+            verification: {
+                secret: process.env['MOMOKADO_VERIFICATION_SECRET'],
+                lifetime: process.env['MOMOKADO_VERIFICATION_LIFETIME']
+                    ? Duration.fromMillis(parseInt(process.env['MOMOKADO_VERIFICATION_LIFETIME']))
+                    : undefined,
+            },
+        };
         this.database = {
             engine: process.env['DB_ENGINE'] as Dialect,
             username: process.env['DB_USERNAME'],
@@ -50,6 +72,15 @@ export class EnvironmentConfig implements DeepPartial<IConfig> {
                 file: process.env['LOGGER_LEVEL_FILE'],
             },
             file: process.env['LOGGER_FILE'],
+        };
+        this.mail = {
+            engine: process.env['MAIL_ENGINE'] as MailEngine,
+            host: process.env['MAIL_HOST'],
+            port: process.env['MAIL_PORT'] ? parseInt(process.env['MAIL_PORT']) : undefined,
+            username: process.env['MAIL_USERNAME'],
+            password: process.env['MAIL_PASSWORD'],
+            origin: process.env['MAIL_ORIGIN'],
+            secure: process.env['MAIL_SECURE'] ? process.env['MAIL_SECURE'] === 'true' : undefined,
         };
     }
 

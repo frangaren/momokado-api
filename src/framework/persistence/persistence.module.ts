@@ -1,8 +1,34 @@
+import { ClsCurrentTransactionProvider } from '@momokado/framework/persistence/cls.current-transaction.provider';
+import { ICurrentTransactionProvider } from '@momokado/framework/persistence/current-transaction.provider.protocol';
 import { MigrationsModule } from '@momokado/framework/persistence/migrations/migrations.module';
+import { TransactionInterceptor } from '@momokado/framework/persistence/transaction.interceptor';
 import { Constructor } from '@momokado/framework/util/types/constructor';
-import { DynamicModule, Logger, Module, ModuleMetadata } from '@nestjs/common';
+import { DynamicModule, Global, Logger, Module, ModuleMetadata } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 import { SequelizeModule, SequelizeModuleOptions } from '@nestjs/sequelize';
+import { ClsModule } from 'nestjs-cls';
 import { Dialect } from 'sequelize';
+
+/**
+ * The core implementation of ITransactionProvider.
+ */
+const CoreICurrentTransactionProvider = Symbol('Core ITransactionProvider');
+
+/**
+ * The core persistence module.
+ */
+@Global()
+@Module({
+    imports: [ClsModule.forFeature()],
+    providers: [
+        {
+            provide: CoreICurrentTransactionProvider,
+            useClass: ClsCurrentTransactionProvider,
+        },
+    ],
+    exports: [CoreICurrentTransactionProvider],
+})
+class CorePersistenceModule {}
 
 /**
  * The persistence module.
@@ -26,7 +52,6 @@ export class PersistenceModule {
     public static forRootAsync(params: PersistenceModuleAsyncParams): DynamicModule {
         return {
             module: PersistenceModule,
-            global: false,
             imports: [
                 SequelizeModule.forRootAsync({
                     ...params,
@@ -47,8 +72,20 @@ export class PersistenceModule {
                     },
                 }),
                 MigrationsModule,
+                CorePersistenceModule,
+                ClsModule.forFeature(),
             ],
-            exports: [SequelizeModule, MigrationsModule],
+            providers: [
+                {
+                    provide: APP_INTERCEPTOR,
+                    useClass: TransactionInterceptor,
+                },
+                {
+                    provide: ICurrentTransactionProvider,
+                    useExisting: CoreICurrentTransactionProvider,
+                },
+            ],
+            exports: [SequelizeModule, MigrationsModule, ICurrentTransactionProvider],
         };
     }
 
@@ -60,9 +97,14 @@ export class PersistenceModule {
     public static forFeature(entities?: Constructor[]): DynamicModule {
         return {
             module: PersistenceModule,
-            global: false,
             imports: [SequelizeModule.forFeature(entities)],
-            exports: [SequelizeModule],
+            providers: [
+                {
+                    provide: ICurrentTransactionProvider,
+                    useExisting: CoreICurrentTransactionProvider,
+                },
+            ],
+            exports: [SequelizeModule, ICurrentTransactionProvider],
         };
     }
 }
@@ -72,9 +114,9 @@ export class PersistenceModule {
  */
 export interface PersistenceModuleAsyncParams extends Pick<ModuleMetadata, 'imports' | 'providers'> {
     /**
-     * Creates the URI of the database.
+     * Creates the params of the persistence module.
      * @param args Arguments for the factory.
-     * @returns The URI of the database.
+     * @returns The params of the persistence module.
      */
     useFactory: (...args: any[]) => PersistenceModuleParams | Promise<PersistenceModuleParams>;
 

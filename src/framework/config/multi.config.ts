@@ -1,43 +1,77 @@
-import { IConfig, IDatabaseConfig, ILoggerConfig } from '@momokado/framework/config/config.protocol';
+import {
+    IConfig,
+    IDatabaseConfig,
+    ILoggerConfig,
+    IMailConfig,
+    IMomokadoConfig,
+} from '@momokado/framework/config/config.protocol';
 import { DefaultConfig } from '@momokado/framework/config/default.config';
 import { coalesce } from '@momokado/framework/util/coalesce';
+import { ApplyLens, PathLens } from '@momokado/framework/util/lenses';
 import { DeepPartial } from '@momokado/framework/util/types/deep-partial';
-import { LevelWithSilentOrString } from 'pino';
 
 /**
  * A configuration that results from merging multiple other partial configurations. If no value is defined in any of the
  * configurations provided, the value defined in the default configuration is used.
  */
 export class MultiConfig implements IConfig {
-    public readonly port: number;
+    public readonly momokado: IMomokadoConfig;
     public readonly database: IDatabaseConfig;
     public readonly logger: ILoggerConfig;
+    public readonly mail: IMailConfig;
+
+    protected readonly defaultConfig: IConfig;
+    protected readonly configs: DeepPartial<IConfig>[];
 
     /**
      * Constructor for {@link MultiConfig}.
      * @param configs The configurations to use.
      */
     public constructor(configs: DeepPartial<IConfig>[]) {
-        const defaultConfig = new DefaultConfig();
+        this.defaultConfig = new DefaultConfig();
+        this.configs = configs;
 
-        this.port = coalesce(...configs.map(config => config.port)) ?? defaultConfig.port;
+        this.momokado = {
+            web: {
+                url: this.get('momokado', 'web', 'url'),
+            },
+            api: {
+                port: this.get('momokado', 'api', 'port'),
+            },
+            verification: {
+                secret: this.get('momokado', 'verification', 'secret'),
+                lifetime: this.get('momokado', 'verification', 'lifetime'),
+            },
+        };
         this.database = {
-            engine: coalesce(...configs.map(config => config.database?.engine)) ?? defaultConfig.database.engine,
-            username: coalesce(...configs.map(config => config.database?.username)) ?? defaultConfig.database.username,
-            password: coalesce(...configs.map(config => config.database?.password)) ?? defaultConfig.database.password,
-            host: coalesce(...configs.map(config => config.database?.host)) ?? defaultConfig.database.host,
-            port: coalesce(...configs.map(config => config.database?.port)) ?? defaultConfig.database.port,
-            name: coalesce(...configs.map(config => config.database?.name)) ?? defaultConfig.database.name,
-            storage: coalesce(...configs.map(config => config.database?.storage)) ?? defaultConfig.database.storage,
+            engine: this.get('database', 'engine'),
+            username: this.get('database', 'username'),
+            password: this.get('database', 'password'),
+            host: this.get('database', 'host'),
+            port: this.get('database', 'port'),
+            name: this.get('database', 'name'),
+            storage: this.get('database', 'storage'),
         };
         this.logger = {
             level: {
-                console: (coalesce(...configs.map(config => config.logger?.level?.console)) ??
-                    defaultConfig.logger.level.console) as LevelWithSilentOrString,
-                file: (coalesce(...configs.map(config => config.logger?.level?.file)) ??
-                    defaultConfig.logger.level.file) as LevelWithSilentOrString,
+                console: this.get('logger', 'level', 'console'),
+                file: this.get('logger', 'level', 'file'),
             },
-            file: coalesce(...configs.map(config => config.logger?.file)) ?? defaultConfig.logger.file,
+            file: this.get('logger', 'file'),
         };
+        this.mail = {
+            engine: this.get('mail', 'engine'),
+            host: this.get('mail', 'host'),
+            port: this.get('mail', 'port'),
+            username: this.get('mail', 'username'),
+            password: this.get('mail', 'password'),
+            origin: this.get('mail', 'origin'),
+            secure: this.get('mail', 'secure'),
+        };
+    }
+
+    protected get<Path extends (number | string | symbol)[]>(...path: Path): ApplyLens<IConfig, PathLens<Path>> {
+        const lens = PathLens.create(...path);
+        return coalesce(...this.configs.map(lens)) ?? lens(this.defaultConfig);
     }
 }

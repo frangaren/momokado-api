@@ -26,7 +26,7 @@ export function configureApp(app: INestApplication): void {
         prefix: false,
     });
 
-    app.useGlobalPipes(new ValidationPipe());
+    app.useGlobalPipes(new ValidationPipe({ transform: true }));
 
     app.useGlobalInterceptors(new LoggerErrorInterceptor());
 }

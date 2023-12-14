@@ -34,6 +34,16 @@ export class Account extends Model<AccountAttributes, AccountCreationAttributes>
     public declare passwordHash: string;
 
     /**
+     * Is the account verified?
+     */
+    @Column({
+        type: DataType.BOOLEAN(),
+        allowNull: false,
+        defaultValue: false,
+    })
+    public declare verified: boolean;
+
+    /**
      * Signs up a new account.
      * @param email The email.
      * @param password The password.
@@ -47,12 +57,21 @@ export class Account extends Model<AccountAttributes, AccountCreationAttributes>
         });
         return account;
     }
+
+    /**
+     * Verifies the account.
+     */
+    public verify(): void {
+        if (this.verified) return;
+        this.verified = true;
+    }
 }
 
 interface AccountAttributes {
     id: number;
     email: string;
     passwordHash: string;
+    verified: boolean;
 }
 
 interface AccountCreationAttributes {

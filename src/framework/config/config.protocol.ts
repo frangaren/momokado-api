@@ -1,3 +1,5 @@
+import { MailEngine } from '@momokado/framework/mail/mail.module';
+import { Duration } from 'luxon';
 import { LevelWithSilentOrString } from 'pino';
 import { Dialect } from 'sequelize';
 
@@ -6,9 +8,9 @@ import { Dialect } from 'sequelize';
  */
 export interface IConfig {
     /**
-     * The port the application is running in.
+     * The settings for Momokado.
      */
-    readonly port: number;
+    readonly momokado: IMomokadoConfig;
 
     /**
      * The settings for the database.
@@ -19,9 +21,69 @@ export interface IConfig {
      * The settings for the logger.
      */
     readonly logger: ILoggerConfig;
+
+    /**
+     * The settings for the mailer.
+     */
+    readonly mail: IMailConfig;
 }
 
 export const IConfig: unique symbol = Symbol('IConfig');
+
+/**
+ * The config for Momokado.
+ */
+export interface IMomokadoConfig {
+    /**
+     * The options related to the web.
+     */
+    readonly web: IMomokadoWebConfig;
+
+    /**
+     * The options related to the API.
+     */
+    readonly api: IMomokadoApiConfig;
+
+    /**
+     * The settings for the verification.
+     */
+    readonly verification: IMomokadoVerificationConfig;
+}
+
+/**
+ * The config for Momokado web client.
+ */
+export interface IMomokadoWebConfig {
+    /**
+     * The URL of the Momokado web client.
+     */
+    readonly url: string;
+}
+
+/**
+ * The config for the Momokado API server.
+ */
+export interface IMomokadoApiConfig {
+    /**
+     * The port of the Momokado API server.
+     */
+    readonly port: number;
+}
+
+/**
+ * The config for the Momokado account verification.
+ */
+export interface IMomokadoVerificationConfig {
+    /**
+     * The secret used to sign the tokens.
+     */
+    readonly secret: string;
+
+    /**
+     * The lifetime of the tokens in seconds.
+     */
+    readonly lifetime: Duration;
+}
 
 /**
  * The config for the database.
@@ -91,6 +153,46 @@ export interface ILoggerLevelConfig {
      * In file.
      */
     readonly file: LevelWithSilentOrString;
+}
+
+/**
+ * The config for the mailer.
+ */
+export interface IMailConfig {
+    /**
+     * The mailing engine to use.
+     */
+    readonly engine: MailEngine;
+
+    /**
+     * The host for SMTP.
+     */
+    readonly host?: string;
+
+    /**
+     * The port for SMTP.
+     */
+    readonly port?: number;
+
+    /**
+     * The username for SMTP.
+     */
+    readonly username?: string;
+
+    /**
+     * The password for SMTP.
+     */
+    readonly password?: string;
+
+    /**
+     * The default origin of mails.
+     */
+    readonly origin: string;
+
+    /**
+     * Should use SSL?
+     */
+    readonly secure?: boolean;
 }
 
 /**
