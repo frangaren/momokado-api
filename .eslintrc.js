@@ -16,7 +16,7 @@ module.exports = {
         node: true,
         jest: true,
     },
-    ignorePatterns: ['.eslintrc.js', 'knexfile.ts'],
+    ignorePatterns: ['.eslintrc.js'],
     rules: {
         '@typescript-eslint/explicit-function-return-type': [
             'error',
@@ -27,10 +27,7 @@ module.exports = {
                 allowExpressions: true,
             },
         ],
-        '@typescript-eslint/no-extraneous-class': [
-            'warn',
-            { allowWithDecorator: true },
-        ],
+        '@typescript-eslint/no-extraneous-class': ['warn', { allowWithDecorator: true }],
         '@typescript-eslint/explicit-member-accessibility': 'error',
         '@typescript-eslint/no-unused-vars': [
             'error',
@@ -49,10 +46,18 @@ module.exports = {
         ],
         '@typescript-eslint/no-non-null-assertion': 'off',
         '@typescript-eslint/no-explicit-any': 'off',
+        '@typescript-eslint/prefer-nullish-coalescing': 'off',
         '@typescript-eslint/no-unsafe-assignment': 'warn',
+        '@typescript-eslint/unified-signatures': [
+            'error',
+            {
+                ignoreDifferentlyNamedParameters: true,
+            },
+        ],
         '@typescript-eslint/no-unsafe-argument': 'warn',
-        '@typescript-eslint/no-invalid-void-type': 'off',
-        '@typescript-eslint/no-empty-interface': 'warn',
-        '@typescript-eslint/no-empty-function': 'warn',
+        '@typescript-eslint/no-unsafe-member-access': 'off',
+        '@typescript-eslint/no-unsafe-return': 'off',
+        '@typescript-eslint/no-non-null-asserted-optional-chain': 'off',
+        '@typescript-eslint/no-unsafe-assignment': 'warn',
     },
 };

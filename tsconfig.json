@@ -1,12 +1,12 @@
 {
     "compilerOptions": {
-        "module": "CommonJS",
+        "module": "commonjs",
         "declaration": true,
         "removeComments": true,
         "emitDecoratorMetadata": true,
         "experimentalDecorators": true,
         "allowSyntheticDefaultImports": true,
-        "target": "ESNext",
+        "target": "ES2022",
         "sourceMap": true,
         "incremental": true,
         "skipLibCheck": true,
@@ -25,36 +25,19 @@
         "noImplicitThis": true,
         "noPropertyAccessFromIndexSignature": true,
         "noUncheckedIndexedAccess": true,
-        "noUnusedLocals": true,
-        "noUnusedParameters": true,
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
         "strict": true,
         "useUnknownInCatchVariables": true,
         "allowJs": true,
         "checkJs": false,
-        "jsx": "preserve",
-        "jsxImportSource": "solid-js",
         "outDir": "./dist",
         "baseUrl": ".",
-        "lib": ["ESNext"],
+        "lib": ["ES2022"],
         "rootDirs": ["src", "test"],
         "paths": {
             "@momokado/*": ["src/*"],
             "@test/*": ["test/*"]
         }
-    },
-    "include": [
-        "src/**/*.ts",
-        "src/**/*.js",
-        "src/**/*.tsx",
-        "src/**/*.jsx",
-        "test/**/*.ts",
-        "test/**/*.js",
-        "test/**/*.tsx",
-        "test/**/*.jsx",
-        "*.d.ts",
-        "knexfile.ts",
-        "migrations/**/*.ts",
-        "seeds/**/*.ts"
-    ],
-    "exclude": ["coverage", "dist"]
+    }
 }

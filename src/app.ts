@@ -1,6 +1,7 @@
 import { AppModule } from '@momokado/app.module';
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication, ValidationPipe, VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { Logger, LoggerErrorInterceptor } from 'nestjs-pino';
 
 /**
  * Creates the NestJS application.
@@ -17,5 +18,15 @@ export async function createApp(): Promise<INestApplication> {
  * @param app A NestJS application.
  */
 export function configureApp(app: INestApplication): void {
-    app.useGlobalPipes(new ValidationPipe());
+    app.useLogger(app.get(Logger));
+
+    app.setGlobalPrefix('api');
+    app.enableVersioning({
+        type: VersioningType.URI,
+        prefix: false,
+    });
+
+    app.useGlobalPipes(new ValidationPipe({ transform: true }));
+
+    app.useGlobalInterceptors(new LoggerErrorInterceptor());
 }

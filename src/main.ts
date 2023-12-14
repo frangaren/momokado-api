@@ -1,8 +1,10 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import 'reflect-metadata';
+
 import { createApp } from '@momokado/app';
-import {
-    CONFIGURATION_SERVICE_TOKEN,
-    ConfigurationService,
-} from '@momokado/configuration/services/configuration.service';
+import { IConfig } from '@momokado/framework/config/config.protocol';
 
 /**
  * Bootstraps the application.
@@ -11,10 +13,8 @@ import {
 async function bootstrap(): Promise<void> {
     const app = await createApp();
 
-    const configService = app.get<ConfigurationService>(
-        CONFIGURATION_SERVICE_TOKEN,
-    );
-    const port = configService.get<number>('port');
+    const config = app.get<IConfig>(IConfig);
+    const port = config.momokado.api.port;
 
     await app.listen(port);
 }
