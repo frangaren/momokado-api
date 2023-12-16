@@ -1,19 +1,19 @@
-import { Account } from '@momokado/auth/account/account.model';
-import { SignUpRequest } from '@momokado/auth/account/dtos/sign-up-request.dto';
-import { SignUpResponse } from '@momokado/auth/account/dtos/sign-up-response.dto';
+import { SignUpRequest } from '@momokado/auth/dtos/sign-up-request.dto';
+import { SignUpResponse } from '@momokado/auth/dtos/sign-up-response.dto';
+import { Account } from '@momokado/auth/models/account.model';
 import { Like } from '@momokado/framework/util/types/like';
 import request from 'supertest';
 
 export class AccountTestService {
-    protected server: any;
+    protected server: unknown;
 
-    public constructor(server: any) {
+    public constructor(server: unknown) {
         this.server = server;
     }
 
     public async signUp(requestDto: Like<SignUpRequest>): Promise<SignUpResponse> {
         const response = await request(this.server).post('/api/1/auth/accounts').send(requestDto);
-        const body = response.body;
+        const body = response.body as SignUpResponse;
         return body;
     }
 

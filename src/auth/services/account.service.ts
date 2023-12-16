@@ -1,13 +1,9 @@
 import { UrlBuilder } from '@innova2/url-builder';
-import { Account } from '@momokado/auth/account/account.model';
-import { IAccountRepository } from '@momokado/auth/account/account.repository';
-import { SignUpRequest } from '@momokado/auth/account/dtos/sign-up-request.dto';
-import { SignUpResponse } from '@momokado/auth/account/dtos/sign-up-response.dto';
-import { VerifyRequest } from '@momokado/auth/account/dtos/verify-request.dto';
-import { VerifyResponse } from '@momokado/auth/account/dtos/verify-response.dto';
-import { MismatchedVerificationTokenError } from '@momokado/auth/account/errors/mismatched-verification-token-error';
-import { VerificationTokenPayload } from '@momokado/auth/verification-token/dtos/verification-token.dto';
-import { IVerificationTokenService } from '@momokado/auth/verification-token/verification-token.service';
+import { VerificationTokenPayload } from '@momokado/auth/dtos/verification-token-payload.dto';
+import { WrongEmailOrPasswordError } from '@momokado/auth/errors/wrong-email-or-password.error';
+import { Account } from '@momokado/auth/models/account.model';
+import { IAccountRepository } from '@momokado/auth/repositories/account.repository';
+import { IVerificationTokenService } from '@momokado/auth/services/verification-token.service';
 import { IConfig } from '@momokado/framework/config/config.protocol';
 import { IMailer } from '@momokado/framework/mail/mailer.protocol';
 import { VIEW_PATHS } from '@momokado/views';
@@ -18,6 +14,11 @@ import { Inject, Injectable } from '@nestjs/common';
  */
 @Injectable()
 export class AccountService {
+    /**
+     * The name of the query param for the verification token.
+     */
+    private static readonly VERIFICATION_TOKEN_QUERY_PARAM = 'verification_token';
+
     /**
      * Constructor for {@link AccountService}.
      * @param config An instance of {@link IConfig}.
@@ -37,16 +38,11 @@ export class AccountService {
      * @param request A sign up request.
      * @returns A sign up response.
      */
-    public async signUp(request: SignUpRequest): Promise<SignUpResponse> {
-        const email = request.email.toLowerCase();
-        const password = request.password;
-
+    public async signUp(email: string, password: string): Promise<Account> {
         const existingAccount = await this.accountRepository.findByEmail(email);
         if (existingAccount) {
             await this.sendAlreadyExistingMailTo(existingAccount);
-            return {
-                id: existingAccount.id,
-            };
+            return existingAccount;
         }
 
         const newAccount = await Account.signUp(email, password);
@@ -54,9 +50,7 @@ export class AccountService {
 
         await this.sendVerificationMailTo(newAccount);
 
-        return {
-            id: newAccount.id,
-        };
+        return newAccount;
     }
 
     /**
@@ -64,7 +58,7 @@ export class AccountService {
      * @param account The account which to send the verification mail.
      */
     protected async sendVerificationMailTo(account: Account): Promise<void> {
-        const verificationLifetime = this.verificationTokenService.getLifetime().toHuman();
+        const verificationLifetime = this.verificationTokenService.getLifetime()?.toHuman();
         const verificationUrl = await this.generateVerificationUrlFor(account);
         const mail = this.mailer
             .createMail()
@@ -84,15 +78,19 @@ export class AccountService {
      */
     protected async generateVerificationUrlFor(account: Account): Promise<string> {
         const tokenPayload = VerificationTokenPayload.for(account);
-        const token = await this.verificationTokenService.create(tokenPayload);
+        const token = await this.verificationTokenService.sign(tokenPayload);
         const url = UrlBuilder.createFromUrl(this.config.momokado.web.url).addPath(
             VIEW_PATHS.auth.account.verification,
         );
         const queryParams = url.getQueryParams();
-        queryParams.add('verification_token', token);
+        queryParams.add(AccountService.VERIFICATION_TOKEN_QUERY_PARAM, token);
         return url.toString();
     }
 
+    /**
+     * Sends a mail notifying about an already existing account.
+     * @param account And account.
+     */
     protected async sendAlreadyExistingMailTo(account: Account): Promise<void> {
         const recoveryUrl = UrlBuilder.createFromUrl(this.config.momokado.web.url)
             .addPath(VIEW_PATHS.auth.account.recovery)
@@ -111,27 +109,42 @@ export class AccountService {
         await this.mailer.send(mail);
     }
 
-    public async verify(request: VerifyRequest): Promise<VerifyResponse> {
-        const accountId = request.accountId;
-        const token = request.token;
-
-        const tokenPayload = await this.verificationTokenService.verify(token);
-
-        if (tokenPayload.accountId !== accountId) {
-            throw new MismatchedVerificationTokenError();
-        }
-
-        const account = await this.accountRepository.get(accountId);
-
-        if (account.email !== tokenPayload.email) {
-            throw new MismatchedVerificationTokenError();
-        }
-
+    /**
+     * Verifies the account provided.
+     * @param account The account to verify.
+     * @returns A verification response.
+     */
+    public async verify(account: Account): Promise<Account> {
         account.verify();
+
         await this.accountRepository.save(account);
 
-        return {
-            accountId: accountId,
-        };
+        return account;
+    }
+
+    /**
+     * Authenticates an account using email and password.
+     * @param email An email.
+     * @param password A password.
+     * @returns An existing user with the provided email and password.
+     * @throws An {@link WrongEmailOrPasswordError} if no user exists with that email-password combination.
+     */
+    public async authenticate(email: string, password: string): Promise<Account> {
+        const account = await this.accountRepository.findByEmail(email);
+        if (!account) {
+            throw new WrongEmailOrPasswordError();
+        }
+        await account.authenticate(password);
+        return account;
+    }
+
+    /**
+     * Gets the account with the specified id.
+     * @param id The id of the account.
+     * @returns The account with {@link id} as id or `null`.
+     */
+    public async get(id: number): Promise<Account | null> {
+        const account = await this.accountRepository.get(id);
+        return account;
     }
 }

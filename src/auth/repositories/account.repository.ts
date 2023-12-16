@@ -1,4 +1,4 @@
-import { Account } from '@momokado/auth/account/account.model';
+import { Account } from '@momokado/auth/models/account.model';
 import { AbstractRepository } from '@momokado/framework/scaffold/abstract.repository';
 import { EntityNotFoundError, IRepository, IRepositoryOptions } from '@momokado/framework/scaffold/repository.protocol';
 import { Injectable } from '@nestjs/common';
@@ -25,7 +25,7 @@ export class AccountRepository extends AbstractRepository<Account> implements IA
     public async findByEmail(email: string, options?: IRepositoryOptions | undefined): Promise<Account | null> {
         const sequelizeOptions = this.getSequelizeOptions(options);
         const entity = await Account.findOne({
-            where: { email: email },
+            where: { email: email.toLowerCase() },
             ...sequelizeOptions,
         });
         return entity;

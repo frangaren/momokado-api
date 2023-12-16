@@ -1,6 +1,6 @@
 import { configureApp } from '@momokado/app';
 import { AppModule } from '@momokado/app.module';
-import { SignUpResponse } from '@momokado/auth/account/dtos/sign-up-response.dto';
+import { SignUpResponse } from '@momokado/auth/dtos/sign-up-response.dto';
 import { IMailer } from '@momokado/framework/mail/mailer.protocol';
 import { MockMailer } from '@momokado/framework/mail/mock.mailer';
 import { HttpStatus, INestApplication } from '@nestjs/common';
