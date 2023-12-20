@@ -1,7 +1,7 @@
 import { UrlBuilder } from '@innova2/url-builder';
 import { configureApp } from '@momokado/app';
 import { AppModule } from '@momokado/app.module';
-import { VerifyResponse } from '@momokado/auth/account/dtos/verify-response.dto';
+import { VerifyResponse } from '@momokado/auth/dtos/verify-response.dto';
 import { IMailer } from '@momokado/framework/mail/mailer.protocol';
 import { MockMailer } from '@momokado/framework/mail/mock.mailer';
 import { HttpStatus, INestApplication } from '@nestjs/common';
@@ -9,7 +9,7 @@ import { Test } from '@nestjs/testing';
 import { AccountTestService } from '@test/utils/auth/account.test-service';
 import request from 'supertest';
 
-describe('POST /api/1/authentication/accounts/:id/verifications', () => {
+describe('POST /api/1/auth/accounts/:id/verifications', () => {
     let app: INestApplication;
     let accountService: AccountTestService;
     let mailer: MockMailer;
@@ -25,7 +25,7 @@ describe('POST /api/1/authentication/accounts/:id/verifications', () => {
         configureApp(app);
         await app.init();
 
-        accountService = new AccountTestService(app.getHttpServer());
+        accountService = new AccountTestService(module, app);
     });
 
     afterEach(async () => {
@@ -42,11 +42,10 @@ describe('POST /api/1/authentication/accounts/:id/verifications', () => {
         const verificationUrl: string = verificationMail.context['verificationUrl'];
         const verificationToken = UrlBuilder.createFromUrl(verificationUrl).getQueryParams().get('verification_token')!;
 
-        const requestDto = { token: verificationToken };
-
         const response = await request(app.getHttpServer())
             .post(`/api/1/auth/accounts/${id}/verifications`)
-            .send(requestDto);
+            .set('Authorization', `Bearer ${verificationToken}`)
+            .send();
 
         expect(response.statusCode).toBe(HttpStatus.OK);
 
@@ -62,11 +61,10 @@ describe('POST /api/1/authentication/accounts/:id/verifications', () => {
         const verificationUrl: string = verificationMail.context['verificationUrl'];
         const verificationToken = UrlBuilder.createFromUrl(verificationUrl).getQueryParams().get('verification_token')!;
 
-        const requestDto = { token: verificationToken };
-
         const response = await request(app.getHttpServer())
             .post(`/api/1/auth/accounts/${id}/verifications`)
-            .send(requestDto);
+            .set('Authorization', `Bearer ${verificationToken}`)
+            .send();
 
         const expectedResponse: VerifyResponse = {
             accountId: id,
@@ -86,9 +84,10 @@ describe('POST /api/1/authentication/accounts/:id/verifications', () => {
         const verificationUrl: string = verificationMail.context['verificationUrl'];
         const verificationToken = UrlBuilder.createFromUrl(verificationUrl).getQueryParams().get('verification_token')!;
 
-        const requestDto = { token: verificationToken };
-
-        await request(app.getHttpServer()).post(`/api/1/auth/accounts/${id}/verifications`).send(requestDto);
+        await request(app.getHttpServer())
+            .post(`/api/1/auth/accounts/${id}/verifications`)
+            .set('Authorization', `Bearer ${verificationToken}`)
+            .send();
 
         const account = await accountService.find(id);
 
@@ -98,18 +97,14 @@ describe('POST /api/1/authentication/accounts/:id/verifications', () => {
         await accountService.delete(id);
     });
 
-    it('should return an error with status 400 if the request is not valid', async () => {
+    it('should return an error with status 401 if no token is provided', async () => {
         const email = 'someone@test.momokado.com';
         const password = '$95ydK\\:>70A';
         const { id } = await accountService.signUp({ email, password });
 
-        const requestDto = {};
+        const response = await request(app.getHttpServer()).post(`/api/1/auth/accounts/${id}/verifications`).send();
 
-        const response = await request(app.getHttpServer())
-            .post(`/api/1/auth/accounts/${id}/verifications`)
-            .send(requestDto);
-
-        expect(response.statusCode).toBe(HttpStatus.BAD_REQUEST);
+        expect(response.statusCode).toBe(HttpStatus.UNAUTHORIZED);
         expect(response.body).toHaveProperty('message');
 
         await accountService.delete(id);
@@ -122,11 +117,11 @@ describe('POST /api/1/authentication/accounts/:id/verifications', () => {
 
         const badToken =
             'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
-        const requestDto = { token: badToken };
 
         const response = await request(app.getHttpServer())
             .post(`/api/1/auth/accounts/${id}/verifications`)
-            .send(requestDto);
+            .set('Authorization', `Bearer ${badToken}`)
+            .send();
 
         expect(response.statusCode).toBe(HttpStatus.UNAUTHORIZED);
         expect(response.body).toHaveProperty('message');
@@ -147,11 +142,10 @@ describe('POST /api/1/authentication/accounts/:id/verifications', () => {
         const password2 = '$95ydK\\:>70A';
         const { id: id2 } = await accountService.signUp({ email: email2, password: password2 });
 
-        const requestDto = { token: verificationToken };
-
         const response = await request(app.getHttpServer())
             .post(`/api/1/auth/accounts/${id2}/verifications`)
-            .send(requestDto);
+            .set('Authorization', `Bearer ${verificationToken}`)
+            .send();
 
         expect(response.statusCode).toBe(HttpStatus.FORBIDDEN);
         expect(response.body).toHaveProperty('message');

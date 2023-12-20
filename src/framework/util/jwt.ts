@@ -73,6 +73,12 @@ export function verify(
     token: string,
     secretOrPublicKey: Secret | GetPublicKeyOrSecret,
     options?: VerifyOptions,
+): Promise<Jwt | JwtPayload | string>;
+
+export function verify(
+    token: string,
+    secretOrPublicKey: Secret | GetPublicKeyOrSecret,
+    options?: VerifyOptions,
 ): Promise<Jwt | JwtPayload | string> {
     return new Promise((resolve, reject) => {
         const callback: VerifyCallback = (error, encoded) => {

@@ -19,9 +19,19 @@ export class DefaultConfig implements IConfig {
         api: {
             port: 3000,
         },
-        verification: {
+        verificationToken: {
             secret: 'KBtfL3JfS5Gr2tV7YAVAbbLzuigmPK3F',
             lifetime: Duration.fromDurationLike({ days: 2 }),
+        },
+        accessToken: {
+            cookieName: 'access-token',
+            secret: 'gvinJxkjWPDcJHVyExVwI2OOjogxPKjK',
+            lifetime: Duration.fromDurationLike({ minutes: 5 }),
+        },
+        refreshToken: {
+            cookieName: 'refresh-token',
+            secret: 'KLNWwrY1SJT5tGqyGndAMLbO3cwgQcSR',
+            lifetime: Duration.fromDurationLike({ month: 1 }),
         },
     };
 

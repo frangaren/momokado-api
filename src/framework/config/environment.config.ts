@@ -50,10 +50,24 @@ export class EnvironmentConfig implements DeepPartial<IConfig> {
             api: {
                 port: process.env['MOMOKADO_API_PORT'] ? parseInt(process.env['MOMOKADO_API_PORT']) : undefined,
             },
-            verification: {
-                secret: process.env['MOMOKADO_VERIFICATION_SECRET'],
-                lifetime: process.env['MOMOKADO_VERIFICATION_LIFETIME']
-                    ? Duration.fromMillis(parseInt(process.env['MOMOKADO_VERIFICATION_LIFETIME']))
+            verificationToken: {
+                secret: process.env['MOMOKADO_VERIFICATION_TOKEN_SECRET'],
+                lifetime: process.env['MOMOKADO_VERIFICATION_TOKEN_LIFETIME']
+                    ? Duration.fromMillis(parseInt(process.env['MOMOKADO_VERIFICATION_TOKEN_LIFETIME']))
+                    : undefined,
+            },
+            accessToken: {
+                cookieName: process.env['MOMOKADO_ACCESS_TOKEN_NAME'],
+                secret: process.env['MOMOKADO_ACCESS_TOKEN_SECRET'],
+                lifetime: process.env['MOMOKADO_ACCESS_TOKEN_LIFETIME']
+                    ? Duration.fromMillis(parseInt(process.env['MOMOKADO_ACCESS_TOKEN_LIFETIME']))
+                    : undefined,
+            },
+            refreshToken: {
+                cookieName: process.env['MOMOKADO_REFRESH_TOKEN_NAME'],
+                secret: process.env['MOMOKADO_REFRESH_TOKEN_SECRET'],
+                lifetime: process.env['MOMOKADO_REFRESH_TOKEN_LIFETIME']
+                    ? Duration.fromMillis(parseInt(process.env['MOMOKADO_REFRESH_TOKEN_LIFETIME']))
                     : undefined,
             },
         };

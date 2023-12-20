@@ -1,6 +1,6 @@
 import { configureApp } from '@momokado/app';
 import { AppModule } from '@momokado/app.module';
-import { SignUpResponse } from '@momokado/auth/account/dtos/sign-up-response.dto';
+import { SignUpResponse } from '@momokado/auth/dtos/sign-up-response.dto';
 import { IMailer } from '@momokado/framework/mail/mailer.protocol';
 import { MockMailer } from '@momokado/framework/mail/mock.mailer';
 import { HttpStatus, INestApplication } from '@nestjs/common';
@@ -8,7 +8,7 @@ import { Test } from '@nestjs/testing';
 import { AccountTestService } from '@test/utils/auth/account.test-service';
 import request from 'supertest';
 
-describe('POST /api/1/authentication/accounts', () => {
+describe('POST /api/1/auth/accounts', () => {
     let app: INestApplication;
     let mailer: MockMailer;
     let accountService: AccountTestService;
@@ -24,7 +24,7 @@ describe('POST /api/1/authentication/accounts', () => {
         configureApp(app);
         await app.init();
 
-        accountService = new AccountTestService(app.getHttpServer());
+        accountService = new AccountTestService(module, app);
     });
 
     afterEach(async () => {

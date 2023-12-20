@@ -1,3 +1,4 @@
+import { WrongEmailOrPasswordError } from '@momokado/auth/errors/wrong-email-or-password.error';
 import bcrypt from 'bcrypt';
 import { Column, DataType, Index, Model, Table } from 'sequelize-typescript';
 
@@ -52,7 +53,7 @@ export class Account extends Model<AccountAttributes, AccountCreationAttributes>
     public static async signUp(email: string, password: string): Promise<Account> {
         const passwordHash = await bcrypt.hash(password, Account.HASHING_ROUNDS);
         const account = new Account({
-            email: email,
+            email: email.toLowerCase(),
             passwordHash: passwordHash,
         });
         return account;
@@ -64,6 +65,18 @@ export class Account extends Model<AccountAttributes, AccountCreationAttributes>
     public verify(): void {
         if (this.verified) return;
         this.verified = true;
+    }
+
+    /**
+     * Authenticates an account.
+     * @param password The password used to authenticate.
+     * @throws An {@link WrongEmailOrPasswordError} if the email or the password are not correct.
+     */
+    public async authenticate(password: string): Promise<void> {
+        const passwordsMatch = await bcrypt.compare(password, this.passwordHash);
+        if (!passwordsMatch) {
+            throw new WrongEmailOrPasswordError();
+        }
     }
 }
 

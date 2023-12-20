@@ -38,9 +38,19 @@ export class MultiConfig implements IConfig {
             api: {
                 port: this.get('momokado', 'api', 'port'),
             },
-            verification: {
-                secret: this.get('momokado', 'verification', 'secret'),
-                lifetime: this.get('momokado', 'verification', 'lifetime'),
+            verificationToken: {
+                secret: this.get('momokado', 'verificationToken', 'secret'),
+                lifetime: this.get('momokado', 'verificationToken', 'lifetime'),
+            },
+            accessToken: {
+                cookieName: this.get('momokado', 'accessToken', 'cookieName'),
+                secret: this.get('momokado', 'accessToken', 'secret'),
+                lifetime: this.get('momokado', 'accessToken', 'lifetime'),
+            },
+            refreshToken: {
+                cookieName: this.get('momokado', 'refreshToken', 'cookieName'),
+                secret: this.get('momokado', 'refreshToken', 'secret'),
+                lifetime: this.get('momokado', 'refreshToken', 'lifetime'),
             },
         };
         this.database = {
