@@ -39,15 +39,25 @@ export interface IMomokadoConfig {
      */
     readonly web: IMomokadoWebConfig;
 
-    /**
+    /**sss
      * The options related to the API.
      */
     readonly api: IMomokadoApiConfig;
 
     /**
-     * The settings for the verification.
+     * The settings for the verification token.
      */
-    readonly verification: IMomokadoVerificationConfig;
+    readonly verificationToken: ITokenConfig;
+
+    /**
+     * The settings for the refresh token.
+     */
+    readonly refreshToken: ICookieTokenConfig;
+
+    /**
+     * The settings for the access token.
+     */
+    readonly accessToken: ICookieTokenConfig;
 }
 
 /**
@@ -71,18 +81,25 @@ export interface IMomokadoApiConfig {
 }
 
 /**
- * The config for the Momokado account verification.
+ * The config for a Momokado token.
  */
-export interface IMomokadoVerificationConfig {
+export interface ITokenConfig {
     /**
-     * The secret used to sign the tokens.
+     * The secret used to sign the token.
      */
     readonly secret: string;
 
     /**
-     * The lifetime of the tokens in seconds.
+     * The lifetime of the token in seconds.
      */
     readonly lifetime: Duration;
+}
+
+/**
+ * The config for a Momokado token that is stored in a cookie.
+ */
+export interface ICookieTokenConfig extends ITokenConfig {
+    readonly cookieName: string;
 }
 
 /**

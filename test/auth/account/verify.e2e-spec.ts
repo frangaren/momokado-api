@@ -9,7 +9,7 @@ import { Test } from '@nestjs/testing';
 import { AccountTestService } from '@test/utils/auth/account.test-service';
 import request from 'supertest';
 
-describe('POST /api/1/authentication/accounts/:id/verifications', () => {
+describe('POST /api/1/auth/accounts/:id/verifications', () => {
     let app: INestApplication;
     let accountService: AccountTestService;
     let mailer: MockMailer;
@@ -25,7 +25,7 @@ describe('POST /api/1/authentication/accounts/:id/verifications', () => {
         configureApp(app);
         await app.init();
 
-        accountService = new AccountTestService(app.getHttpServer());
+        accountService = new AccountTestService(module, app);
     });
 
     afterEach(async () => {

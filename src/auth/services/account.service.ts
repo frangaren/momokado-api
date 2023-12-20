@@ -1,8 +1,12 @@
 import { UrlBuilder } from '@innova2/url-builder';
+import { AccessTokenPayload } from '@momokado/auth/dtos/access-token-payload.dto';
+import { RefreshTokenPayload } from '@momokado/auth/dtos/refresh-token-payload.dto';
 import { VerificationTokenPayload } from '@momokado/auth/dtos/verification-token-payload.dto';
 import { WrongEmailOrPasswordError } from '@momokado/auth/errors/wrong-email-or-password.error';
 import { Account } from '@momokado/auth/models/account.model';
 import { IAccountRepository } from '@momokado/auth/repositories/account.repository';
+import { IAccessTokenService } from '@momokado/auth/services/access-token.service';
+import { IRefreshTokenService } from '@momokado/auth/services/refresh-token.service';
 import { IVerificationTokenService } from '@momokado/auth/services/verification-token.service';
 import { IConfig } from '@momokado/framework/config/config.protocol';
 import { IMailer } from '@momokado/framework/mail/mailer.protocol';
@@ -31,6 +35,8 @@ export class AccountService {
         @Inject(IMailer) private readonly mailer: IMailer,
         @Inject(IAccountRepository) private readonly accountRepository: IAccountRepository,
         @Inject(IVerificationTokenService) private readonly verificationTokenService: IVerificationTokenService,
+        @Inject(IAccessTokenService) private readonly accessTokenService: IAccessTokenService,
+        @Inject(IRefreshTokenService) private readonly refreshTokenService: IRefreshTokenService,
     ) {}
 
     /**
@@ -146,5 +152,35 @@ export class AccountService {
     public async get(id: number): Promise<Account | null> {
         const account = await this.accountRepository.get(id);
         return account;
+    }
+
+    /**
+     * Signs an account in.
+     * @param account The account to sign in.
+     * @returns The access and refresh tokens.
+     */
+    public async signIn(account: Account): Promise<{ accessToken: string; refreshToken: string }> {
+        const accessTokenPayload = AccessTokenPayload.for(account);
+        const accessToken = await this.accessTokenService.sign(accessTokenPayload);
+
+        const refreshTokenPayload = RefreshTokenPayload.for(account);
+        const refreshToken = await this.refreshTokenService.sign(refreshTokenPayload);
+
+        return { accessToken, refreshToken };
+    }
+
+    /**
+     * Refresh an account session.
+     * @param account The account whose session we want to refresh.
+     * @returns The access and refresh tokens.
+     */
+    public async refresh(account: Account): Promise<{ accessToken: string; refreshToken: string }> {
+        const accessTokenPayload = AccessTokenPayload.for(account);
+        const accessToken = await this.accessTokenService.sign(accessTokenPayload);
+
+        const refreshTokenPayload = RefreshTokenPayload.for(account);
+        const refreshToken = await this.refreshTokenService.sign(refreshTokenPayload);
+
+        return { accessToken, refreshToken };
     }
 }

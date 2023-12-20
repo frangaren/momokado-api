@@ -1,12 +1,16 @@
 import { AccountController } from '@momokado/auth/controllers/account.controller';
 import { Account } from '@momokado/auth/models/account.model';
 import { AccountRepository, IAccountRepository } from '@momokado/auth/repositories/account.repository';
+import { IAccessTokenService, createAccessTokenService } from '@momokado/auth/services/access-token.service';
 import { AccountService } from '@momokado/auth/services/account.service';
+import { IRefreshTokenService, createRefreshTokenService } from '@momokado/auth/services/refresh-token.service';
 import {
     IVerificationTokenService,
     createVerificationTokenService,
 } from '@momokado/auth/services/verification-token.service';
+import { AccessTokenStrategy } from '@momokado/auth/strategies/access-token.strategy';
 import { EmailAndPasswordStrategy } from '@momokado/auth/strategies/email-and-password.strategy';
+import { RefreshTokenStrategy } from '@momokado/auth/strategies/refresh-token.strategy';
 import { VerificationTokenStrategy } from '@momokado/auth/strategies/verification-token.strategy';
 import { ConfigModule } from '@momokado/framework/config/config.module';
 import { IConfig } from '@momokado/framework/config/config.protocol';
@@ -27,14 +31,26 @@ import { PassportModule } from '@nestjs/passport';
     ],
     controllers: [AccountController],
     providers: [
+        AccessTokenStrategy,
         AccountService,
         EmailAndPasswordStrategy,
+        {
+            provide: IAccessTokenService,
+            useFactory: createAccessTokenService,
+            inject: [IConfig],
+        },
         { provide: IAccountRepository, useClass: AccountRepository },
+        {
+            provide: IRefreshTokenService,
+            useFactory: createRefreshTokenService,
+            inject: [IConfig],
+        },
         {
             provide: IVerificationTokenService,
             useFactory: createVerificationTokenService,
             inject: [IConfig],
         },
+        RefreshTokenStrategy,
         VerificationTokenStrategy,
     ],
 })

@@ -1,6 +1,7 @@
 import { AppModule } from '@momokado/app.module';
 import { INestApplication, ValidationPipe, VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import cookieParser from 'cookie-parser';
 import { Logger, LoggerErrorInterceptor } from 'nestjs-pino';
 
 /**
@@ -19,6 +20,8 @@ export async function createApp(): Promise<INestApplication> {
  */
 export function configureApp(app: INestApplication): void {
     app.useLogger(app.get(Logger));
+
+    app.use(cookieParser());
 
     app.setGlobalPrefix('api');
     app.enableVersioning({

@@ -18,8 +18,8 @@ export const IVerificationTokenService = Symbol('IVerificationTokenService');
 export function createVerificationTokenService(config: IConfig): IVerificationTokenService {
     return new TokenService({
         payloadType: VerificationTokenPayload,
-        secret: config.momokado.verification.secret,
-        lifetime: config.momokado.verification.lifetime,
+        secret: config.momokado.verificationToken.secret,
+        lifetime: config.momokado.verificationToken.lifetime,
         getSubject(payload) {
             return payload.accountId.toString();
         },

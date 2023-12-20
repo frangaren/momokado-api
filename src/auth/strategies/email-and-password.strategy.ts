@@ -1,3 +1,4 @@
+import { AccountNotVerifiedError } from '@momokado/auth/errors/account-not-verified.error';
 import { Account } from '@momokado/auth/models/account.model';
 import { AccountService } from '@momokado/auth/services/account.service';
 import { Inject, Injectable } from '@nestjs/common';
@@ -14,7 +15,10 @@ export class EmailAndPasswordStrategy extends PassportStrategy(Strategy, 'email-
      * @param accountService An instance of {@link AccountService}.
      */
     public constructor(@Inject(AccountService) private readonly accountService: AccountService) {
-        super();
+        super({
+            usernameField: 'email',
+            passwordField: 'password',
+        });
     }
 
     /**
@@ -25,6 +29,11 @@ export class EmailAndPasswordStrategy extends PassportStrategy(Strategy, 'email-
      */
     public async validate(email: string, password: string): Promise<Account> {
         const account = await this.accountService.authenticate(email, password);
+
+        if (!account.verified) {
+            throw new AccountNotVerifiedError(account);
+        }
+
         return account;
     }
 }

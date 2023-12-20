@@ -1,4 +1,4 @@
-import { MismatchedVerificationTokenError } from '@momokado/auth/errors/mismatched-verification-token-error';
+import { MismatchedVerificationTokenError } from '@momokado/auth/errors/mismatched-verification-token.error';
 import { Account } from '@momokado/auth/models/account.model';
 import { AccountService } from '@momokado/auth/services/account.service';
 import { IVerificationTokenService } from '@momokado/auth/services/verification-token.service';
