@@ -99,7 +99,7 @@ describe('PUT /api/1/auth/sessions', () => {
             .set(
                 'Cookie',
                 formatCookies({
-                    refreshToken: badRefreshToken,
+                    ['refresh-token']: badRefreshToken,
                 }),
             )
             .send();

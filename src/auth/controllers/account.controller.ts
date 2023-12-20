@@ -1,6 +1,7 @@
 import { SignUpRequest } from '@momokado/auth/dtos/sign-up-request.dto';
 import { SignUpResponse } from '@momokado/auth/dtos/sign-up-response.dto';
 import { VerifyResponse } from '@momokado/auth/dtos/verify-response.dto';
+import { AccessGuard } from '@momokado/auth/guards/access.auth-guard';
 import { RefreshGuard } from '@momokado/auth/guards/refresh.auth-guard';
 import { SignInAuthGuard } from '@momokado/auth/guards/sign-in.auth-guard';
 import { VerificationGuard } from '@momokado/auth/guards/verification.auth-guard';
@@ -10,6 +11,7 @@ import { IConfig } from '@momokado/framework/config/config.protocol';
 import {
     Body,
     Controller,
+    Delete,
     HttpCode,
     HttpStatus,
     Inject,
@@ -123,6 +125,36 @@ export class AccountController {
         });
 
         response.cookie(this.config.momokado.refreshToken.cookieName, refreshToken, {
+            httpOnly: true,
+            sameSite: 'strict',
+            secure: true,
+        });
+
+        response.json({
+            accountId: account.id,
+        });
+    }
+
+    /**
+     * Signs outs of a session.
+     * @param request The Express request.
+     * @param response The Express response.
+     * @returns A refresh response.
+     */
+    @UseGuards(AccessGuard)
+    @Delete('/sessions')
+    @Version('1')
+    @HttpCode(HttpStatus.OK)
+    public signOut(@Req() request: Request, @Res() response: Response): void {
+        const account = request.user as Account;
+
+        response.clearCookie(this.config.momokado.accessToken.cookieName, {
+            httpOnly: true,
+            sameSite: 'strict',
+            secure: true,
+        });
+
+        response.clearCookie(this.config.momokado.refreshToken.cookieName, {
             httpOnly: true,
             sameSite: 'strict',
             secure: true,
