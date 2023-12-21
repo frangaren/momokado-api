@@ -78,8 +78,8 @@ describe('PUT /api/1/auth/sessions', () => {
             .send();
 
         const expectedCookies = {
-            ['access-token']: expect.any(String),
-            ['refresh-token']: expect.any(String),
+            access_token: expect.any(String),
+            refresh_token: expect.any(String),
         };
         const cookies = getCookies(response);
         expect(cookies).toEqual(expectedCookies);
@@ -99,7 +99,7 @@ describe('PUT /api/1/auth/sessions', () => {
             .set(
                 'Cookie',
                 formatCookies({
-                    ['refresh-token']: badRefreshToken,
+                    refresh_token: badRefreshToken,
                 }),
             )
             .send();

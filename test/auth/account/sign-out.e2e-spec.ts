@@ -78,8 +78,8 @@ describe('DELETE /api/1/auth/sessions', () => {
             .send();
 
         const expectedCookies = {
-            ['access-token']: '',
-            ['refresh-token']: '',
+            access_token: '',
+            refresh_token: '',
         };
 
         const cookies = getCookies(response);
@@ -100,7 +100,7 @@ describe('DELETE /api/1/auth/sessions', () => {
             .set(
                 'Cookie',
                 formatCookies({
-                    ['access-token']: badAccessToken,
+                    access_token: badAccessToken,
                 }),
             )
             .send();

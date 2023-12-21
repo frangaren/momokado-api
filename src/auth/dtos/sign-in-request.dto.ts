@@ -1,22 +1,17 @@
-import { Expose } from 'class-transformer';
-import { IsEmail, IsNotEmpty } from 'class-validator';
+import { Credentials } from '@momokado/auth/dtos/credentials.dto';
+import { Expose, Type } from 'class-transformer';
+import { IsNotEmpty, ValidateNested } from 'class-validator';
 
 /**
  * A request to sign in.
  */
 export class SignInRequest {
     /**
-     * The email of the account.
+     * The credentials of the account.
      */
     @Expose()
-    @IsEmail()
+    @ValidateNested()
+    @Type(() => Credentials)
     @IsNotEmpty()
-    public email!: string;
-
-    /**
-     * The password of the account.
-     */
-    @Expose()
-    @IsNotEmpty()
-    public password!: string;
+    public credentials!: Credentials;
 }

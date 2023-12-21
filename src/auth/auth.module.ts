@@ -3,13 +3,15 @@ import { Account } from '@momokado/auth/models/account.model';
 import { AccountRepository, IAccountRepository } from '@momokado/auth/repositories/account.repository';
 import { IAccessTokenService, createAccessTokenService } from '@momokado/auth/services/access-token.service';
 import { AccountService } from '@momokado/auth/services/account.service';
+import { IRecoverTokenService, createRecoverTokenService } from '@momokado/auth/services/recover-token.service';
 import { IRefreshTokenService, createRefreshTokenService } from '@momokado/auth/services/refresh-token.service';
 import {
     IVerificationTokenService,
     createVerificationTokenService,
 } from '@momokado/auth/services/verification-token.service';
 import { AccessTokenStrategy } from '@momokado/auth/strategies/access-token.strategy';
-import { EmailAndPasswordStrategy } from '@momokado/auth/strategies/email-and-password.strategy';
+import { CredentialsStrategy } from '@momokado/auth/strategies/credentials.strategy';
+import { RecoverTokenStrategy } from '@momokado/auth/strategies/recover-token.strategy';
 import { RefreshTokenStrategy } from '@momokado/auth/strategies/refresh-token.strategy';
 import { VerificationTokenStrategy } from '@momokado/auth/strategies/verification-token.strategy';
 import { ConfigModule } from '@momokado/framework/config/config.module';
@@ -33,13 +35,18 @@ import { PassportModule } from '@nestjs/passport';
     providers: [
         AccessTokenStrategy,
         AccountService,
-        EmailAndPasswordStrategy,
+        CredentialsStrategy,
         {
             provide: IAccessTokenService,
             useFactory: createAccessTokenService,
             inject: [IConfig],
         },
         { provide: IAccountRepository, useClass: AccountRepository },
+        {
+            provide: IRecoverTokenService,
+            useFactory: createRecoverTokenService,
+            inject: [IConfig],
+        },
         {
             provide: IRefreshTokenService,
             useFactory: createRefreshTokenService,
@@ -50,6 +57,7 @@ import { PassportModule } from '@nestjs/passport';
             useFactory: createVerificationTokenService,
             inject: [IConfig],
         },
+        RecoverTokenStrategy,
         RefreshTokenStrategy,
         VerificationTokenStrategy,
     ],

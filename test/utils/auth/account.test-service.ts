@@ -1,5 +1,6 @@
 import { UrlBuilder } from '@innova2/url-builder';
-import { SignInRequest } from '@momokado/auth/dtos/sign-in-request.dto';
+import { Credentials } from '@momokado/auth/dtos/credentials.dto';
+import { RecoverRequestRequest } from '@momokado/auth/dtos/recover-reqeuest-request.dto';
 import { SignUpRequest } from '@momokado/auth/dtos/sign-up-request.dto';
 import { SignUpResponse } from '@momokado/auth/dtos/sign-up-response.dto';
 import { VerifyResponse } from '@momokado/auth/dtos/verify-response.dto';
@@ -27,7 +28,7 @@ export class AccountTestService {
         return body;
     }
 
-    public async find(id: number): Promise<Account | null> {
+    public async get(id: number): Promise<Account | null> {
         const account = await Account.findByPk(id);
         return account;
     }
@@ -38,7 +39,7 @@ export class AccountTestService {
     }
 
     public async verify(id: number): Promise<VerifyResponse> {
-        const account = await this.find(id);
+        const account = await this.get(id);
 
         expect(account).toBeDefined();
 
@@ -55,13 +56,27 @@ export class AccountTestService {
         return body;
     }
 
-    public async signIn(requestDto: Like<SignInRequest>): Promise<{ 'access-token': string; 'refresh-token': string }> {
-        const response = await request(this.server).post(`/api/1/auth/sessions`).send(requestDto);
+    public async signIn(credentials: Like<Credentials>): Promise<{ access_token: string; refresh_token: string }> {
+        const response = await request(this.server).post(`/api/1/auth/sessions`).send({ credentials });
         const cookies = getCookies(response);
         const result = {
-            ['access-token']: cookies['access-token']!,
-            ['refresh-token']: cookies['refresh-token']!,
+            access_token: cookies['access_token']!,
+            refresh_token: cookies['refresh_token']!,
         };
         return result;
+    }
+
+    public async requestRecover(email: string): Promise<string> {
+        const requestDto: Like<RecoverRequestRequest> = {
+            email: email,
+        };
+
+        await request(this.server).post(`/api/1/auth/recover-requests`).send(requestDto);
+
+        const recoverMail = this.mailer.findOne({ to: [email], template: 'auth/account/recover' });
+        const recoverUrl: string = recoverMail!.context['recoverUrl'];
+        const recoverToken = UrlBuilder.createFromUrl(recoverUrl).getQueryParams().get('recover_token')! as string;
+
+        return recoverToken;
     }
 }

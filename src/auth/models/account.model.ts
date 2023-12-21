@@ -78,6 +78,24 @@ export class Account extends Model<AccountAttributes, AccountCreationAttributes>
             throw new WrongEmailOrPasswordError();
         }
     }
+
+    /**
+     * Sets the password of an account.
+     * @param password The new password.
+     */
+    public async setPassword(password: string): Promise<void> {
+        const passwordHash = await bcrypt.hash(password, Account.HASHING_ROUNDS);
+        this.passwordHash = passwordHash;
+    }
+
+    /**
+     * Sets the email of an account.
+     * @param email The new email.
+     */
+    public setEmail(email: string): void {
+        this.email = email.toLowerCase();
+        this.verified = false;
+    }
 }
 
 interface AccountAttributes {

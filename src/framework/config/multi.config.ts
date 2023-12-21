@@ -39,6 +39,7 @@ export class MultiConfig implements IConfig {
                 port: this.get('momokado', 'api', 'port'),
             },
             verificationToken: {
+                queryName: this.get('momokado', 'verificationToken', 'queryName'),
                 secret: this.get('momokado', 'verificationToken', 'secret'),
                 lifetime: this.get('momokado', 'verificationToken', 'lifetime'),
             },
@@ -51,6 +52,11 @@ export class MultiConfig implements IConfig {
                 cookieName: this.get('momokado', 'refreshToken', 'cookieName'),
                 secret: this.get('momokado', 'refreshToken', 'secret'),
                 lifetime: this.get('momokado', 'refreshToken', 'lifetime'),
+            },
+            recoverToken: {
+                queryName: this.get('momokado', 'recoverToken', 'queryName'),
+                secret: this.get('momokado', 'recoverToken', 'secret'),
+                lifetime: this.get('momokado', 'recoverToken', 'lifetime'),
             },
         };
         this.database = {

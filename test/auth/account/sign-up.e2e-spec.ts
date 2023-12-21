@@ -70,7 +70,7 @@ describe('POST /api/1/auth/accounts', () => {
         const response = await request(app.getHttpServer()).post('/api/1/auth/accounts').send(requestDto);
         const body = response.body as SignUpResponse;
 
-        const account = await accountService.find(body.id);
+        const account = await accountService.get(body.id);
 
         expect(account).not.toBeNull();
 

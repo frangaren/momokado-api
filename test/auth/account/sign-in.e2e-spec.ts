@@ -37,8 +37,10 @@ describe('POST /api/1/auth/sessions', () => {
         await accountService.verify(id);
 
         const requestDto: Like<SignInRequest> = {
-            email,
-            password,
+            credentials: {
+                email,
+                password,
+            },
         };
         const response = await request(app.getHttpServer()).post(`/api/1/auth/sessions`).send(requestDto);
 
@@ -54,8 +56,10 @@ describe('POST /api/1/auth/sessions', () => {
         await accountService.verify(id);
 
         const requestDto: Like<SignInRequest> = {
-            email,
-            password,
+            credentials: {
+                email,
+                password,
+            },
         };
         const response = await request(app.getHttpServer()).post(`/api/1/auth/sessions`).send(requestDto);
 
@@ -74,14 +78,16 @@ describe('POST /api/1/auth/sessions', () => {
         await accountService.verify(id);
 
         const requestDto: Like<SignInRequest> = {
-            email,
-            password,
+            credentials: {
+                email,
+                password,
+            },
         };
         const response = await request(app.getHttpServer()).post(`/api/1/auth/sessions`).send(requestDto);
 
         const expectedCookies = {
-            ['access-token']: expect.any(String),
-            ['refresh-token']: expect.any(String),
+            access_token: expect.any(String),
+            refresh_token: expect.any(String),
         };
         expect(getCookies(response)).toEqual(expectedCookies);
 
@@ -96,8 +102,10 @@ describe('POST /api/1/auth/sessions', () => {
 
         const badEmail = 'none@test.momokado.com';
         const requestDto: Like<SignInRequest> = {
-            email: badEmail,
-            password,
+            credentials: {
+                email: badEmail,
+                password,
+            },
         };
         const response = await request(app.getHttpServer()).post(`/api/1/auth/sessions`).send(requestDto);
 
@@ -114,8 +122,10 @@ describe('POST /api/1/auth/sessions', () => {
 
         const badPassword = 'badP@55w0rd';
         const requestDto: Like<SignInRequest> = {
-            email,
-            password: badPassword,
+            credentials: {
+                email,
+                password: badPassword,
+            },
         };
         const response = await request(app.getHttpServer()).post(`/api/1/auth/sessions`).send(requestDto);
 
@@ -130,8 +140,10 @@ describe('POST /api/1/auth/sessions', () => {
         const { id } = await accountService.signUp({ email, password });
 
         const requestDto: Like<SignInRequest> = {
-            email,
-            password,
+            credentials: {
+                email,
+                password,
+            },
         };
         const response = await request(app.getHttpServer()).post(`/api/1/auth/sessions`).send(requestDto);
 
