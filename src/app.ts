@@ -1,3 +1,5 @@
+import 'reflect-metadata';
+
 import { AppModule } from '@momokado/app.module';
 import { INestApplication, ValidationPipe, VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';

@@ -89,7 +89,7 @@ describe('POST /api/1/auth/accounts/:id/verifications', () => {
             .set('Authorization', `Bearer ${verificationToken}`)
             .send();
 
-        const account = await accountService.find(id);
+        const account = await accountService.get(id);
 
         expect(account).not.toBeNull();
         expect(account!.verified).toBeTruthy();

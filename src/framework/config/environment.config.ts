@@ -51,23 +51,31 @@ export class EnvironmentConfig implements DeepPartial<IConfig> {
                 port: process.env['MOMOKADO_API_PORT'] ? parseInt(process.env['MOMOKADO_API_PORT']) : undefined,
             },
             verificationToken: {
+                queryName: process.env['MOMOKADO_VERIFICATION_TOKEN_QUERY_NAME'],
                 secret: process.env['MOMOKADO_VERIFICATION_TOKEN_SECRET'],
                 lifetime: process.env['MOMOKADO_VERIFICATION_TOKEN_LIFETIME']
                     ? Duration.fromMillis(parseInt(process.env['MOMOKADO_VERIFICATION_TOKEN_LIFETIME']))
                     : undefined,
             },
             accessToken: {
-                cookieName: process.env['MOMOKADO_ACCESS_TOKEN_NAME'],
+                cookieName: process.env['MOMOKADO_ACCESS_TOKEN_COOKIE_NAME'],
                 secret: process.env['MOMOKADO_ACCESS_TOKEN_SECRET'],
                 lifetime: process.env['MOMOKADO_ACCESS_TOKEN_LIFETIME']
                     ? Duration.fromMillis(parseInt(process.env['MOMOKADO_ACCESS_TOKEN_LIFETIME']))
                     : undefined,
             },
             refreshToken: {
-                cookieName: process.env['MOMOKADO_REFRESH_TOKEN_NAME'],
+                cookieName: process.env['MOMOKADO_REFRESH_TOKEN_COOKIE_NAME'],
                 secret: process.env['MOMOKADO_REFRESH_TOKEN_SECRET'],
                 lifetime: process.env['MOMOKADO_REFRESH_TOKEN_LIFETIME']
                     ? Duration.fromMillis(parseInt(process.env['MOMOKADO_REFRESH_TOKEN_LIFETIME']))
+                    : undefined,
+            },
+            recoverToken: {
+                queryName: process.env['MOMOKADO_RECOVER_TOKEN_QUERY_NAME'],
+                secret: process.env['MOMOKADO_RECOVER_TOKEN_SECRET'],
+                lifetime: process.env['MOMOKADO_RECOVER_TOKEN_LIFETIME']
+                    ? Duration.fromMillis(parseInt(process.env['MOMOKADO_RECOVER_TOKEN_LIFETIME']))
                     : undefined,
             },
         };

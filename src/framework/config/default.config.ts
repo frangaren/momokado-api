@@ -20,18 +20,24 @@ export class DefaultConfig implements IConfig {
             port: 3000,
         },
         verificationToken: {
+            queryName: 'verification_token',
             secret: 'KBtfL3JfS5Gr2tV7YAVAbbLzuigmPK3F',
             lifetime: Duration.fromDurationLike({ days: 2 }),
         },
         accessToken: {
-            cookieName: 'access-token',
+            cookieName: 'access_token',
             secret: 'gvinJxkjWPDcJHVyExVwI2OOjogxPKjK',
             lifetime: Duration.fromDurationLike({ minutes: 5 }),
         },
         refreshToken: {
-            cookieName: 'refresh-token',
+            cookieName: 'refresh_token',
             secret: 'KLNWwrY1SJT5tGqyGndAMLbO3cwgQcSR',
             lifetime: Duration.fromDurationLike({ month: 1 }),
+        },
+        recoverToken: {
+            queryName: 'recover_token',
+            secret: 'jcFlc2UxkpaOrSL8PqSzM3ZpsnDYVuwL',
+            lifetime: Duration.fromDurationLike({ minutes: 30 }),
         },
     };
 

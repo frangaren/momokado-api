@@ -9,15 +9,15 @@ import { Strategy } from 'passport-local';
  * Authenticates a user using email and password.
  */
 @Injectable()
-export class EmailAndPasswordStrategy extends PassportStrategy(Strategy, 'email-and-password') {
+export class CredentialsStrategy extends PassportStrategy(Strategy, 'credentials') {
     /**
-     * Constructor for {@link EmailAndPasswordStrategy}.
+     * Constructor for {@link CredentialsStrategy}.
      * @param accountService An instance of {@link AccountService}.
      */
     public constructor(@Inject(AccountService) private readonly accountService: AccountService) {
         super({
-            usernameField: 'email',
-            passwordField: 'password',
+            usernameField: 'credentials[]email',
+            passwordField: 'credentials[]password',
         });
     }
 

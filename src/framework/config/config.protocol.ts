@@ -47,7 +47,7 @@ export interface IMomokadoConfig {
     /**
      * The settings for the verification token.
      */
-    readonly verificationToken: ITokenConfig;
+    readonly verificationToken: IQueryTokenConfig;
 
     /**
      * The settings for the refresh token.
@@ -58,6 +58,11 @@ export interface IMomokadoConfig {
      * The settings for the access token.
      */
     readonly accessToken: ICookieTokenConfig;
+
+    /**
+     * The settings for the recover token.
+     */
+    readonly recoverToken: IQueryTokenConfig;
 }
 
 /**
@@ -100,6 +105,10 @@ export interface ITokenConfig {
  */
 export interface ICookieTokenConfig extends ITokenConfig {
     readonly cookieName: string;
+}
+
+export interface IQueryTokenConfig extends ITokenConfig {
+    readonly queryName: string;
 }
 
 /**

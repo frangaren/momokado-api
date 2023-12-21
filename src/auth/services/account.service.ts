@@ -1,11 +1,13 @@
 import { UrlBuilder } from '@innova2/url-builder';
 import { AccessTokenPayload } from '@momokado/auth/dtos/access-token-payload.dto';
+import { RecoverTokenPayload } from '@momokado/auth/dtos/recover-token-payload.dto';
 import { RefreshTokenPayload } from '@momokado/auth/dtos/refresh-token-payload.dto';
 import { VerificationTokenPayload } from '@momokado/auth/dtos/verification-token-payload.dto';
 import { WrongEmailOrPasswordError } from '@momokado/auth/errors/wrong-email-or-password.error';
 import { Account } from '@momokado/auth/models/account.model';
 import { IAccountRepository } from '@momokado/auth/repositories/account.repository';
 import { IAccessTokenService } from '@momokado/auth/services/access-token.service';
+import { IRecoverTokenService } from '@momokado/auth/services/recover-token.service';
 import { IRefreshTokenService } from '@momokado/auth/services/refresh-token.service';
 import { IVerificationTokenService } from '@momokado/auth/services/verification-token.service';
 import { IConfig } from '@momokado/framework/config/config.protocol';
@@ -18,11 +20,6 @@ import { Inject, Injectable } from '@nestjs/common';
  */
 @Injectable()
 export class AccountService {
-    /**
-     * The name of the query param for the verification token.
-     */
-    private static readonly VERIFICATION_TOKEN_QUERY_PARAM = 'verification_token';
-
     /**
      * Constructor for {@link AccountService}.
      * @param config An instance of {@link IConfig}.
@@ -37,6 +34,7 @@ export class AccountService {
         @Inject(IVerificationTokenService) private readonly verificationTokenService: IVerificationTokenService,
         @Inject(IAccessTokenService) private readonly accessTokenService: IAccessTokenService,
         @Inject(IRefreshTokenService) private readonly refreshTokenService: IRefreshTokenService,
+        @Inject(IRecoverTokenService) private readonly recoverTokenService: IRecoverTokenService,
     ) {}
 
     /**
@@ -86,10 +84,10 @@ export class AccountService {
         const tokenPayload = VerificationTokenPayload.for(account);
         const token = await this.verificationTokenService.sign(tokenPayload);
         const url = UrlBuilder.createFromUrl(this.config.momokado.web.url).addPath(
-            VIEW_PATHS.auth.account.verification,
+            VIEW_PATHS.auth.account.completeVerification,
         );
         const queryParams = url.getQueryParams();
-        queryParams.add(AccountService.VERIFICATION_TOKEN_QUERY_PARAM, token);
+        queryParams.add(this.config.momokado.verificationToken.queryName, token);
         return url.toString();
     }
 
@@ -98,8 +96,8 @@ export class AccountService {
      * @param account And account.
      */
     protected async sendAlreadyExistingMailTo(account: Account): Promise<void> {
-        const recoveryUrl = UrlBuilder.createFromUrl(this.config.momokado.web.url)
-            .addPath(VIEW_PATHS.auth.account.recovery)
+        const recoverUrl = UrlBuilder.createFromUrl(this.config.momokado.web.url)
+            .addPath(VIEW_PATHS.auth.account.recover)
             .toString();
         const changePasswordUrl = UrlBuilder.createFromUrl(this.config.momokado.web.url)
             .addPath(VIEW_PATHS.auth.account.changePassword)
@@ -109,7 +107,7 @@ export class AccountService {
             .to(account.email)
             .subject('You already have a Momokado account')
             .template('auth/account/already-existing')
-            .set('recoveryUrl', recoveryUrl)
+            .set('recoverUrl', recoverUrl)
             .set('changePasswordUrl', changePasswordUrl)
             .build();
         await this.mailer.send(mail);
@@ -182,5 +180,84 @@ export class AccountService {
         const refreshToken = await this.refreshTokenService.sign(refreshTokenPayload);
 
         return { accessToken, refreshToken };
+    }
+
+    /**
+     * Bootstraps the account recovery process for the specified account.
+     * @param email The email of the account to recover.
+     */
+    public async requestRecover(email: string): Promise<void> {
+        const account = await this.accountRepository.findByEmail(email);
+        if (!account) return;
+
+        await this.sendRecoveryMailTo(account);
+    }
+
+    /**
+     * Sends a recover mail to an account.
+     * @param account The account which to send the recovery mail.
+     */
+    protected async sendRecoveryMailTo(account: Account): Promise<void> {
+        const recoverLifetime = this.recoverTokenService.getLifetime()?.toHuman();
+        const recoverUrl = await this.generateRecoveryUrlFor(account);
+        const mail = this.mailer
+            .createMail()
+            .to(account.email)
+            .subject('Recover your Momokado account')
+            .template('auth/account/recover')
+            .set('recoverLifetime', recoverLifetime)
+            .set('recoverUrl', recoverUrl)
+            .build();
+        await this.mailer.send(mail);
+    }
+
+    /**
+     * Generates the recover link for an account.
+     * @param account An account.
+     * @returns A recover link for the account provided.
+     */
+    protected async generateRecoveryUrlFor(account: Account): Promise<string> {
+        const tokenPayload = RecoverTokenPayload.for(account);
+        const token = await this.recoverTokenService.sign(tokenPayload);
+        const url = UrlBuilder.createFromUrl(this.config.momokado.web.url).addPath(
+            VIEW_PATHS.auth.account.completeRecover,
+        );
+        const queryParams = url.getQueryParams();
+        queryParams.add(this.config.momokado.recoverToken.queryName, token);
+        return url.toString();
+    }
+
+    /**
+     * Updates an account.
+     * @param account The account to update.
+     * @param partial A partial with the values to update.
+     * @returns The updated account.
+     */
+    public async update(account: Account, partial?: Partial<{ email: string; password: string }>): Promise<Account> {
+        const newEmail = partial?.email;
+        const newPassword = partial?.password;
+
+        if (newEmail) account.setEmail(newEmail);
+        if (newPassword) await account.setPassword(newPassword);
+
+        await this.accountRepository.save(account);
+
+        if (newEmail) await this.sendVerificationMailTo(account);
+
+        return account;
+    }
+
+    /**
+     * Recovers an account by setting a new password.
+     * @param account The account to recover.
+     * @param newPassword The new password for the account.
+     * @returns The updated account.
+     */
+    public async recover(account: Account, newPassword: string): Promise<Account> {
+        await account.setPassword(newPassword);
+
+        await this.accountRepository.save(account);
+
+        return account;
     }
 }

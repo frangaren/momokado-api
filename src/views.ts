@@ -11,17 +11,21 @@ export const VIEW_PATHS = {
          */
         account: {
             /**
-             * Verification page.
+             * Complete verification page.
              */
-            verification: '/sign-up/2',
+            completeVerification: '/sign-up/2',
             /**
              * Change password page.
              */
-            changePassword: '/account/change-password/',
+            changePassword: '/account/change-password',
             /**
              * Recover account page.
              */
-            recovery: '/account/recovery',
+            recover: '/recover/',
+            /**
+             * Complete recover account page.
+             */
+            completeRecover: '/recover/2',
         },
     },
 };
