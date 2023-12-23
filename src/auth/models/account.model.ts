@@ -17,7 +17,7 @@ export class Account extends Model<AccountAttributes, AccountCreationAttributes>
     /**
      * The email of the account.
      */
-    @Index('email_index')
+    @Index('accounts__email__index')
     @Column({
         type: DataType.STRING(254),
         unique: true,
