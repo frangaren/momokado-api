@@ -1,7 +1,7 @@
 import { AccessGuard } from '@momokado/auth/guards/access.auth-guard';
 import { AdminGuard } from '@momokado/auth/guards/admin.guard';
-import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-word-request.dto';
-import { AddOrUpdateWordResponse } from '@momokado/dictionary/dtos/add-word-response.dto';
+import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-or-update-word-request.dto';
+import { AddOrUpdateWordResponse } from '@momokado/dictionary/dtos/add-or-update-word-response.dto';
 import { RetrieveWordResponse } from '@momokado/dictionary/dtos/retrieve-word-response.dto';
 import { Word } from '@momokado/dictionary/models/word.model';
 import { WordService } from '@momokado/dictionary/services/word.service';

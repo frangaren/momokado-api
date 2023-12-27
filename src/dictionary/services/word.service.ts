@@ -29,11 +29,21 @@ export class WordService {
         return newWord;
     }
 
+    /**
+     * Retrieves a word by id.
+     * @param id The id of the word.
+     * @returns A word with the specified id.
+     */
     public async get(id: number): Promise<Word> {
         const word = await this.wordRepository.get(id);
         return word;
     }
 
+    /**
+     * Retrieves a word.
+     * @param wordText The word.
+     * @returns The word specified.
+     */
     public async findByWord(wordText: string): Promise<Word> {
         const word = await this.wordRepository.findByWord(wordText);
         if (!word) {

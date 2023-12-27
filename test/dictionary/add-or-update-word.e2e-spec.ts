@@ -1,7 +1,7 @@
 import { configureApp } from '@momokado/app';
 import { AppModule } from '@momokado/app.module';
-import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-word-request.dto';
-import { AddOrUpdateWordResponse } from '@momokado/dictionary/dtos/add-word-response.dto';
+import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-or-update-word-request.dto';
+import { AddOrUpdateWordResponse } from '@momokado/dictionary/dtos/add-or-update-word-response.dto';
 import { Like } from '@momokado/framework/util/types/like';
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';

@@ -1,5 +1,5 @@
-import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-word-request.dto';
-import { AddOrUpdateWordResponse } from '@momokado/dictionary/dtos/add-word-response.dto';
+import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-or-update-word-request.dto';
+import { AddOrUpdateWordResponse } from '@momokado/dictionary/dtos/add-or-update-word-response.dto';
 import { RetrieveWordResponse } from '@momokado/dictionary/dtos/retrieve-word-response.dto';
 import { Meaning } from '@momokado/dictionary/models/meaning.model';
 import { Word } from '@momokado/dictionary/models/word.model';
