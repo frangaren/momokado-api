@@ -41,6 +41,5 @@ interface MeaningAttributes {
 }
 
 interface MeaningCreationAttributes {
-    wordId: number;
     meaning: string;
 }

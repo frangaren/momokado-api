@@ -42,7 +42,17 @@ export class Account extends Model<AccountAttributes, AccountCreationAttributes>
         allowNull: false,
         defaultValue: false,
     })
-    public declare verified: boolean;
+    public declare isVerified: boolean;
+
+    /**
+     * Is the account an admin account?
+     */
+    @Column({
+        type: DataType.BOOLEAN(),
+        allowNull: false,
+        defaultValue: false,
+    })
+    public declare isAdmin: boolean;
 
     /**
      * Signs up a new account.
@@ -63,8 +73,8 @@ export class Account extends Model<AccountAttributes, AccountCreationAttributes>
      * Verifies the account.
      */
     public verify(): void {
-        if (this.verified) return;
-        this.verified = true;
+        if (this.isVerified) return;
+        this.isVerified = true;
     }
 
     /**
@@ -94,7 +104,7 @@ export class Account extends Model<AccountAttributes, AccountCreationAttributes>
      */
     public setEmail(email: string): void {
         this.email = email.toLowerCase();
-        this.verified = false;
+        this.isVerified = false;
     }
 }
 
@@ -102,7 +112,8 @@ interface AccountAttributes {
     id: number;
     email: string;
     passwordHash: string;
-    verified: boolean;
+    isVerified: boolean;
+    isAdmin: boolean;
 }
 
 interface AccountCreationAttributes {

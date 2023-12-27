@@ -78,7 +78,8 @@ describe('POST /api/1/auth/accounts', () => {
             id: body.id,
             email: email,
             passwordHash: expect.any(String) as string,
-            verified: false,
+            isVerified: false,
+            isAdmin: false,
             createdAt: expect.any(Date) as Date,
             updatedAt: expect.any(Date) as Date,
         };

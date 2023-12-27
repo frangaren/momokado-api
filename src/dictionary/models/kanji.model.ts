@@ -22,6 +22,16 @@ export class Kanji extends Model<KanjiAttributes, KanjiCreationAttributes> {
         allowNull: false,
     })
     public declare kanji: string;
+
+    /**
+     * Creates a kanji from a character.
+     * @param kanji A kanji character.
+     * @returns A new kanji entity.
+     */
+    public static from(kanji: string): Kanji {
+        const newKanji = new Kanji({ kanji });
+        return newKanji;
+    }
 }
 
 interface KanjiAttributes {

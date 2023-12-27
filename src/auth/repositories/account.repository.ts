@@ -10,6 +10,7 @@ export interface IAccountRepository extends IRepository<Account> {
     /**
      * Finds an account by its email.
      * @param email The email of the account.
+     * @param options The options for the repository.
      * @returns An account with the provided email or null if none exists.
      */
     findByEmail(email: string, options?: IRepositoryOptions): Promise<Account | null>;
@@ -31,7 +32,7 @@ export class AccountRepository extends AbstractRepository<Account> implements IA
         return entity;
     }
 
-    public async get(id: number, options?: IRepositoryOptions | undefined): Promise<Account> {
+    public override async get(id: number, options?: IRepositoryOptions | undefined): Promise<Account> {
         const sequelizeOptions = this.getSequelizeOptions(options);
         const entity = await Account.findByPk(id, sequelizeOptions);
         if (!entity) {
@@ -40,7 +41,7 @@ export class AccountRepository extends AbstractRepository<Account> implements IA
         return entity;
     }
 
-    public async save(entity: Account, options?: IRepositoryOptions | undefined): Promise<number> {
+    public override async save(entity: Account, options?: IRepositoryOptions | undefined): Promise<number> {
         const sequelizeOptions = this.getSequelizeOptions(options);
         const savedEntity = await entity.save(sequelizeOptions);
         return savedEntity.id;

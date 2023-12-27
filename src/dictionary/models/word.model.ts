@@ -1,7 +1,5 @@
-import { KanjiOccurrence } from '@momokado/dictionary/models/kanji-occurrence';
-import { Kanji } from '@momokado/dictionary/models/kanji.model';
 import { Meaning } from '@momokado/dictionary/models/meaning.model';
-import { BelongsToMany, Column, DataType, HasMany, Index, Model, Table } from 'sequelize-typescript';
+import { Column, DataType, HasMany, Model, Table } from 'sequelize-typescript';
 
 /**
  * A word.
@@ -9,9 +7,7 @@ import { BelongsToMany, Column, DataType, HasMany, Index, Model, Table } from 's
 @Table({
     underscored: true,
     defaultScope: {
-        attributes: {
-            exclude: ['document'],
-        },
+        include: [{ model: Meaning, as: 'meanings' }],
     },
 })
 export class Word extends Model<WordAttributes, WordCreationAttributes> {
@@ -34,41 +30,45 @@ export class Word extends Model<WordAttributes, WordCreationAttributes> {
     public declare word: string;
 
     /**
-     * The document used to find the word. It has the following parts:
-     *
-     *   <kanji word> <hiragana word> <katakana word> <romanji word>
-     *   <meaning 1>
-     *   <meaning 2>
-     *   ...
-     *
-     */
-    @Index('words__document__index')
-    @Column({
-        type: DataType.TSVECTOR,
-        allowNull: false,
-    })
-    public declare document?: never;
-
-    /**
      * The meanings of the word.
      */
     @HasMany(() => Meaning)
     public declare meanings: Meaning[];
 
     /**
-     * The kanji of the word.
+     * Creates a word from a string and its meanings.
+     * @param word The word string.
+     * @param meanings Its meanings.
+     * @returns A new word.
      */
-    @BelongsToMany(() => Kanji, () => KanjiOccurrence)
-    public declare kanji: Kanji[];
+    public static from(word: string, meanings: string[]): Word {
+        const newWord = new Word({ word });
+        newWord.meanings = [];
+        for (const meaning of meanings) {
+            newWord.meanings.push(new Meaning({ meaning }));
+        }
+        return newWord;
+    }
+
+    public setMeanings(meanings: string[]): void {
+        const currentMeanings = this.meanings;
+        this.meanings = [];
+        for (const meaning of meanings) {
+            const currentMeaning = currentMeanings.find(currentMeaning => currentMeaning.meaning === meaning);
+            if (currentMeaning) {
+                this.meanings.push(currentMeaning);
+                continue;
+            }
+            this.meanings.push(new Meaning({ meaning }));
+        }
+    }
 }
 
 interface WordAttributes {
     id: number;
     word: string;
-    document: unknown;
 }
 
 interface WordCreationAttributes {
     word: string;
-    document: unknown;
 }

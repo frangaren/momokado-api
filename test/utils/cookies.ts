@@ -12,7 +12,7 @@ export function getCookies(response: request.Response): Record<string, string> {
     return cookies;
 }
 
-export function formatCookies(cookies: Record<string, string>): string[] {
+export function formatCookies<T extends object>(cookies: T): string[] {
     const rawCookieArray = Object.entries(cookies).map(([key, value]) => `${key}=${value}`);
     return rawCookieArray;
 }

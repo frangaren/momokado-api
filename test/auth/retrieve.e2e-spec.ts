@@ -57,7 +57,7 @@ describe('GET /api/1/auth/accounts/:id', () => {
             .set('Cookie', formatCookies(tokens))
             .send();
 
-        const expectedResponse: RetrieveAccountResponse = { id, email, verified: true };
+        const expectedResponse: RetrieveAccountResponse = { id, email, isVerified: true };
         expect(response.body).toEqual(expectedResponse);
 
         await accountService.delete(id);
