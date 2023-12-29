@@ -92,7 +92,7 @@ describe('POST /api/1/auth/accounts/:id/verifications', () => {
         const account = await accountService.get(id);
 
         expect(account).not.toBeNull();
-        expect(account!.verified).toBeTruthy();
+        expect(account!.isVerified).toBeTruthy();
 
         await accountService.delete(id);
     });

@@ -15,5 +15,5 @@ export interface RetrieveAccountResponse {
     /**
      * Is the account verified?
      */
-    verified: boolean;
+    isVerified: boolean;
 }

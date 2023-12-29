@@ -85,7 +85,7 @@ export class AccountController {
         const response = {
             id: account.id,
             email: account.email,
-            verified: account.verified,
+            isVerified: account.isVerified,
         };
         return response;
     }

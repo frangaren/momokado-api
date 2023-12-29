@@ -108,7 +108,7 @@ describe('PUT /api/1/auth/accounts/:id', () => {
         expect(updatedAccount!.email).toEqual(newEmail);
         // In test mode (and only in test mode), the password is not hashed.
         expect(updatedAccount!.passwordHash).toEqual(newPassword);
-        expect(updatedAccount!.verified).toEqual(false);
+        expect(updatedAccount!.isVerified).toEqual(false);
 
         await accountService.delete(id);
     });

@@ -1,8 +1,10 @@
 import { AuthModule } from '@momokado/auth/auth.module';
+import { DictionaryModule } from '@momokado/dictionary/dictionary.module';
 import { ConfigModule } from '@momokado/framework/config/config.module';
 import { IConfig } from '@momokado/framework/config/config.protocol';
 import { MailModule, MailModuleParams } from '@momokado/framework/mail/mail.module';
 import { PersistenceModule, PersistenceModuleParams } from '@momokado/framework/persistence/persistence.module';
+import { LibraryModule } from '@momokado/library/library.module';
 import { Module } from '@nestjs/common';
 import { ClsModule } from 'nestjs-cls';
 import { LoggerModule, Params } from 'nestjs-pino';
@@ -31,6 +33,8 @@ import { LoggerModule, Params } from 'nestjs-pino';
             middleware: { mount: true },
         }),
         AuthModule,
+        DictionaryModule,
+        LibraryModule,
     ],
 })
 export class AppModule {}
