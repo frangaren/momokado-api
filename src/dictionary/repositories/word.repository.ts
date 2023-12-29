@@ -2,6 +2,7 @@ import { Meaning } from '@momokado/dictionary/models/meaning.model';
 import { Word } from '@momokado/dictionary/models/word.model';
 import { AbstractRepository } from '@momokado/framework/scaffold/abstract.repository';
 import { EntityNotFoundError, IRepository, IRepositoryOptions } from '@momokado/framework/scaffold/repository.protocol';
+import { diffArraySet, handleDiff } from '@momokado/framework/util/diff';
 import { Injectable } from '@nestjs/common';
 
 /**
@@ -45,21 +46,17 @@ export class WordRepository extends AbstractRepository<Word> implements IWordRep
     public override async save(entity: Word, options?: IRepositoryOptions | undefined): Promise<number> {
         const sequelizeOptions = this.getSequelizeOptions(options);
         const savedEntity = await entity.save(sequelizeOptions);
-        const existingMeanings = await Meaning.findAll({ where: { wordId: savedEntity.id }, ...sequelizeOptions });
-        const savedMeaningsIds = new Set<number>();
-        await Promise.all(
-            entity.meanings.map(async meaning => {
+        const oldMeanings = await Meaning.findAll({ where: { wordId: savedEntity.id }, ...sequelizeOptions });
+        const meaningsDiff = diffArraySet(oldMeanings, entity.meanings, x => x.meaning);
+        await handleDiff(meaningsDiff, {
+            async onAdded(meaning) {
                 meaning.wordId = savedEntity.id;
-                const savedMeaning = await meaning.save(sequelizeOptions);
-                savedMeaningsIds.add(savedMeaning.id);
-            }),
-        );
-        await Promise.all(
-            existingMeanings.map(async meaning => {
-                if (savedMeaningsIds.has(meaning.id)) return;
+                await meaning.save(sequelizeOptions);
+            },
+            async onRemoved(meaning) {
                 await meaning.destroy(sequelizeOptions);
-            }),
-        );
+            },
+        });
         return savedEntity.id;
     }
 }

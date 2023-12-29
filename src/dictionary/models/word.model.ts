@@ -50,11 +50,15 @@ export class Word extends Model<WordAttributes, WordCreationAttributes> {
         return newWord;
     }
 
+    /**
+     * Sets the manings of a word.
+     * @param meanings The new meanings of the word.
+     */
     public setMeanings(meanings: string[]): void {
-        const currentMeanings = this.meanings;
+        const currentMeanings = new Map(this.meanings.map(meaning => [meaning.meaning, meaning]));
         this.meanings = [];
         for (const meaning of meanings) {
-            const currentMeaning = currentMeanings.find(currentMeaning => currentMeaning.meaning === meaning);
+            const currentMeaning = currentMeanings.get(meaning);
             if (currentMeaning) {
                 this.meanings.push(currentMeaning);
                 continue;
