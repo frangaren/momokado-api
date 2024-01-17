@@ -30,7 +30,7 @@ export class CredentialsStrategy extends PassportStrategy(Strategy, 'credentials
     public async validate(email: string, password: string): Promise<Account> {
         const account = await this.accountService.authenticate(email, password);
 
-        if (!account.verified) {
+        if (!account.isVerified) {
             throw new AccountNotVerifiedError(account);
         }
 
