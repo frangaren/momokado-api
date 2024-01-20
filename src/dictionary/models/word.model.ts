@@ -1,4 +1,4 @@
-import { Meaning } from '@momokado/dictionary/models/meaning.model';
+import { WordMeaning } from '@momokado/dictionary/models/word-meaning.model';
 import { Column, DataType, HasMany, Model, Table } from 'sequelize-typescript';
 
 /**
@@ -7,7 +7,7 @@ import { Column, DataType, HasMany, Model, Table } from 'sequelize-typescript';
 @Table({
     underscored: true,
     defaultScope: {
-        include: [{ model: Meaning, as: 'meanings' }],
+        include: [{ model: WordMeaning, as: 'meanings' }],
     },
 })
 export class Word extends Model<WordAttributes, WordCreationAttributes> {
@@ -17,9 +17,9 @@ export class Word extends Model<WordAttributes, WordCreationAttributes> {
     public declare id: number;
 
     /**
-     * The word written in furigana using the following format:
+     * The dictionary form of the word. For example:
      *
-     *   日(にち)曜(よう)日(び)
+     *   日曜日
      *
      */
     @Column({
@@ -30,24 +30,45 @@ export class Word extends Model<WordAttributes, WordCreationAttributes> {
     public declare word: string;
 
     /**
-     * The meanings of the word.
+     * The reading of the word in katakana. For example:
+     *
+     *   ニチヨウビ
+     *
      */
-    @HasMany(() => Meaning)
-    public declare meanings: Meaning[];
+    @Column({
+        type: DataType.STRING(256),
+        allowNull: false,
+    })
+    public declare reading: string;
 
     /**
-     * Creates a word from a string and its meanings.
-     * @param word The word string.
+     * The meanings of the word.
+     */
+    @HasMany(() => WordMeaning)
+    public declare meanings: WordMeaning[];
+
+    /**
+     * Creates a word from its dictionary form, reading and meanings.
+     * @param word The dictionary form of the word.
+     * @param reading The reading of the word.
      * @param meanings Its meanings.
      * @returns A new word.
      */
-    public static from(word: string, meanings: string[]): Word {
-        const newWord = new Word({ word });
+    public static from(word: string, reading: string, meanings: string[]): Word {
+        const newWord = new Word({ word, reading });
         newWord.meanings = [];
         for (const meaning of meanings) {
-            newWord.meanings.push(new Meaning({ meaning }));
+            newWord.meanings.push(new WordMeaning({ meaning }));
         }
         return newWord;
+    }
+
+    /**
+     * Sets the reading of the word.
+     * @param reading The reading of the word.
+     */
+    public setReading(reading: string): void {
+        this.reading = reading;
     }
 
     /**
@@ -63,7 +84,7 @@ export class Word extends Model<WordAttributes, WordCreationAttributes> {
                 this.meanings.push(currentMeaning);
                 continue;
             }
-            this.meanings.push(new Meaning({ meaning }));
+            this.meanings.push(new WordMeaning({ meaning }));
         }
     }
 }
@@ -71,8 +92,10 @@ export class Word extends Model<WordAttributes, WordCreationAttributes> {
 interface WordAttributes {
     id: number;
     word: string;
+    reading: string;
 }
 
 interface WordCreationAttributes {
     word: string;
+    reading: string;
 }

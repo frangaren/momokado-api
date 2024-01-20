@@ -63,6 +63,7 @@ export class LibraryController {
             words: library.words.map(libraryWord => ({
                 id: libraryWord.word.id,
                 word: libraryWord.word.word,
+                reading: libraryWord.word.reading,
                 meanings: libraryWord.word.meanings.map(meaning => meaning.meaning),
             })),
             kanji: library.kanji.map(libraryKanji => ({

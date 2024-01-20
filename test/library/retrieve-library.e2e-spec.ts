@@ -45,7 +45,8 @@ describe('GET /api/1/library/libraries/:id', () => {
         const { id: adminId, cookies: adminCookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, adminCookies);
@@ -84,7 +85,8 @@ describe('GET /api/1/library/libraries/:id', () => {
         const { id: adminId, cookies: adminCookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, adminCookies);
@@ -116,7 +118,8 @@ describe('GET /api/1/library/libraries/:id', () => {
             words: [
                 {
                     id: expect.any(Number),
-                    word: '日(にち)曜(よう)日(び)',
+                    word: '日曜日',
+                    reading: 'ニチヨウビ',
                     meanings: ['Sunday'],
                 },
             ],
@@ -140,7 +143,8 @@ describe('GET /api/1/library/libraries/:id', () => {
         const { id: adminId, cookies: adminCookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, adminCookies);
@@ -176,7 +180,8 @@ describe('GET /api/1/library/libraries/:id', () => {
         const { id: adminId, cookies: adminCookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, adminCookies);

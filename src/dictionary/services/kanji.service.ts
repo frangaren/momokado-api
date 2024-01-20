@@ -59,11 +59,11 @@ export class KanjiService {
     }
 
     /**
-     * Retrieves the list of kanji by pronunciation.
-     * @param pronunciation The pronunciation.
+     * Retrieves the list of kanji by reading.
+     * @param reading The reading.
      * @returns The list of kanji.
      */
-    public findByPronunciation(_pronunciation: string): Promise<Kanji[]> {
+    public findByReading(_reading: string): Promise<Kanji[]> {
         throw new Error('TODO');
     }
 

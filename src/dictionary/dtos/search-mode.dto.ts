@@ -10,7 +10,7 @@ export enum SearchMode {
      */
     AUTO = 'auto',
     /**
-     * Query by the Japanese basic form, reading or pronunciation.
+     * Query by the dictionary form or kana reading.
      */
     JAPANESE = 'japanese',
     /**
@@ -18,7 +18,7 @@ export enum SearchMode {
      */
     MEANING = 'meaning',
     /**
-     * Query by the romanized reading or pronunciation.
+     * Query by the romanized reading.
      */
     ROOMAJI = 'roomaji',
 }

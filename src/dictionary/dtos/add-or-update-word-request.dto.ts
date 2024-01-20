@@ -6,9 +6,9 @@ import { ArrayMinSize, IsArray, IsNotEmpty, IsString, MaxLength, MinLength } fro
  */
 export class AddOrUpdateWordRequest {
     /**
-     * The word to add. It should be written in furigana using the following format:
+     * The dictionary form of the word to add. It should be written in furigana using the following format:
      *
-     *   日(にち)曜(よう)日(び)
+     *   日曜日
      *
      */
     @Expose()
@@ -17,6 +17,19 @@ export class AddOrUpdateWordRequest {
     @MaxLength(256)
     @IsNotEmpty()
     public word!: string;
+
+    /**
+     * The reading of the word to add. It should be written in furigana using the following format:
+     *
+     *   ニチトウビ
+     *
+     */
+    @Expose()
+    @IsString()
+    @MinLength(1)
+    @MaxLength(256)
+    @IsNotEmpty()
+    public reading!: string;
 
     /**
      * The list of meanings to the word.

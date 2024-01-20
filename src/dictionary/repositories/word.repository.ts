@@ -1,4 +1,4 @@
-import { Meaning } from '@momokado/dictionary/models/meaning.model';
+import { WordMeaning } from '@momokado/dictionary/models/word-meaning.model';
 import { Word } from '@momokado/dictionary/models/word.model';
 import { AbstractRepository } from '@momokado/framework/scaffold/abstract.repository';
 import { EntityNotFoundError, IRepository, IRepositoryOptions } from '@momokado/framework/scaffold/repository.protocol';
@@ -11,11 +11,11 @@ import { Injectable } from '@nestjs/common';
 export interface IWordRepository extends IRepository<Word> {
     /**
      * Finds a word.
-     * @param word The word to find.
+     * @param word The dictionary form of the word to find.
      * @param options The search options.
      * @return The word if a match is found, null otherwise.
      */
-    findByWord(word: string, options?: IRepositoryOptions): Promise<Word | null>;
+    find(word: string, options?: IRepositoryOptions): Promise<Word | null>;
 }
 
 export const IWordRepository = Symbol('IWordRepository');
@@ -25,10 +25,10 @@ export const IWordRepository = Symbol('IWordRepository');
  */
 @Injectable()
 export class WordRepository extends AbstractRepository<Word> implements IWordRepository {
-    public async findByWord(word: string, options?: IRepositoryOptions): Promise<Word | null> {
+    public async find(word: string, options?: IRepositoryOptions): Promise<Word | null> {
         const sequelizeOptions = this.getSequelizeOptions(options);
         const entity = await Word.findOne({
-            where: { word: word },
+            where: { word },
             ...sequelizeOptions,
         });
         return entity;
@@ -46,7 +46,7 @@ export class WordRepository extends AbstractRepository<Word> implements IWordRep
     public override async save(entity: Word, options?: IRepositoryOptions | undefined): Promise<number> {
         const sequelizeOptions = this.getSequelizeOptions(options);
         const savedEntity = await entity.save(sequelizeOptions);
-        const oldMeanings = await Meaning.findAll({ where: { wordId: savedEntity.id }, ...sequelizeOptions });
+        const oldMeanings = await WordMeaning.findAll({ where: { wordId: savedEntity.id }, ...sequelizeOptions });
         const meaningsDiff = diffArraySet(oldMeanings, entity.meanings, x => x.meaning);
         await handleDiff(meaningsDiff, {
             async onAdded(meaning) {

@@ -1,7 +1,7 @@
 import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-or-update-word-request.dto';
 import { AddOrUpdateWordResponse } from '@momokado/dictionary/dtos/add-or-update-word-response.dto';
 import { RetrieveWordResponse } from '@momokado/dictionary/dtos/retrieve-word-response.dto';
-import { Meaning } from '@momokado/dictionary/models/meaning.model';
+import { WordMeaning } from '@momokado/dictionary/models/word-meaning.model';
 import { Word } from '@momokado/dictionary/models/word.model';
 import { Like } from '@momokado/framework/util/types/like';
 import { INestApplication } from '@nestjs/common';
@@ -18,7 +18,7 @@ export class WordTestService {
     }
 
     public async delete(id: number): Promise<void> {
-        const meanings = await Meaning.findAll({ where: { wordId: id } });
+        const meanings = await WordMeaning.findAll({ where: { wordId: id } });
         await Promise.all(meanings.map(meaning => meaning.destroy()));
         const word = await Word.findByPk(id);
         await word?.destroy();

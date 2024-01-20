@@ -1,11 +1,13 @@
 import { KanjiController } from '@momokado/dictionary/controllers/kanji.controller';
 import { WordController } from '@momokado/dictionary/controllers/word.controller';
 import { Kanji } from '@momokado/dictionary/models/kanji.model';
-import { Meaning } from '@momokado/dictionary/models/meaning.model';
+import { WordMeaning } from '@momokado/dictionary/models/word-meaning.model';
 import { Word } from '@momokado/dictionary/models/word.model';
 import { IKanjiRepository, KanjiRepository } from '@momokado/dictionary/repositories/kanji.repository';
 import { IWordRepository, WordRepository } from '@momokado/dictionary/repositories/word.repository';
 import { KanjiService } from '@momokado/dictionary/services/kanji.service';
+import { SearchService } from '@momokado/dictionary/services/search.service';
+import { TokenizerService } from '@momokado/dictionary/services/tokenizer.service';
 import { WordService } from '@momokado/dictionary/services/word.service';
 import { PersistenceModule } from '@momokado/framework/persistence/persistence.module';
 import { Module } from '@nestjs/common';
@@ -15,11 +17,13 @@ import { Module } from '@nestjs/common';
  */
 @Module({
     controllers: [KanjiController, WordController],
-    imports: [PersistenceModule.forFeature([Kanji, Meaning, Word])],
+    imports: [PersistenceModule.forFeature([Kanji, WordMeaning, Word])],
     providers: [
         { provide: IKanjiRepository, useClass: KanjiRepository },
         { provide: IWordRepository, useClass: WordRepository },
         KanjiService,
+        SearchService,
+        TokenizerService,
         WordService,
     ],
 })

@@ -8,9 +8,14 @@ export interface WordDto {
     id: number;
 
     /**
-     * The word.
+     * The dictionary form of the word.
      */
     word: string;
+
+    /**
+     * The reading of the word.
+     */
+    reading: string;
 
     /**
      * The meanings of the word.

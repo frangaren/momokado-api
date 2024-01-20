@@ -67,14 +67,14 @@ export class SearchService {
      * @returns The search results for a known token.
      */
     private async searchKnownToken(token: IpadicFeatures): Promise<SearchResultPart> {
-        const words = await this.wordService.findByWordAndPronunciation(token.basic_form, token.pronunciation!);
+        const words = await this.wordService.findByWordAndReading(token.basic_form, token.reading!);
 
         const hasKanji = token.basic_form.split('').some(isKanji);
         let kanji: Kanji[] = [];
         if (hasKanji) {
             kanji = await this.kanjiService.findInWord(token.basic_form);
-        } else if (token.pronunciation) {
-            kanji = await this.kanjiService.findByPronunciation(token.pronunciation);
+        } else if (token.reading) {
+            kanji = await this.kanjiService.findByReading(token.reading);
         }
 
         return {
@@ -102,10 +102,10 @@ export class SearchService {
                 kanji: [],
             };
         }
-        const pronunciation = this.tokenizerService.formatAsKatakana(tokens);
+        const reading = this.tokenizerService.formatAsKatakana(tokens);
 
-        const words = await this.wordService.findByPronunciation(pronunciation);
-        const kanji = await this.kanjiService.findByPronunciation(pronunciation);
+        const words = await this.wordService.findByReading(reading);
+        const kanji = await this.kanjiService.findByReading(reading);
 
         return {
             token: token.surface_form,
@@ -142,10 +142,10 @@ export class SearchService {
         } catch {
             throw new BadRequestException('the query is not valid ro-maji');
         }
-        const pronunciation = this.tokenizerService.formatAsKatakana(tokens);
+        const reading = this.tokenizerService.formatAsKatakana(tokens);
 
-        const words = await this.wordService.findByPronunciation(pronunciation);
-        const kanji = await this.kanjiService.findByPronunciation(pronunciation);
+        const words = await this.wordService.findByReading(reading);
+        const kanji = await this.kanjiService.findByReading(reading);
 
         return {
             mode: SearchMode.ROOMAJI,

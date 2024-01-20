@@ -7,7 +7,7 @@ import { Column, DataType, ForeignKey, Index, Model, Table } from 'sequelize-typ
 @Table({
     underscored: true,
 })
-export class Meaning extends Model<MeaningAttributes, MeaningCreationAttributes> {
+export class WordMeaning extends Model<WordMeaningAttributes, WordMeaningCreationAttributes> {
     /**
      * The id of the meaning.
      */
@@ -34,12 +34,12 @@ export class Meaning extends Model<MeaningAttributes, MeaningCreationAttributes>
     public declare meaning: string;
 }
 
-interface MeaningAttributes {
+interface WordMeaningAttributes {
     id: number;
     wordId: number;
     meaning: string;
 }
 
-interface MeaningCreationAttributes {
+interface WordMeaningCreationAttributes {
     meaning: string;
 }
