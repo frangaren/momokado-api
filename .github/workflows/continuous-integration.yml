@@ -29,6 +29,7 @@ jobs:
             postgres:
                 image: postgres
                 env:
+                    POSTGRES_DB: momokado_test
                     POSTGRES_PASSWORD: postgres
                 ports:
                     - 5432:5432
@@ -48,6 +49,3 @@ jobs:
               run: npm install
             - name: Run unit tests
               run: npm run test:e2e
-              env:
-                  DB_HOST: postgres
-                  DB_NAME: postgres
