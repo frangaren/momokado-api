@@ -1,0 +1,25 @@
+import { Expose } from 'class-transformer';
+import { IsEnum, IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
+import { SearchMode } from './search-mode.dto';
+
+/**
+ * A request to search words and kanji.
+ */
+export class SearchRequest {
+    /**
+     * The query to search.
+     */
+    @Expose()
+    @IsString()
+    @MinLength(1)
+    @MaxLength(256)
+    @IsNotEmpty()
+    public query!: string;
+
+    /**
+     * The mode of the search.
+     */
+    @Expose()
+    @IsEnum(() => SearchMode)
+    public modes: SearchMode = SearchMode.AUTO;
+}

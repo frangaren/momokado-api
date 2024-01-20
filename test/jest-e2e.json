@@ -13,5 +13,6 @@
     "coveragePathIgnorePatterns": ["^<rootDir>"],
     "coverageDirectory": "coverage",
     "testEnvironment": "node",
-    "restoreMocks": true
+    "restoreMocks": true,
+    "setupFilesAfterEnv": ["<rootDir>/setup.ts"]
 }

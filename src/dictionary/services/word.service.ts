@@ -40,7 +40,7 @@ export class WordService {
     }
 
     /**
-     * Retrieves a word.
+     * Retrieves a word by its dictionary form.
      * @param wordText The word.
      * @returns The word specified.
      */
@@ -50,5 +50,33 @@ export class WordService {
             throw new NotFoundException(`word "${wordText}" not found`);
         }
         return word;
+    }
+
+    /**
+     * Retrieves a list of words by its dictionary form and the closests match by pronunciation.
+     * @param wordText The word.
+     * @param pronunciation The pronunciation.
+     * @returns A list of words.
+     */
+    public findByWordAndPronunciation(_wordText: string, _pronunciation: string): Promise<Word[]> {
+        throw Error('TODO');
+    }
+
+    /**
+     * Retrieves a list of words by pronunciation.
+     * @param pronunciation The pronunciation.
+     * @returns A list of words.
+     */
+    public findByPronunciation(_pronunciation: string): Promise<Word[]> {
+        throw Error('TODO');
+    }
+
+    /**
+     * Retrieves a list of words by meaning.
+     * @param meaning The meaning.
+     * @returns A list of words.
+     */
+    public findByMeaning(_meaning: string): Promise<Word[]> {
+        throw Error('TODO');
     }
 }

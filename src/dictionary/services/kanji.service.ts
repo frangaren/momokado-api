@@ -48,4 +48,31 @@ export class KanjiService {
         }
         return kanji;
     }
+
+    /**
+     * Retrieves the list of kanji in a word.
+     * @param word A word.
+     * @returns The list of kanji.
+     */
+    public findInWord(_word: string): Promise<Kanji[]> {
+        throw new Error('TODO');
+    }
+
+    /**
+     * Retrieves the list of kanji by pronunciation.
+     * @param pronunciation The pronunciation.
+     * @returns The list of kanji.
+     */
+    public findByPronunciation(_pronunciation: string): Promise<Kanji[]> {
+        throw new Error('TODO');
+    }
+
+    /**
+     * Retrieves the list of kanji by meaning.
+     * @param meaning The meaning.
+     * @returns The list of kanji.
+     */
+    public findByMeaning(_meaning: string): Promise<Kanji[]> {
+        throw new Error('TODO');
+    }
 }

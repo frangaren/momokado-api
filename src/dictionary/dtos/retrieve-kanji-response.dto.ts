@@ -1,7 +1,6 @@
+import { KanjiDto } from '@momokado/dictionary/dtos/kanji.dto';
+
 /**
  * The response to a retrieve kanji request.
  */
-export interface RetrieveKanjiResponse {
-    id: number;
-    kanji: string;
-}
+export interface RetrieveKanjiResponse extends KanjiDto {}

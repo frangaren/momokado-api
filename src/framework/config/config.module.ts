@@ -16,6 +16,13 @@ export class ConfigModule {}
  * Creates the configuration object.
  * @returns The configuration.
  */
-function createConfig(): IConfig {
-    return new MultiConfig([new EnvironmentConfig()]);
+export function createConfig(options?: CreateConfigOptions): IConfig {
+    return new MultiConfig([new EnvironmentConfig({ silent: options?.silent })]);
+}
+
+/**
+ * Configuration options for {@link createConfig}.
+ */
+export interface CreateConfigOptions {
+    silent?: boolean;
 }
