@@ -33,6 +33,11 @@ export class EnvironmentConfig implements DeepPartial<IConfig> {
      */
     private readonly _logger = new Logger(EnvironmentConfig.name);
 
+    /**
+     * Shoud write log messages?
+     */
+    private readonly silent: boolean;
+
     public readonly momokado?: DeepPartial<IMomokadoConfig>;
     public readonly database?: DeepPartial<IDatabaseConfig>;
     public readonly logger?: DeepPartial<ILoggerConfig>;
@@ -41,7 +46,9 @@ export class EnvironmentConfig implements DeepPartial<IConfig> {
     /**
      * Constructor for {@link EnvironmentConfig}.
      */
-    public constructor() {
+    public constructor(config?: EnvironmentConfigOptions) {
+        this.silent = config?.silent ?? false;
+
         this.loadEnvironmentConfig();
         this.momokado = {
             web: {
@@ -120,7 +127,7 @@ export class EnvironmentConfig implements DeepPartial<IConfig> {
             this._logger.error(config.error.message, config.error.stack);
             throw new ConfigLoadError(config.error);
         }
-        this._logger.log(`Loaded configuration from "${path}."`);
+        if (!this.silent) this._logger.log(`Loaded configuration from "${path}."`);
     }
 
     /**
@@ -142,4 +149,11 @@ export class EnvironmentConfig implements DeepPartial<IConfig> {
         const environment = process.env['NODE_ENV'];
         return environment ?? EnvironmentConfig.DEFAULT_ENVIRONMENT;
     }
+}
+
+/**
+ * The configuration options for {@link EnvironmentConfig}.
+ */
+export interface EnvironmentConfigOptions {
+    silent?: boolean;
 }

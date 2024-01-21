@@ -6,8 +6,11 @@ import { Column, DataType, ForeignKey, Index, Model, Table } from 'sequelize-typ
  */
 @Table({
     underscored: true,
+    defaultScope: {
+        order: [['order', 'ASC']],
+    },
 })
-export class Meaning extends Model<MeaningAttributes, MeaningCreationAttributes> {
+export class WordMeaning extends Model<WordMeaningAttributes, WordMeaningCreationAttributes> {
     /**
      * The id of the meaning.
      */
@@ -16,7 +19,7 @@ export class Meaning extends Model<MeaningAttributes, MeaningCreationAttributes>
     /**
      * The id of the word associated.
      */
-    @Index('meanings__word_id__index')
+    @Index('word_meanings__word_id__index')
     @ForeignKey(() => Word)
     @Column({
         type: DataType.INTEGER,
@@ -32,14 +35,25 @@ export class Meaning extends Model<MeaningAttributes, MeaningCreationAttributes>
         allowNull: false,
     })
     public declare meaning: string;
+
+    /**
+     * The order of the maning.
+     */
+    @Column({
+        type: DataType.INTEGER,
+        allowNull: false,
+    })
+    public declare order: number;
 }
 
-interface MeaningAttributes {
+interface WordMeaningAttributes {
     id: number;
     wordId: number;
     meaning: string;
+    order: number;
 }
 
-interface MeaningCreationAttributes {
+interface WordMeaningCreationAttributes {
     meaning: string;
+    order: number;
 }

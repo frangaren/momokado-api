@@ -31,10 +31,12 @@ describe('GET /api/1/dictionary/words/:idOrWord', () => {
         await app.close();
         jest.restoreAllMocks();
     });
+
     it('should reply with 200 status if the word with that id exists', async () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, cookies);
@@ -50,7 +52,8 @@ describe('GET /api/1/dictionary/words/:idOrWord', () => {
     it('should reply with 200 status if that word exists', async () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, cookies);
@@ -68,7 +71,8 @@ describe('GET /api/1/dictionary/words/:idOrWord', () => {
     it('should reply with the word if the word with that id exists', async () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, cookies);
@@ -76,9 +80,11 @@ describe('GET /api/1/dictionary/words/:idOrWord', () => {
         const response = await request(app.getHttpServer()).get(`/api/1/dictionary/words/${wordId}`).send();
         const body = response.body as RetrieveWordResponse;
 
-        const expectedResponse = {
-            id: expect.any(Number),
-            ...word,
+        const expectedResponse: Like<RetrieveWordResponse> = {
+            id: expect.any(Number) as number,
+            word: '日曜日',
+            reading: 'ニチヨウビ',
+            meanings: ['Sunday'],
         };
         expect(body).toEqual(expectedResponse);
 
@@ -89,7 +95,8 @@ describe('GET /api/1/dictionary/words/:idOrWord', () => {
     it('should reply with the word if that word exists', async () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, cookies);
@@ -99,9 +106,11 @@ describe('GET /api/1/dictionary/words/:idOrWord', () => {
             .send();
         const body = response.body as RetrieveWordResponse;
 
-        const expectedResponse = {
-            id: expect.any(Number),
-            ...word,
+        const expectedResponse: Like<RetrieveWordResponse> = {
+            id: expect.any(Number) as number,
+            word: '日曜日',
+            reading: 'ニチヨウビ',
+            meanings: ['Sunday'],
         };
         expect(body).toEqual(expectedResponse);
 
@@ -112,7 +121,8 @@ describe('GET /api/1/dictionary/words/:idOrWord', () => {
     it('should reply with 404 status if the word with that id does not exist', async () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, cookies);
@@ -129,12 +139,13 @@ describe('GET /api/1/dictionary/words/:idOrWord', () => {
     it('should reply with 404 status if that word does not exist', async () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, cookies);
 
-        const badWord = '月(げつ)曜(よう)日(び)';
+        const badWord = '月曜日';
         const response = await request(app.getHttpServer())
             .get(`/api/1/dictionary/words/${encodeURIComponent(badWord)}`)
             .send();

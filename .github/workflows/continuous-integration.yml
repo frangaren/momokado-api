@@ -21,7 +21,7 @@ jobs:
               run: npm install
             - name: Lint
               run: npm run lint
-    run-unit-tests:
+    run-e2e-tests:
         name: Run end to end tests
         runs-on: ubuntu-latest
         needs: lint
@@ -29,10 +29,15 @@ jobs:
             postgres:
                 image: postgres
                 env:
+                    POSTGRES_DB: momokado_test
                     POSTGRES_PASSWORD: postgres
                 ports:
                     - 5432:5432
-
+                options: >-
+                    --health-cmd pg_isready
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
         steps:
             - name: Checkout
               uses: actions/checkout@v3

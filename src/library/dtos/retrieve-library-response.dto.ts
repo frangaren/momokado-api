@@ -1,3 +1,6 @@
+import { KanjiDto } from '@momokado/dictionary/dtos/kanji.dto';
+import { WordDto } from '@momokado/dictionary/dtos/word.dto';
+
 /**
  * The response to a retrieve library request.
  */
@@ -10,45 +13,10 @@ export interface RetrieveLibraryResponse {
     /**
      * The words in the library.
      */
-    words: RetrieveLibraryResponseWord[];
+    words: WordDto[];
 
     /**
      * The kanji in the library.
      */
-    kanji: RetrieveLibraryResponseKanji[];
-}
-
-/**
- * The representation of a word in the library.
- */
-export interface RetrieveLibraryResponseWord {
-    /**
-     * The id of the word.
-     */
-    id: number;
-
-    /**
-     * The word.
-     */
-    word: string;
-
-    /**
-     * The meanings.
-     */
-    meanings: string[];
-}
-
-/**
- * The representation of a kanji in the library.
- */
-export interface RetrieveLibraryResponseKanji {
-    /**
-     * The id of the kanji.
-     */
-    id: number;
-
-    /**
-     * The kanji.
-     */
-    kanji: string;
+    kanji: KanjiDto[];
 }

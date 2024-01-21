@@ -12,9 +12,10 @@ import { INestApplication } from '@nestjs/common';
 import { TestingModule } from '@nestjs/testing';
 import { getCookies } from '@test/utils/cookies';
 import request from 'supertest';
+import { App } from 'supertest/types';
 
 export class AccountTestService {
-    protected server: unknown;
+    protected server: App;
     protected mailer: MockMailer;
 
     public constructor(module: TestingModule, app: INestApplication) {

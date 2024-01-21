@@ -45,13 +45,16 @@ describe('PUT /api/1/library/libraries/:id', () => {
         const { id: adminId, cookies: adminCookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, adminCookies);
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 
@@ -82,13 +85,16 @@ describe('PUT /api/1/library/libraries/:id', () => {
         const { id: adminId, cookies: adminCookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, adminCookies);
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 
@@ -123,13 +129,16 @@ describe('PUT /api/1/library/libraries/:id', () => {
         const { id: adminId, cookies: adminCookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, adminCookies);
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 
@@ -153,7 +162,8 @@ describe('PUT /api/1/library/libraries/:id', () => {
             words: [
                 {
                     id: expect.any(Number),
-                    word: '日(にち)曜(よう)日(び)',
+                    word: '日曜日',
+                    reading: 'ニチヨウビ',
                     meanings: ['Sunday'],
                 },
             ],
@@ -161,6 +171,8 @@ describe('PUT /api/1/library/libraries/:id', () => {
                 {
                     id: expect.any(Number),
                     kanji: '日',
+                    readings: ['ヒ', 'ビ', 'カ', 'ニチ', 'ジツ'],
+                    meanings: ['day', 'sun'],
                 },
             ],
         };
@@ -177,13 +189,16 @@ describe('PUT /api/1/library/libraries/:id', () => {
         const { id: adminId, cookies: adminCookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, adminCookies);
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 
@@ -213,13 +228,16 @@ describe('PUT /api/1/library/libraries/:id', () => {
         const { id: adminId, cookies: adminCookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const word: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const { id: wordId } = await wordService.addOrUpdate(word, adminCookies);
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 

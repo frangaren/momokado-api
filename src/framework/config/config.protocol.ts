@@ -1,6 +1,5 @@
 import { MailEngine } from '@momokado/framework/mail/mail.module';
 import { Duration } from 'luxon';
-import { LevelWithSilentOrString } from 'pino';
 import { Dialect } from 'sequelize';
 
 /**
@@ -173,12 +172,12 @@ export interface ILoggerLevelConfig {
     /**
      * In console.
      */
-    readonly console: LevelWithSilentOrString;
+    readonly console: string;
 
     /**
      * In file.
      */
-    readonly file: LevelWithSilentOrString;
+    readonly file: string;
 }
 
 /**

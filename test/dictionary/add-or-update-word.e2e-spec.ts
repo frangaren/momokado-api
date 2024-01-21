@@ -2,6 +2,7 @@ import { configureApp } from '@momokado/app';
 import { AppModule } from '@momokado/app.module';
 import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-or-update-word-request.dto';
 import { AddOrUpdateWordResponse } from '@momokado/dictionary/dtos/add-or-update-word-response.dto';
+import { RetrieveWordResponse } from '@momokado/dictionary/dtos/retrieve-word-response.dto';
 import { Like } from '@momokado/framework/util/types/like';
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -37,7 +38,8 @@ describe('POST /api/1/dictionary/words', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const requestDto: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const response = await request(app.getHttpServer())
@@ -56,7 +58,8 @@ describe('POST /api/1/dictionary/words', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const requestDto: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const response = await request(app.getHttpServer())
@@ -78,7 +81,8 @@ describe('POST /api/1/dictionary/words', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const requestDto: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const response = await request(app.getHttpServer())
@@ -89,9 +93,11 @@ describe('POST /api/1/dictionary/words', () => {
 
         const word = await wordService.get(body.id);
 
-        const expectedResponse: AddOrUpdateWordResponse = {
+        const expectedResponse: Like<RetrieveWordResponse> = {
             id: expect.any(Number) as number,
-            ...requestDto,
+            word: '日曜日',
+            reading: 'ニチヨウビ',
+            meanings: ['Sunday'],
         };
         expect(word).toEqual(expectedResponse);
 
@@ -103,7 +109,8 @@ describe('POST /api/1/dictionary/words', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
 
         const requestDto1: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday', 'Something'],
         };
         const response1 = await request(app.getHttpServer())
@@ -114,14 +121,17 @@ describe('POST /api/1/dictionary/words', () => {
 
         const word1 = await wordService.get(body1.id);
 
-        const expectedResponse1: AddOrUpdateWordResponse = {
+        const expectedResponse1: Like<RetrieveWordResponse> = {
             id: expect.any(Number) as number,
-            ...requestDto1,
+            word: '日曜日',
+            reading: 'ニチヨウビ',
+            meanings: ['Sunday', 'Something'],
         };
         expect(word1).toEqual(expectedResponse1);
 
         const requestDto2: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday', 'Something else'],
         };
         await request(app.getHttpServer())
@@ -131,9 +141,11 @@ describe('POST /api/1/dictionary/words', () => {
 
         const word2 = await wordService.get(body1.id);
 
-        const expectedResponse2: AddOrUpdateWordResponse = {
+        const expectedResponse2: Like<RetrieveWordResponse> = {
             id: expect.any(Number) as number,
-            ...requestDto2,
+            word: '日曜日',
+            reading: 'ニチヨウビ',
+            meanings: ['Sunday', 'Something else'],
         };
         expect(word2).toEqual(expectedResponse2);
 
@@ -143,7 +155,8 @@ describe('POST /api/1/dictionary/words', () => {
 
     it('should reply with 401 status code if the user is not logged in', async () => {
         const requestDto: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const response = await request(app.getHttpServer()).post(`/api/1/dictionary/words`).send(requestDto);
@@ -158,7 +171,8 @@ describe('POST /api/1/dictionary/words', () => {
         });
 
         const requestDto: Like<AddOrUpdateWordRequest> = {
-            word: '日(にち)曜(よう)日(び)',
+            word: '日曜日',
+            reading: 'にちようび',
             meanings: ['Sunday'],
         };
         const response = await request(app.getHttpServer())

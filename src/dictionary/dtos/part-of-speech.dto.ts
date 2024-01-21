@@ -1,0 +1,15 @@
+export enum PartOfSpeech {
+    NOUN = '名詞',
+    PREFIX = '接頭詞',
+    VERB = '動詞',
+    ADJECTIVE = '形容詞',
+    ADVERB = '副詞',
+    ADNOMINAL = '連体詞',
+    CONJUNCTION = '接続詞',
+    PARTICLE = '助詞',
+    AUXILIARY_VERB = '助動詞',
+    INTERJECTION = '感動詞',
+    SYMBOL = '記号',
+    FILLERS = 'フィラー',
+    OTHERS = 'その他',
+}

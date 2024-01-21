@@ -24,7 +24,7 @@ export class WordController {
     @Post()
     @Version('1')
     public async addOrUpdate(@Body() request: AddOrUpdateWordRequest): Promise<AddOrUpdateWordResponse> {
-        const newWord = await this.wordService.addOrUpdate(request.word, request.meanings);
+        const newWord = await this.wordService.addOrUpdate(request.word, request.reading, request.meanings);
         return {
             id: newWord.id,
         };
@@ -43,11 +43,12 @@ export class WordController {
             const id = parseInt(idOrWord);
             word = await this.wordService.get(id);
         } else {
-            word = await this.wordService.findByWord(idOrWord);
+            word = await this.wordService.getByWord(idOrWord);
         }
         return {
             id: word.id,
             word: word.word,
+            reading: word.reading,
             meanings: word.meanings.map(meaning => meaning.meaning),
         };
     }

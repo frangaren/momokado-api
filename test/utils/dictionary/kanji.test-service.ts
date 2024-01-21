@@ -9,17 +9,20 @@ import { TestingModule } from '@nestjs/testing';
 import { SignInCookies } from '@test/utils/auth/account.test-service';
 import { formatCookies } from '@test/utils/cookies';
 import request from 'supertest';
+import { App } from 'supertest/types';
 
 export class KanjiTestService {
-    protected server: unknown;
+    protected server: App;
 
     public constructor(_module: TestingModule, app: INestApplication) {
         this.server = app.getHttpServer();
     }
 
     public async delete(id: number): Promise<void> {
-        const kanji = await Kanji.findByPk(id);
-        await kanji?.destroy();
+        const kanji = (await Kanji.findByPk(id))!;
+        await Promise.all(kanji.readings.map(reading => reading.destroy()));
+        await Promise.all(kanji.meanings.map(meaning => meaning.destroy()));
+        await kanji.destroy();
     }
 
     public async get(idOrKanji: string | number): Promise<RetrieveWordResponse> {

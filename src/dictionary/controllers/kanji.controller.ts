@@ -24,7 +24,7 @@ export class KanjiController {
     @Post()
     @Version('1')
     public async addOrUpdate(@Body() request: AddOrUpdateKanjiRequest): Promise<AddOrUpdateKanjiResponse> {
-        const newKanji = await this.kanjiService.addOrUpdate(request.kanji);
+        const newKanji = await this.kanjiService.addOrUpdate(request.kanji, request.readings, request.meanings);
         return {
             id: newKanji.id,
         };
@@ -48,6 +48,8 @@ export class KanjiController {
         return {
             id: kanji.id,
             kanji: kanji.kanji,
+            readings: kanji.readings.map(reading => reading.reading),
+            meanings: kanji.meanings.map(meaning => meaning.meaning),
         };
     }
 }

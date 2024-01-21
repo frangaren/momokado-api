@@ -1,3 +1,4 @@
+import { Request } from 'express';
 import { JwtFromRequestFunction } from 'passport-jwt';
 
 /**
@@ -5,7 +6,7 @@ import { JwtFromRequestFunction } from 'passport-jwt';
  * @param cookieName The name of the cookie.
  * @returns A function that extracts the JWT from the cookie with the name provided.
  */
-export function extractJwtFromCookie(cookieName: string): JwtFromRequestFunction {
+export function extractJwtFromCookie(cookieName: string): JwtFromRequestFunction<Request> {
     return request => {
         if (!request.cookies) return null;
         const jwt: unknown = request.cookies[cookieName];

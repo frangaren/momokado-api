@@ -66,3 +66,12 @@ export function isJapanesePunctuation(char: string): boolean {
 export function getKanji(word: string): Set<string> {
     return new Set(word.split('').filter(isKanji));
 }
+
+/**
+ * Checks if a character is a Japanese character.
+ * @param char A character.
+ * @returns `true` if it is a Japanese character, `false` if it is not.
+ */
+export function isJapanese(char: string): boolean {
+    return isHiragana(char) || isKanji(char) || isKatakana(char);
+}

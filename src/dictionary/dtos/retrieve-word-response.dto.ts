@@ -1,8 +1,6 @@
+import { WordDto } from '@momokado/dictionary/dtos/word.dto';
+
 /**
  * The response to a retrieve word request.
  */
-export interface RetrieveWordResponse {
-    id: number;
-    word: string;
-    meanings: string[];
-}
+export interface RetrieveWordResponse extends WordDto {}
