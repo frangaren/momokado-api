@@ -8,9 +8,10 @@ import { TestingModule } from '@nestjs/testing';
 import { SignInCookies } from '@test/utils/auth/account.test-service';
 import { formatCookies } from '@test/utils/cookies';
 import request from 'supertest';
+import { App } from 'supertest/types';
 
 export class WordTestService {
-    protected server: unknown;
+    protected server: App;
 
     public constructor(_module: TestingModule, app: INestApplication) {
         this.server = app.getHttpServer();
