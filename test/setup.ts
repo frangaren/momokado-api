@@ -16,10 +16,14 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-    await client.query('DROP SCHEMA public CASCADE;');
+    await client.query('DROP SCHEMA IF EXISTS public CASCADE;');
     await client.query('CREATE SCHEMA public;');
     await client.query('GRANT ALL ON SCHEMA public TO postgres;');
     await client.query('GRANT ALL ON SCHEMA public TO public;');
+});
+
+afterEach(() => {
+    global.gc?.();
 });
 
 afterAll(async () => {

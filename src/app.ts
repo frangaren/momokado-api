@@ -1,10 +1,11 @@
 import 'reflect-metadata';
 
+import { LoggingInterceptor } from '@algoan/nestjs-logging-interceptor';
 import { AppModule } from '@momokado/app.module';
 import { INestApplication, ValidationPipe, VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import cookieParser from 'cookie-parser';
-import { Logger, LoggerErrorInterceptor } from 'nestjs-pino';
+import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
 
 /**
  * Creates the NestJS application.
@@ -21,7 +22,7 @@ export async function createApp(): Promise<INestApplication> {
  * @param app A NestJS application.
  */
 export function configureApp(app: INestApplication): void {
-    app.useLogger(app.get(Logger));
+    app.useLogger(app.get(WINSTON_MODULE_NEST_PROVIDER));
 
     app.use(cookieParser());
 
@@ -33,5 +34,5 @@ export function configureApp(app: INestApplication): void {
 
     app.useGlobalPipes(new ValidationPipe({ transform: true }));
 
-    app.useGlobalInterceptors(new LoggerErrorInterceptor());
+    app.useGlobalInterceptors(new LoggingInterceptor());
 }

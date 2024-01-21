@@ -1,3 +1,4 @@
+import { Log } from '@algoan/nestjs-logging-interceptor';
 import { RecoverRequestRequest } from '@momokado/auth/dtos/recover-reqeuest-request.dto';
 import { RecoverRequestResponse } from '@momokado/auth/dtos/recover-request-response.dto';
 import { RecoverRequest } from '@momokado/auth/dtos/recover-request.dto';
@@ -57,6 +58,11 @@ export class AccountController {
      */
     @Post('/accounts')
     @Version('1')
+    @Log({
+        mask: {
+            request: ['password'],
+        },
+    })
     public async signUp(@Body() request: SignUpRequest): Promise<SignUpResponse> {
         const newAccount = await this.accountService.signUp(request.email, request.password);
 
@@ -100,6 +106,11 @@ export class AccountController {
     @UseGuards(CredentialsGuard)
     @Patch('/accounts/:accountId')
     @Version('1')
+    @Log({
+        mask: {
+            request: ['password', 'credentials.password'],
+        },
+    })
     public async update(
         @Param('accountId') accountId: number,
         @Req() request: Request,
@@ -151,6 +162,11 @@ export class AccountController {
     @Post('/sessions')
     @Version('1')
     @HttpCode(HttpStatus.OK)
+    @Log({
+        mask: {
+            request: ['credentials.password'],
+        },
+    })
     public async signIn(@Req() request: Request, @Res() response: Response): Promise<void> {
         const account = request.user as Account;
         const { accessToken, refreshToken } = await this.accountService.signIn(account);
