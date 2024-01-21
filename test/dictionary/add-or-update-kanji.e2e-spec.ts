@@ -2,6 +2,7 @@ import { configureApp } from '@momokado/app';
 import { AppModule } from '@momokado/app.module';
 import { AddOrUpdateKanjiRequest } from '@momokado/dictionary/dtos/add-or-update-kanji-request.dto';
 import { AddOrUpdateKanjiResponse } from '@momokado/dictionary/dtos/add-or-update-kanji-response.dto';
+import { RetrieveKanjiRequest } from '@momokado/dictionary/dtos/retrieve-kanji-request.dto';
 import { Like } from '@momokado/framework/util/types/like';
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -38,6 +39,8 @@ describe('POST /api/1/dictionary/kanji', () => {
 
         const requestDto: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const response = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -56,6 +59,8 @@ describe('POST /api/1/dictionary/kanji', () => {
 
         const requestDto: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const response = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -77,6 +82,8 @@ describe('POST /api/1/dictionary/kanji', () => {
 
         const requestDto: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const response = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -86,9 +93,11 @@ describe('POST /api/1/dictionary/kanji', () => {
 
         const kanji = await kanjiService.get(body.id);
 
-        const expectedResponse: AddOrUpdateKanjiResponse = {
+        const expectedResponse: Like<RetrieveKanjiRequest> = {
             id: expect.any(Number) as number,
-            ...requestDto,
+            kanji: '日',
+            readings: ['ヒ', 'ビ', 'カ', 'ニチ', 'ジツ'],
+            meanings: ['day', 'sun'],
         };
         expect(kanji).toEqual(expectedResponse);
 
@@ -101,6 +110,8 @@ describe('POST /api/1/dictionary/kanji', () => {
 
         const requestDto1: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const response1 = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -110,14 +121,18 @@ describe('POST /api/1/dictionary/kanji', () => {
 
         const kanji1 = await kanjiService.get(body1.id);
 
-        const expectedResponse1: AddOrUpdateKanjiResponse = {
+        const expectedResponse1: Like<RetrieveKanjiRequest> = {
             id: expect.any(Number) as number,
-            ...requestDto1,
+            kanji: '日',
+            readings: ['ヒ', 'ビ', 'カ', 'ニチ', 'ジツ'],
+            meanings: ['day', 'sun'],
         };
         expect(kanji1).toEqual(expectedResponse1);
 
         const requestDto2: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'ふ'],
+            meanings: ['day', 'other'],
         };
         await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -126,9 +141,11 @@ describe('POST /api/1/dictionary/kanji', () => {
 
         const kanji2 = await kanjiService.get(body1.id);
 
-        const expectedResponse2: AddOrUpdateKanjiResponse = {
+        const expectedResponse2: Like<RetrieveKanjiRequest> = {
             id: expect.any(Number) as number,
-            ...requestDto2,
+            kanji: '日',
+            readings: ['ヒ', 'ビ', 'フ'],
+            meanings: ['day', 'other'],
         };
         expect(kanji2).toEqual(expectedResponse2);
 
@@ -139,6 +156,8 @@ describe('POST /api/1/dictionary/kanji', () => {
     it('should reply with 401 status code if the user is not logged in', async () => {
         const requestDto: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const response = await request(app.getHttpServer()).post(`/api/1/dictionary/kanji`).send(requestDto);
 
@@ -153,6 +172,8 @@ describe('POST /api/1/dictionary/kanji', () => {
 
         const requestDto: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const response = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)

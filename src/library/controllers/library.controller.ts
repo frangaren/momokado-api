@@ -69,6 +69,8 @@ export class LibraryController {
             kanji: library.kanji.map(libraryKanji => ({
                 id: libraryKanji.kanji.id,
                 kanji: libraryKanji.kanji.kanji,
+                readings: libraryKanji.kanji.readings.map(reading => reading.reading),
+                meanings: libraryKanji.kanji.meanings.map(meaning => meaning.meaning),
             })),
         };
     }

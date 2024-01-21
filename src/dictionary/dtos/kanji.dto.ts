@@ -11,4 +11,14 @@ export interface KanjiDto {
      * The kanji.
      */
     kanji: string;
+
+    /**
+     * The readings of the kanji.
+     */
+    readings: string[];
+
+    /**
+     * The meanings of the kanji.
+     */
+    meanings: string[];
 }

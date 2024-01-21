@@ -53,6 +53,8 @@ describe('PUT /api/1/library/libraries/:id', () => {
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 
@@ -91,6 +93,8 @@ describe('PUT /api/1/library/libraries/:id', () => {
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 
@@ -133,6 +137,8 @@ describe('PUT /api/1/library/libraries/:id', () => {
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 
@@ -165,6 +171,8 @@ describe('PUT /api/1/library/libraries/:id', () => {
                 {
                     id: expect.any(Number),
                     kanji: '日',
+                    readings: ['ヒ', 'ビ', 'カ', 'ニチ', 'ジツ'],
+                    meanings: ['day', 'sun'],
                 },
             ],
         };
@@ -189,6 +197,8 @@ describe('PUT /api/1/library/libraries/:id', () => {
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 
@@ -226,6 +236,8 @@ describe('PUT /api/1/library/libraries/:id', () => {
 
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, adminCookies);
 

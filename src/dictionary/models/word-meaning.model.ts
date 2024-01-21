@@ -16,7 +16,7 @@ export class WordMeaning extends Model<WordMeaningAttributes, WordMeaningCreatio
     /**
      * The id of the word associated.
      */
-    @Index('meanings__word_id__index')
+    @Index('word_meanings__word_id__index')
     @ForeignKey(() => Word)
     @Column({
         type: DataType.INTEGER,

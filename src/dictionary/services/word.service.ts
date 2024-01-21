@@ -26,7 +26,7 @@ export class WordService {
             const readingTokens = this.tokenizerService.tokenizeKana(rawReading);
             reading = this.tokenizerService.formatAsKatakana(readingTokens);
         } catch (error) {
-            throw new BadRequestException('invalid word reading', { cause: error });
+            throw new BadRequestException(`invalid word reading: "${rawReading}"`, { cause: error });
         }
 
         const existingWord = await this.wordRepository.find(word);

@@ -46,17 +46,32 @@ export class WordRepository extends AbstractRepository<Word> implements IWordRep
     public override async save(entity: Word, options?: IRepositoryOptions | undefined): Promise<number> {
         const sequelizeOptions = this.getSequelizeOptions(options);
         const savedEntity = await entity.save(sequelizeOptions);
-        const oldMeanings = await WordMeaning.findAll({ where: { wordId: savedEntity.id }, ...sequelizeOptions });
-        const meaningsDiff = diffArraySet(oldMeanings, entity.meanings, x => x.meaning);
+        await this.saveMeanings(savedEntity, entity.meanings, options);
+        return savedEntity.id;
+    }
+
+    /**
+     * Saves the meanings of the word to the database.
+     * @param entity The entity to save.
+     * @param meanings The meanings to save.
+     * @param options The sequelize options.
+     */
+    private async saveMeanings(
+        entity: Word,
+        meanings: WordMeaning[],
+        options?: IRepositoryOptions | undefined,
+    ): Promise<void> {
+        const sequelizeOptions = this.getSequelizeOptions(options);
+        const oldMeanings = await WordMeaning.findAll({ where: { wordId: entity.id }, ...sequelizeOptions });
+        const meaningsDiff = diffArraySet(oldMeanings, meanings, meaning => meaning.meaning);
         await handleDiff(meaningsDiff, {
             async onAdded(meaning) {
-                meaning.wordId = savedEntity.id;
+                meaning.wordId = entity.id;
                 await meaning.save(sequelizeOptions);
             },
             async onRemoved(meaning) {
                 await meaning.destroy(sequelizeOptions);
             },
         });
-        return savedEntity.id;
     }
 }

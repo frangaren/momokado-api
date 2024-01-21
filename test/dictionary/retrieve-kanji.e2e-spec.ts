@@ -35,6 +35,8 @@ describe('GET /api/1/dictionary/kanjis/:idOrKanji', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, cookies);
 
@@ -50,6 +52,8 @@ describe('GET /api/1/dictionary/kanjis/:idOrKanji', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, cookies);
 
@@ -67,6 +71,8 @@ describe('GET /api/1/dictionary/kanjis/:idOrKanji', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, cookies);
 
@@ -75,7 +81,9 @@ describe('GET /api/1/dictionary/kanjis/:idOrKanji', () => {
 
         const expectedResponse = {
             id: expect.any(Number),
-            ...kanji,
+            kanji: '日',
+            readings: ['ヒ', 'ビ', 'カ', 'ニチ', 'ジツ'],
+            meanings: ['day', 'sun'],
         };
         expect(body).toEqual(expectedResponse);
 
@@ -87,6 +95,8 @@ describe('GET /api/1/dictionary/kanjis/:idOrKanji', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, cookies);
 
@@ -97,7 +107,9 @@ describe('GET /api/1/dictionary/kanjis/:idOrKanji', () => {
 
         const expectedResponse = {
             id: expect.any(Number),
-            ...kanji,
+            kanji: '日',
+            readings: ['ヒ', 'ビ', 'カ', 'ニチ', 'ジツ'],
+            meanings: ['day', 'sun'],
         };
         expect(body).toEqual(expectedResponse);
 
@@ -109,6 +121,8 @@ describe('GET /api/1/dictionary/kanjis/:idOrKanji', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, cookies);
 
@@ -125,6 +139,8 @@ describe('GET /api/1/dictionary/kanjis/:idOrKanji', () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const kanji: Like<AddOrUpdateKanjiRequest> = {
             kanji: '日',
+            readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
+            meanings: ['day', 'sun'],
         };
         const { id: kanjiId } = await kanjiService.addOrUpdate(kanji, cookies);
 

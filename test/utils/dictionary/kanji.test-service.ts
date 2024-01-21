@@ -18,8 +18,10 @@ export class KanjiTestService {
     }
 
     public async delete(id: number): Promise<void> {
-        const kanji = await Kanji.findByPk(id);
-        await kanji?.destroy();
+        const kanji = (await Kanji.findByPk(id))!;
+        await Promise.all(kanji.readings.map(reading => reading.destroy()));
+        await Promise.all(kanji.meanings.map(meaning => meaning.destroy()));
+        await kanji.destroy();
     }
 
     public async get(idOrKanji: string | number): Promise<RetrieveWordResponse> {
