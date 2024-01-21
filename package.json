@@ -17,7 +17,7 @@
         "test:watch": "jest --watch",
         "test:cov": "jest --coverage",
         "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/jest/bin/jest.js --runInBand",
-        "test:e2e": "node -r tsconfig-paths/register -r ts-node/register node_modules/jest/bin/jest.js --runInBand --config ./test/jest-e2e.json",
+        "test:e2e": "node --expose-gc -r tsconfig-paths/register -r ts-node/register node_modules/jest/bin/jest.js --logHeapUsage --runInBand --config ./test/jest-e2e.json",
         "migration:up": "node -r tsconfig-paths/register -r ts-node/register src/migrator.ts up",
         "migration:down": "node -r tsconfig-paths/register -r ts-node/register src/migrator.ts down",
         "migration:pending": "node -r tsconfig-paths/register -r ts-node/register src/migrator.ts pending",
@@ -124,6 +124,7 @@
         ],
         "coverageDirectory": "../coverage",
         "testEnvironment": "node",
-        "restoreMocks": true
+        "restoreMocks": true,
+        "workerIdleMemoryLimit": "512MB"
     }
 }
