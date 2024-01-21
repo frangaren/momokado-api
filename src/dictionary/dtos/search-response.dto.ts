@@ -13,9 +13,9 @@ export interface SearchResponse {
     mode: Exclude<SearchMode, typeof SearchMode.AUTO>;
 
     /**
-     * The search result token.
+     * The search result parts.
      */
-    tokens: SearchResponseToken[];
+    parts: SearchResponseToken[];
 }
 
 /**

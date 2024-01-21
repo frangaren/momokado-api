@@ -9,8 +9,8 @@ import { Column, DataType, HasMany, Index, Model, Table } from 'sequelize-typesc
     underscored: true,
     defaultScope: {
         include: [
-            { model: KanjiReading, as: 'readings' },
-            { model: KanjiMeaning, as: 'meanings' },
+            { model: KanjiReading, as: '_readings' },
+            { model: KanjiMeaning, as: '_meanings' },
         ],
     },
 })
@@ -35,13 +35,23 @@ export class Kanji extends Model<KanjiAttributes, KanjiCreationAttributes> {
      * The meanings of the kanji.
      */
     @HasMany(() => KanjiMeaning)
-    public declare meanings: KanjiMeaning[];
+    private declare _meanings: KanjiMeaning[];
+    public get meanings(): KanjiMeaning[] {
+        const meanings = this._meanings;
+        meanings.sort((a, b) => a.order - b.order);
+        return meanings;
+    }
 
     /**
      * The readings of the kanji.
      */
     @HasMany(() => KanjiReading)
-    public declare readings: KanjiReading[];
+    private declare _readings: KanjiReading[];
+    public get readings(): KanjiReading[] {
+        const readings = this._readings;
+        readings.sort((a, b) => a.order - b.order);
+        return readings;
+    }
 
     /**
      * Creates a kanji from a character, some readings and some meanings.
@@ -52,14 +62,17 @@ export class Kanji extends Model<KanjiAttributes, KanjiCreationAttributes> {
      */
     public static from(kanji: string, readings: string[], meanings: string[]): Kanji {
         const newKanji = new Kanji({ kanji });
-        newKanji.readings = [];
-        for (const reading of readings) {
-            newKanji.readings.push(new KanjiReading({ reading }));
+
+        newKanji._readings = [];
+        for (const [i, reading] of readings.entries()) {
+            newKanji._readings.push(new KanjiReading({ reading, order: i }));
         }
-        newKanji.meanings = [];
-        for (const meaning of meanings) {
-            newKanji.meanings.push(new KanjiMeaning({ meaning }));
+
+        newKanji._meanings = [];
+        for (const [i, meaning] of meanings.entries()) {
+            newKanji._meanings.push(new KanjiMeaning({ meaning, order: i }));
         }
+
         return newKanji;
     }
 
@@ -68,15 +81,16 @@ export class Kanji extends Model<KanjiAttributes, KanjiCreationAttributes> {
      * @param readings The readings of the kanji.
      */
     public setReadings(readings: string[]): void {
-        const currentReadings = new Map(this.readings.map(reading => [reading.reading, reading]));
-        this.readings = [];
-        for (const reading of readings) {
+        const currentReadings = new Map(this._readings.map(reading => [reading.reading, reading]));
+        this._readings = [];
+        for (const [i, reading] of readings.entries()) {
             const currentReading = currentReadings.get(reading);
             if (currentReading) {
-                this.readings.push(currentReading);
+                currentReading.order = i;
+                this._readings.push(currentReading);
                 continue;
             }
-            this.readings.push(new KanjiReading({ reading }));
+            this._readings.push(new KanjiReading({ reading, order: i }));
         }
     }
 
@@ -85,15 +99,16 @@ export class Kanji extends Model<KanjiAttributes, KanjiCreationAttributes> {
      * @param meanings The new meanings of the word.
      */
     public setMeanings(meanings: string[]): void {
-        const currentMeanings = new Map(this.meanings.map(meaning => [meaning.meaning, meaning]));
-        this.meanings = [];
-        for (const meaning of meanings) {
+        const currentMeanings = new Map(this._meanings.map(meaning => [meaning.meaning, meaning]));
+        this._meanings = [];
+        for (const [i, meaning] of meanings.entries()) {
             const currentMeaning = currentMeanings.get(meaning);
             if (currentMeaning) {
-                this.meanings.push(currentMeaning);
+                currentMeaning.order = i;
+                this._meanings.push(currentMeaning);
                 continue;
             }
-            this.meanings.push(new KanjiMeaning({ meaning }));
+            this._meanings.push(new KanjiMeaning({ meaning, order: i }));
         }
     }
 }

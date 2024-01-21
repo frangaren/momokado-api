@@ -1,4 +1,5 @@
 import { KanjiController } from '@momokado/dictionary/controllers/kanji.controller';
+import { SearchController } from '@momokado/dictionary/controllers/search.controller';
 import { WordController } from '@momokado/dictionary/controllers/word.controller';
 import { KanjiMeaning } from '@momokado/dictionary/models/kanji-meaning.model';
 import { KanjiReading } from '@momokado/dictionary/models/kanji-reading.model';
@@ -18,7 +19,7 @@ import { Module } from '@nestjs/common';
  * The dictionary module.
  */
 @Module({
-    controllers: [KanjiController, WordController],
+    controllers: [KanjiController, SearchController, WordController],
     imports: [PersistenceModule.forFeature([Kanji, KanjiMeaning, KanjiReading, WordMeaning, Word])],
     providers: [
         { provide: IKanjiRepository, useClass: KanjiRepository },

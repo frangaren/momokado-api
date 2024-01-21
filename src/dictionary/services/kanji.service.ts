@@ -74,8 +74,9 @@ export class KanjiService {
      * @param word A word.
      * @returns The list of kanji.
      */
-    public findInWord(_word: string): Promise<Kanji[]> {
-        throw new Error('TODO');
+    public async findInWord(word: string): Promise<Kanji[]> {
+        const kanji = await this.kanjiRepository.findInWord(word);
+        return kanji;
     }
 
     /**
@@ -83,8 +84,9 @@ export class KanjiService {
      * @param reading The reading.
      * @returns The list of kanji.
      */
-    public findByReading(_reading: string): Promise<Kanji[]> {
-        throw new Error('TODO');
+    public async findByReading(reading: string): Promise<Kanji[]> {
+        const kanji = await this.kanjiRepository.findByReading(reading);
+        return kanji;
     }
 
     /**
@@ -92,7 +94,8 @@ export class KanjiService {
      * @param meaning The meaning.
      * @returns The list of kanji.
      */
-    public findByMeaning(_meaning: string): Promise<Kanji[]> {
-        throw new Error('TODO');
+    public async findByMeaning(meaning: string): Promise<Kanji[]> {
+        const kanji = await this.kanjiRepository.findByMeaning(meaning);
+        return kanji;
     }
 }

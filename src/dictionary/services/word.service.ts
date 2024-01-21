@@ -29,7 +29,7 @@ export class WordService {
             throw new BadRequestException(`invalid word reading: "${rawReading}"`, { cause: error });
         }
 
-        const existingWord = await this.wordRepository.find(word);
+        const existingWord = await this.wordRepository.getByWord(word);
         if (existingWord) {
             existingWord.setReading(reading);
             existingWord.setMeanings(meanings);
@@ -54,12 +54,12 @@ export class WordService {
     }
 
     /**
-     * Retrieves a word by its dictionary form.
+     * Retrieves a list of words by its dictionary form.
      * @param dictionaryForm The word written in dictionary form.
-     * @returns The word specified.
+     * @returns The words specified.
      */
-    public async find(dictionaryForm: string): Promise<Word> {
-        const word = await this.wordRepository.find(dictionaryForm);
+    public async getByWord(dictionaryForm: string): Promise<Word> {
+        const word = await this.wordRepository.getByWord(dictionaryForm);
         if (!word) {
             throw new NotFoundException(`word "${dictionaryForm}" not found`);
         }
@@ -72,8 +72,9 @@ export class WordService {
      * @param reading The reading.
      * @returns A list of words.
      */
-    public findByWordAndReading(_dictionaryForm: string, _reading: string): Promise<Word[]> {
-        throw Error('TODO');
+    public async findByWordAndReading(dictionaryForm: string, reading: string): Promise<Word[]> {
+        const words = await this.wordRepository.findByWordAndReading(dictionaryForm, reading);
+        return words;
     }
 
     /**
@@ -81,8 +82,9 @@ export class WordService {
      * @param reading The reading.
      * @returns A list of words.
      */
-    public findByReading(_reading: string): Promise<Word[]> {
-        throw Error('TODO');
+    public async findByReading(reading: string): Promise<Word[]> {
+        const words = await this.wordRepository.findByReading(reading);
+        return words;
     }
 
     /**
@@ -90,7 +92,8 @@ export class WordService {
      * @param meaning The meaning.
      * @returns A list of words.
      */
-    public findByMeaning(_meaning: string): Promise<Word[]> {
-        throw Error('TODO');
+    public async findByMeaning(meaning: string): Promise<Word[]> {
+        const words = await this.wordRepository.findByMeaning(meaning);
+        return words;
     }
 }

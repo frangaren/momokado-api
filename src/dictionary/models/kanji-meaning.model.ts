@@ -6,6 +6,9 @@ import { Column, DataType, ForeignKey, Index, Model, Table } from 'sequelize-typ
  */
 @Table({
     underscored: true,
+    defaultScope: {
+        order: [['order', 'ASC']],
+    },
 })
 export class KanjiMeaning extends Model<KanjiMeaningAttributes, KanjiMeaningCreationAttributes> {
     /**
@@ -32,14 +35,25 @@ export class KanjiMeaning extends Model<KanjiMeaningAttributes, KanjiMeaningCrea
         allowNull: false,
     })
     public declare meaning: string;
+
+    /**
+     * The order of the maning.
+     */
+    @Column({
+        type: DataType.INTEGER,
+        allowNull: false,
+    })
+    public declare order: number;
 }
 
 interface KanjiMeaningAttributes {
     id: number;
     kanjiId: number;
     meaning: string;
+    order: number;
 }
 
 interface KanjiMeaningCreationAttributes {
     meaning: string;
+    order: number;
 }

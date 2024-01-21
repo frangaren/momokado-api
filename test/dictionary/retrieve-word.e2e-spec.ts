@@ -31,6 +31,7 @@ describe('GET /api/1/dictionary/words/:idOrWord', () => {
         await app.close();
         jest.restoreAllMocks();
     });
+
     it('should reply with 200 status if the word with that id exists', async () => {
         const { id: accountId, cookies } = await accountService.signUpVerifyAndSignInAsAdmin();
         const word: Like<AddOrUpdateWordRequest> = {

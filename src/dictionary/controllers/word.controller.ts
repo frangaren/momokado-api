@@ -43,7 +43,7 @@ export class WordController {
             const id = parseInt(idOrWord);
             word = await this.wordService.get(id);
         } else {
-            word = await this.wordService.find(idOrWord);
+            word = await this.wordService.getByWord(idOrWord);
         }
         return {
             id: word.id,

@@ -7,7 +7,7 @@ import { Column, DataType, HasMany, Model, Table } from 'sequelize-typescript';
 @Table({
     underscored: true,
     defaultScope: {
-        include: [{ model: WordMeaning, as: 'meanings' }],
+        include: [{ model: WordMeaning, as: '_meanings' }],
     },
 })
 export class Word extends Model<WordAttributes, WordCreationAttributes> {
@@ -45,7 +45,12 @@ export class Word extends Model<WordAttributes, WordCreationAttributes> {
      * The meanings of the word.
      */
     @HasMany(() => WordMeaning)
-    public declare meanings: WordMeaning[];
+    private declare _meanings: WordMeaning[];
+    public get meanings(): WordMeaning[] {
+        const meanings = this._meanings;
+        meanings.sort((a, b) => a.order - b.order);
+        return meanings;
+    }
 
     /**
      * Creates a word from its dictionary form, reading and meanings.
@@ -56,9 +61,9 @@ export class Word extends Model<WordAttributes, WordCreationAttributes> {
      */
     public static from(word: string, reading: string, meanings: string[]): Word {
         const newWord = new Word({ word, reading });
-        newWord.meanings = [];
-        for (const meaning of meanings) {
-            newWord.meanings.push(new WordMeaning({ meaning }));
+        newWord._meanings = [];
+        for (const [i, meaning] of meanings.entries()) {
+            newWord._meanings.push(new WordMeaning({ meaning, order: i }));
         }
         return newWord;
     }
@@ -76,15 +81,15 @@ export class Word extends Model<WordAttributes, WordCreationAttributes> {
      * @param meanings The new meanings of the word.
      */
     public setMeanings(meanings: string[]): void {
-        const currentMeanings = new Map(this.meanings.map(meaning => [meaning.meaning, meaning]));
-        this.meanings = [];
-        for (const meaning of meanings) {
+        const currentMeanings = new Map(this._meanings.map(meaning => [meaning.meaning, meaning]));
+        this._meanings = [];
+        for (const [i, meaning] of meanings.entries()) {
             const currentMeaning = currentMeanings.get(meaning);
             if (currentMeaning) {
-                this.meanings.push(currentMeaning);
+                this._meanings.push(currentMeaning);
                 continue;
             }
-            this.meanings.push(new WordMeaning({ meaning }));
+            this._meanings.push(new WordMeaning({ meaning, order: i }));
         }
     }
 }
