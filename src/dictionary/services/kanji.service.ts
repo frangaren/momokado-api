@@ -20,7 +20,13 @@ export class KanjiService {
      * @param meanings The meanings of the kanji.
      * @returns A kanji entity.
      */
-    public async addOrUpdate(kanji: string, rawReadings: string[], meanings: string[]): Promise<Kanji> {
+    public async addOrUpdate(
+        kanji: string,
+        glyphEmbedding: number[],
+        meaningEmbedding: number[],
+        rawReadings: string[],
+        meanings: string[],
+    ): Promise<Kanji> {
         const readings: string[] = [];
         for (const rawReading of rawReadings) {
             try {
@@ -40,7 +46,7 @@ export class KanjiService {
             return existingKanji;
         }
 
-        const newKanji = Kanji.from(kanji, readings, meanings);
+        const newKanji = Kanji.from(kanji, glyphEmbedding, meaningEmbedding, readings, meanings);
         newKanji.id = await this.kanjiRepository.save(newKanji);
 
         return newKanji;

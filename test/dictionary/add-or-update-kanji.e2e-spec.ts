@@ -3,12 +3,14 @@ import { AppModule } from '@momokado/app.module';
 import { AddOrUpdateKanjiRequest } from '@momokado/dictionary/dtos/add-or-update-kanji-request.dto';
 import { AddOrUpdateKanjiResponse } from '@momokado/dictionary/dtos/add-or-update-kanji-response.dto';
 import { RetrieveKanjiRequest } from '@momokado/dictionary/dtos/retrieve-kanji-request.dto';
+import { GLYPH_EMBEDDING_SIZE, MEANING_EMBEDDING_SIZE } from '@momokado/dictionary/models/kanji.model';
 import { Like } from '@momokado/framework/util/types/like';
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AccountTestService } from '@test/utils/auth/account.test-service';
 import { formatCookies } from '@test/utils/cookies';
 import { KanjiTestService } from '@test/utils/dictionary/kanji.test-service';
+import { createZeroVector } from '@test/utils/vector';
 import request from 'supertest';
 
 describe('POST /api/1/dictionary/kanji', () => {
@@ -41,6 +43,8 @@ describe('POST /api/1/dictionary/kanji', () => {
             kanji: '日',
             readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
             meanings: ['day', 'sun'],
+            glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+            meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
         };
         const response = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -61,6 +65,8 @@ describe('POST /api/1/dictionary/kanji', () => {
             kanji: '日',
             readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
             meanings: ['day', 'sun'],
+            glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+            meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
         };
         const response = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -84,6 +90,8 @@ describe('POST /api/1/dictionary/kanji', () => {
             kanji: '日',
             readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
             meanings: ['day', 'sun'],
+            glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+            meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
         };
         const response = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -112,6 +120,8 @@ describe('POST /api/1/dictionary/kanji', () => {
             kanji: '日',
             readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
             meanings: ['day', 'sun'],
+            glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+            meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
         };
         const response1 = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -133,6 +143,8 @@ describe('POST /api/1/dictionary/kanji', () => {
             kanji: '日',
             readings: ['ひ', 'び', 'ふ'],
             meanings: ['day', 'other'],
+            glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+            meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
         };
         await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)
@@ -158,6 +170,8 @@ describe('POST /api/1/dictionary/kanji', () => {
             kanji: '日',
             readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
             meanings: ['day', 'sun'],
+            glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+            meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
         };
         const response = await request(app.getHttpServer()).post(`/api/1/dictionary/kanji`).send(requestDto);
 
@@ -174,6 +188,8 @@ describe('POST /api/1/dictionary/kanji', () => {
             kanji: '日',
             readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
             meanings: ['day', 'sun'],
+            glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+            meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
         };
         const response = await request(app.getHttpServer())
             .post(`/api/1/dictionary/kanji`)

@@ -1,6 +1,19 @@
 import { KanjiMeaning } from '@momokado/dictionary/models/kanji-meaning.model';
 import { KanjiReading } from '@momokado/dictionary/models/kanji-reading.model';
-import { Column, DataType, HasMany, Index, Model, Table } from 'sequelize-typescript';
+import pgvector from 'pgvector/sequelize';
+import { Column, DataType, HasMany, Index, Model, Sequelize, Table } from 'sequelize-typescript';
+
+pgvector.registerType(Sequelize);
+
+/**
+ * The size of the glyph embedding.
+ */
+export const GLYPH_EMBEDDING_SIZE = 64;
+
+/**
+ * The size of the meaning embedding.
+ */
+export const MEANING_EMBEDDING_SIZE = 256;
 
 /**
  * A kanji.
@@ -32,6 +45,26 @@ export class Kanji extends Model<KanjiAttributes, KanjiCreationAttributes> {
     public declare kanji: string;
 
     /**
+     * The embeddings of the glyph.
+     */
+    @Index('kanjis__glyph_embedding__index')
+    @Column({
+        type: (DataType as any).VECTOR(GLYPH_EMBEDDING_SIZE),
+        allowNull: false,
+    })
+    public declare glyphEmbedding: number[];
+
+    /**
+     * The embeddings of the meaning.
+     */
+    @Index('kanjis__meaning_embedding__index')
+    @Column({
+        type: (DataType as any).VECTOR(MEANING_EMBEDDING_SIZE),
+        allowNull: false,
+    })
+    public declare meaningEmbedding: number[];
+
+    /**
      * The meanings of the kanji.
      */
     @HasMany(() => KanjiMeaning)
@@ -60,8 +93,14 @@ export class Kanji extends Model<KanjiAttributes, KanjiCreationAttributes> {
      * @param meanings A list of meanings.
      * @returns A new kanji entity.
      */
-    public static from(kanji: string, readings: string[], meanings: string[]): Kanji {
-        const newKanji = new Kanji({ kanji });
+    public static from(
+        kanji: string,
+        glyphEmbedding: number[],
+        meaningEmbedding: number[],
+        readings: string[],
+        meanings: string[],
+    ): Kanji {
+        const newKanji = new Kanji({ kanji, glyphEmbedding, meaningEmbedding });
 
         newKanji._readings = [];
         for (const [i, reading] of readings.entries()) {
@@ -116,8 +155,12 @@ export class Kanji extends Model<KanjiAttributes, KanjiCreationAttributes> {
 interface KanjiAttributes {
     id: number;
     kanji: string;
+    glyphEmbedding: number[];
+    meaningEmbedding: number[];
 }
 
 interface KanjiCreationAttributes {
     kanji: string;
+    glyphEmbedding: number[];
+    meaningEmbedding: number[];
 }
