@@ -3,6 +3,7 @@ import { AdminGuard } from '@momokado/auth/guards/admin.guard';
 import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-or-update-word-request.dto';
 import { AddOrUpdateWordResponse } from '@momokado/dictionary/dtos/add-or-update-word-response.dto';
 import { RetrieveWordResponse } from '@momokado/dictionary/dtos/retrieve-word-response.dto';
+import { toWordDto } from '@momokado/dictionary/dtos/word.dto';
 import { Word } from '@momokado/dictionary/models/word.model';
 import { WordService } from '@momokado/dictionary/services/word.service';
 import { isPositiveInteger } from '@momokado/framework/util/is-number';
@@ -45,11 +46,6 @@ export class WordController {
         } else {
             word = await this.wordService.getByWord(idOrWord);
         }
-        return {
-            id: word.id,
-            word: word.word,
-            reading: word.reading,
-            meanings: word.meanings.map(meaning => meaning.meaning),
-        };
+        return toWordDto(word);
     }
 }

@@ -2,6 +2,7 @@ import { AccessGuard } from '@momokado/auth/guards/access.auth-guard';
 import { AdminGuard } from '@momokado/auth/guards/admin.guard';
 import { AddOrUpdateKanjiRequest } from '@momokado/dictionary/dtos/add-or-update-kanji-request.dto';
 import { AddOrUpdateKanjiResponse } from '@momokado/dictionary/dtos/add-or-update-kanji-response.dto';
+import { toKanjiDto } from '@momokado/dictionary/dtos/kanji.dto';
 import { RetrieveKanjiResponse } from '@momokado/dictionary/dtos/retrieve-kanji-response.dto';
 import { Kanji } from '@momokado/dictionary/models/kanji.model';
 import { KanjiService } from '@momokado/dictionary/services/kanji.service';
@@ -45,11 +46,6 @@ export class KanjiController {
         } else {
             kanji = await this.kanjiService.findByKanji(idOrKanji);
         }
-        return {
-            id: kanji.id,
-            kanji: kanji.kanji,
-            readings: kanji.readings.map(reading => reading.reading),
-            meanings: kanji.meanings.map(meaning => meaning.meaning),
-        };
+        return toKanjiDto(kanji);
     }
 }

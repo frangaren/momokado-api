@@ -1,7 +1,9 @@
+import { toKanjiDto } from '@momokado/dictionary/dtos/kanji.dto';
 import { SearchMode } from '@momokado/dictionary/dtos/search-mode.dto';
 import { SearchRequest, validateSearchRequest } from '@momokado/dictionary/dtos/search-request.dto';
 import { SearchResponse } from '@momokado/dictionary/dtos/search-response.dto';
 import { SearchResult } from '@momokado/dictionary/dtos/search-result.dto';
+import { toWordDto } from '@momokado/dictionary/dtos/word.dto';
 import { SearchService } from '@momokado/dictionary/services/search.service';
 import { BadRequestException, Controller, Get, Query, Version } from '@nestjs/common';
 
@@ -53,18 +55,8 @@ export class SearchController {
             parts: results.parts.map(part => ({
                 token: part.token,
                 partOfSpeech: part.partOfSpeech,
-                kanji: part.kanji.map(kanji => ({
-                    id: kanji.id,
-                    kanji: kanji.kanji,
-                    readings: kanji.readings.map(reading => reading.reading),
-                    meanings: kanji.meanings.map(meaning => meaning.meaning),
-                })),
-                words: part.words.map(word => ({
-                    id: word.id,
-                    word: word.word,
-                    reading: word.reading,
-                    meanings: word.meanings.map(meaning => meaning.meaning),
-                })),
+                kanji: part.kanji.map(toKanjiDto),
+                words: part.words.map(toWordDto),
             })),
         };
     }

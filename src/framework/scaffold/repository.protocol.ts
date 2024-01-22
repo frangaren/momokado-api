@@ -8,6 +8,7 @@ export interface IRepository<M> {
     /**
      * Retrieves an entity by id.
      * @param id The id of the entity.
+     * @param options Options for the repository method.
      * @returns The entity with id equal to {@link id}.
      * @throws An `EntityNotFound` exception if no entity is found with the provided id.
      */
@@ -16,6 +17,7 @@ export interface IRepository<M> {
     /**
      * Saves an entity.
      * @param entity The entity to save.
+     * @param options Options for the repository method.
      * @returns The id of the entity saved.
      */
     save(entity: M, options?: IRepositoryOptions): Promise<number>;
