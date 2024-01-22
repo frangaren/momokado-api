@@ -135,12 +135,12 @@ export class KanjiRepository extends AbstractRepository<Kanji> implements IKanji
         const oldReadings = await KanjiReading.findAll({ where: { kanjiId: entity.id }, ...sequelizeOptions });
         const readingsDiff = diffArraySet(oldReadings, readings, reading => reading.reading);
         await handleDiff(readingsDiff, {
-            async onAdded(meaning) {
-                meaning.kanjiId = entity.id;
-                await meaning.save(sequelizeOptions);
+            async onAdded(reading) {
+                reading.kanjiId = entity.id;
+                await reading.save(sequelizeOptions);
             },
-            async onRemoved(meaning) {
-                await meaning.destroy(sequelizeOptions);
+            async onRemoved(reading) {
+                await reading.destroy(sequelizeOptions);
             },
         });
     }

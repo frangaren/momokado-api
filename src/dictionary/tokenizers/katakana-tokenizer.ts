@@ -51,7 +51,7 @@ const uncombinedKatakana = alt(...listOfKatakana.map(string));
  * A parser for any katakana syllabes.
  */
 const word = alt(katakanaCharPlusDakuten, katakanaCharPlusHandakuten, uncombinedKatakana)
-    .many()
+    .atLeast(1)
     .map(result =>
         uncombinedKatakana
             .map(syllabe => FROM_KATAKANA[syllabe]!)

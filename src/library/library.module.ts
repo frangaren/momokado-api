@@ -1,17 +1,18 @@
 import { PersistenceModule } from '@momokado/framework/persistence/persistence.module';
-import { LibraryController } from '@momokado/library/controllers/library.controller';
-import { LibraryKanji } from '@momokado/library/models/library-kanji.model';
-import { LibraryWord } from '@momokado/library/models/library-word.model';
-import { ILibraryRepository, LibraryRepository } from '@momokado/library/repositories/library.repository';
-import { LibraryService } from '@momokado/library/services/library.service';
+import { DeckController } from '@momokado/library/controllers/deck.controller';
+import { Deck } from '@momokado/library/models/deck';
+import { KanjiCard } from '@momokado/library/models/kanji-card';
+import { WordCard } from '@momokado/library/models/word-card';
+import { DeckRepository, IDeckRepository } from '@momokado/library/repositories/deck.repository';
+import { DeckService } from '@momokado/library/services/deck.service';
 import { Module } from '@nestjs/common';
 
 /**
  * The library module.
  */
 @Module({
-    controllers: [LibraryController],
-    imports: [PersistenceModule.forFeature([LibraryKanji, LibraryWord])],
-    providers: [{ provide: ILibraryRepository, useClass: LibraryRepository }, LibraryService],
+    controllers: [DeckController],
+    imports: [PersistenceModule.forFeature([Deck, KanjiCard, WordCard])],
+    providers: [{ provide: IDeckRepository, useClass: DeckRepository }, DeckService],
 })
 export class LibraryModule {}

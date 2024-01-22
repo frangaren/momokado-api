@@ -51,7 +51,7 @@ const uncombinedHiragana = alt(...listOfHiragana.map(string));
  * A parser for any hiragana syllabes.
  */
 const word = alt(hiraganaCharPlusDakuten, hiraganaCharPlusHandakuten, uncombinedHiragana)
-    .many()
+    .atLeast(1)
     .map(result =>
         uncombinedHiragana
             .map(syllabe => FROM_HIRAGANA[syllabe]!)

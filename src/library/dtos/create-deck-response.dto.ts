@@ -1,7 +1,7 @@
 /**
  * The response to an update library request.
  */
-export interface UpdateLibraryResponse {
+export interface UpdateDeckResponse {
     /**
      * The id of the updated library.
      */
