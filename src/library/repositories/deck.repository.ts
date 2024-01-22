@@ -1,10 +1,12 @@
+import { Kanji } from '@momokado/dictionary/models/kanji.model';
+import { Word } from '@momokado/dictionary/models/word.model';
 import { AbstractRepository } from '@momokado/framework/scaffold/abstract.repository';
 import { EntityNotFoundError, IRepository, IRepositoryOptions } from '@momokado/framework/scaffold/repository.protocol';
 import { diffArraySet, handleDiff } from '@momokado/framework/util/diff';
 import { Deck } from '@momokado/library/models/deck';
 import { KanjiCard } from '@momokado/library/models/kanji-card';
 import { WordCard } from '@momokado/library/models/word-card';
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 
 /**
  * The interface of a repository for decks.
@@ -101,6 +103,8 @@ export class DeckRepository extends AbstractRepository<Deck> implements IDeckRep
         const cardsDiff = diffArraySet(oldCards, cards, card => card.contentId);
         await handleDiff(cardsDiff, {
             async onAdded(card) {
+                const kanji = await Kanji.findByPk(card.contentId, sequelizeOptions);
+                if (!kanji) throw new BadRequestException(`no kanji exists with id "${card.contentId}"`);
                 card.deckId = entity.id;
                 await card.save(sequelizeOptions);
             },
@@ -126,6 +130,8 @@ export class DeckRepository extends AbstractRepository<Deck> implements IDeckRep
         const cardsDiff = diffArraySet(oldCards, cards, card => card.contentId);
         await handleDiff(cardsDiff, {
             async onAdded(card) {
+                const word = await Word.findByPk(card.contentId, sequelizeOptions);
+                if (!word) throw new BadRequestException(`no word exists with id "${card.contentId}"`);
                 card.deckId = entity.id;
                 await card.save(sequelizeOptions);
             },

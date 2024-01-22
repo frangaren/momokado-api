@@ -88,7 +88,7 @@ export class TokenizerService implements OnModuleInit {
      * @returns The syllabes in the word.
      */
     public tokenizeKana(word: string): KanaToken[] {
-        return alt(roomajiTokenizer, hiraganaTokenizer, katakanaTokenizer).tryParse(word);
+        return alt(katakanaTokenizer, hiraganaTokenizer, roomajiTokenizer).tryParse(word);
     }
 
     /**

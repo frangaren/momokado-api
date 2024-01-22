@@ -9,7 +9,7 @@ import { RetrieveDeckResponse } from '@momokado/library/dtos/retrieve-deck-respo
 import { UpdateDeckRequest } from '@momokado/library/dtos/update-deck-request.dto';
 import { CreateDeckResponse } from '@momokado/library/dtos/update-deck-response.dto';
 import { DeckService } from '@momokado/library/services/deck.service';
-import { Body, Controller, Get, Param, Post, Put, Req, UseGuards, Version } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, Req, UseGuards, Version } from '@nestjs/common';
 import { Request } from 'express';
 
 /**
@@ -90,13 +90,13 @@ export class DeckController {
     }
 
     /**
-     * Updates a deck.
+     * Deeletes a deck.
      * @param request The Express request.
      * @param deckId The id of the deck.
      * @returns Nothing
      */
     @UseGuards(AccessGuard)
-    @Put(':deckId')
+    @Delete(':deckId')
     @Version('1')
     public async delete(@Req() request: Request, @Param('deckId') deckId: number): Promise<DeleteDeckResponse> {
         const account = request.user! as Account;

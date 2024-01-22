@@ -54,7 +54,7 @@ export class DeckService {
      * @returns The updated deck.
      */
     public async update(ownerId: number, deckId: number, newName: string, newCards: CardReference[]): Promise<Deck> {
-        const deck = await this.deckRepository.getByDeckIdAndOwnerId(ownerId, deckId);
+        const deck = await this.deckRepository.getByDeckIdAndOwnerId(deckId, ownerId);
         deck.setName(newName);
         deck.setCards(newCards);
         deck.id = await this.deckRepository.save(deck);
@@ -70,7 +70,7 @@ export class DeckService {
      * @returns The updated deck.
      */
     public async delete(ownerId: number, deckId: number): Promise<void> {
-        const deck = await this.deckRepository.getByDeckIdAndOwnerId(ownerId, deckId);
+        const deck = await this.deckRepository.getByDeckIdAndOwnerId(deckId, ownerId);
         await this.deckRepository.delete(deck);
     }
 }
