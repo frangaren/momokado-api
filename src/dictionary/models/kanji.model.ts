@@ -1,7 +1,8 @@
 import { KanjiMeaning } from '@momokado/dictionary/models/kanji-meaning.model';
 import { KanjiReading } from '@momokado/dictionary/models/kanji-reading.model';
 import pgvector from 'pgvector/sequelize';
-import { Column, DataType, HasMany, Index, Model, Sequelize, Table } from 'sequelize-typescript';
+import { Sequelize } from 'sequelize';
+import { Column, DataType, HasMany, Index, Model, Table } from 'sequelize-typescript';
 
 pgvector.registerType(Sequelize);
 

@@ -13,7 +13,7 @@ export interface IWordRepository extends IRepository<Word> {
     /**
      * Gets a word.
      * @param word The dictionary form of the word to find.
-     * @param options The search options.
+     * @param options The repository options.
      * @return The word if a match is found, null otherwise.
      */
     getByWord(word: string, options?: IRepositoryOptions): Promise<Word | null>;
@@ -21,7 +21,7 @@ export interface IWordRepository extends IRepository<Word> {
     /**
      * Finds a list of words.
      * @param word The dictionary form (or part of) of the word to find.
-     * @param options The search options.
+     * @param options The repository options.
      * @return The word if a match is found, null otherwise.
      */
     findByWord(word: string, options?: IRepositoryOptions): Promise<Word[]>;
@@ -29,7 +29,7 @@ export interface IWordRepository extends IRepository<Word> {
     /**
      * Finds words by its reading.
      * @param reading The reading of the words to find.
-     * @param options The search options.
+     * @param options The repository options.
      * @return The words that match.
      */
     findByReading(reading: string, options?: IRepositoryOptions): Promise<Word[]>;
@@ -38,7 +38,7 @@ export interface IWordRepository extends IRepository<Word> {
      * Finds words by its dictionary form and reading.
      * @param word The dictionary form of the words to find.
      * @param reading The reading of the words to find.
-     * @param options The search options.
+     * @param options The repository options.
      * @return The words that match.
      */
     findByWordAndReading(word: string, reading: string, options?: IRepositoryOptions): Promise<Word[]>;
@@ -46,10 +46,19 @@ export interface IWordRepository extends IRepository<Word> {
     /**
      * Finds words by its meaning.
      * @param meaning The meaning of the words to find.
-     * @param options The search options.
+     * @param options The repository options.
      * @return The words that match.
      */
     findByMeaning(meaning: string, options?: IRepositoryOptions): Promise<Word[]>;
+
+    /**
+     * Finds random words.
+     * @param count The number of words to find.
+     * @param excluded A list of excluded kanji.
+     * @param options The repository options.
+     * @return A list of random words.
+     */
+    findRandom(count: number, excluded?: number[], options?: IRepositoryOptions): Promise<Word[]>;
 }
 
 export const IWordRepository = Symbol('IWordRepository');
@@ -104,6 +113,21 @@ export class WordRepository extends AbstractRepository<Word> implements IWordRep
                     'ANY (SELECT to_tsvector("meanings_filter"."meaning") FROM "word_meanings" AS "meanings_filter" WHERE "Word"."id" = "meanings_filter"."word_id")',
                 ),
             ),
+            ...sequelizeOptions,
+        });
+        return entity;
+    }
+
+    public async findRandom(count: number, excluded: number[] = [], options?: IRepositoryOptions): Promise<Word[]> {
+        const sequelizeOptions = this.getSequelizeOptions(options);
+        const entity = await Word.findAll({
+            where: {
+                id: {
+                    [Op.notIn]: excluded,
+                },
+            },
+            limit: count,
+            order: fn('RANDOM'),
             ...sequelizeOptions,
         });
         return entity;

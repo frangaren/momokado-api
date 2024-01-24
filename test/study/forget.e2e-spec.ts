@@ -59,7 +59,7 @@ describe('DELETE /api/1/study/reviews/:collection/:conceptId', () => {
             {
                 id: -1,
                 word: '月曜日',
-                reading: 'ケツヨウビ',
+                reading: 'ゲツヨウビ',
                 meanings: ['Monday'],
             },
             {

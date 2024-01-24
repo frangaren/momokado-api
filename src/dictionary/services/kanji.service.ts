@@ -104,4 +104,39 @@ export class KanjiService {
         const kanji = await this.kanjiRepository.findByMeaning(meaning);
         return kanji;
     }
+
+    /**
+     * Finds random kanjis.
+     * @param count The count.
+     * @param excluded Exclued kanji ids.
+     * @return A random array of kanji.
+     */
+    public async findRandom(count: number, excluded?: number[]): Promise<Kanji[]> {
+        const kanji = await this.kanjiRepository.findRandom(count, excluded);
+        return kanji;
+    }
+
+    /**
+     * Finds random kanjis by meaning.
+     * @param count The count.
+     * @param target The target kanji.
+     * @returns A random array of similar kanji by meaning.
+     */
+    public async findWithSimilarMeaning(count: number, target: Kanji): Promise<Kanji[]> {
+        const kanji = await this.kanjiRepository.findRandomWeightedByMeaning(count, target.meaningEmbedding, [
+            target.id,
+        ]);
+        return kanji;
+    }
+
+    /**
+     * Finds random kanjis by glyph.
+     * @param count The count.
+     * @param target The target kanji.
+     * @returns A random array of similar kanji by glyph.
+     */
+    public async findWithSimilarGlyph(count: number, target: Kanji): Promise<Kanji[]> {
+        const kanji = await this.kanjiRepository.findRandomWeightedByGlyph(count, target.glyphEmbedding, [target.id]);
+        return kanji;
+    }
 }

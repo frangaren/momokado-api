@@ -85,6 +85,9 @@ export class EnvironmentConfig implements DeepPartial<IConfig> {
                     ? Duration.fromMillis(parseInt(process.env['MOMOKADO_RECOVER_TOKEN_LIFETIME']))
                     : undefined,
             },
+            answerCount: process.env['MOMOKADO_ANSWER_COUNT']
+                ? parseInt(process.env['MOMOKADO_ANSWER_COUNT'])
+                : undefined,
         };
         this.database = {
             engine: process.env['DB_ENGINE'] as Dialect,

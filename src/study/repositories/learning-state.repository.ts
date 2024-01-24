@@ -27,14 +27,6 @@ export interface ILearningStateRepository extends IRepository<LearningState> {
         conceptId: number,
         options?: IRepositoryOptions,
     ): Promise<LearningState | null>;
-
-    /**
-     * Finds a learning state by deck and student.
-     * @param ownerId The id of the student.
-     * @param deckId The concept type.
-     * @param options The learning state for that concept and that owner id.
-     */
-    //getByStudentAndDeck(studentId: number, deckId: number, options?: IRepositoryOptions): Promise<LearningState>;
 }
 
 export const ILearningStateRepository = Symbol('ILearningStateRepository');

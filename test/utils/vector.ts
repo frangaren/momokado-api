@@ -3,8 +3,10 @@ export function createZeroVector(size: number): number[] {
     return vector;
 }
 
-export function createSingleValueVector(size: number, value: number): number[] {
+export function createRandomVector(size: number): number[] {
     const vector = createZeroVector(size);
-    vector[0] = value;
+    for (let i = 0; i < vector.length; i++) {
+        vector[i] = Math.random();
+    }
     return vector;
 }

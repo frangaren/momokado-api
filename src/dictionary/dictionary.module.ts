@@ -29,5 +29,6 @@ import { Module } from '@nestjs/common';
         TokenizerService,
         WordService,
     ],
+    exports: [KanjiService, WordService],
 })
 export class DictionaryModule {}
