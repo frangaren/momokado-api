@@ -62,6 +62,11 @@ export interface IMomokadoConfig {
      * The settings for the recover token.
      */
     readonly recoverToken: IQueryTokenConfig;
+
+    /**
+     * The number of answers in questions.
+     */
+    readonly answerCount: number;
 }
 
 /**

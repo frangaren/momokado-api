@@ -14,5 +14,6 @@ import { Module } from '@nestjs/common';
     controllers: [DeckController],
     imports: [PersistenceModule.forFeature([Deck, KanjiCard, WordCard])],
     providers: [{ provide: IDeckRepository, useClass: DeckRepository }, DeckService],
+    exports: [DeckService],
 })
 export class LibraryModule {}

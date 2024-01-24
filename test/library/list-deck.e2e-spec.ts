@@ -2,6 +2,7 @@ import { configureApp } from '@momokado/app';
 import { AppModule } from '@momokado/app.module';
 import { KanjiDto } from '@momokado/dictionary/dtos/kanji.dto';
 import { WordDto } from '@momokado/dictionary/dtos/word.dto';
+import { GLYPH_EMBEDDING_SIZE, MEANING_EMBEDDING_SIZE } from '@momokado/dictionary/models/kanji.model';
 import { Like } from '@momokado/framework/util/types/like';
 import { ListDecksResponse } from '@momokado/library/dtos/list-decks-response.dto';
 import { CardType } from '@momokado/library/models/card-type';
@@ -12,6 +13,7 @@ import { formatCookies } from '@test/utils/cookies';
 import { KanjiTestService } from '@test/utils/dictionary/kanji.test-service';
 import { WordTestService } from '@test/utils/dictionary/word.test-service';
 import { DeckTestService } from '@test/utils/library/deck.test-service';
+import { createZeroVector } from '@test/utils/vector';
 import request from 'supertest';
 
 describe('GET /api/1/library/decks', () => {
@@ -91,7 +93,16 @@ describe('GET /api/1/library/decks', () => {
             },
         ];
         for (const kanji of kanjis) {
-            kanji.id = (await kanjiService.addOrUpdate(kanji, adminCookies)).id;
+            kanji.id = (
+                await kanjiService.addOrUpdate(
+                    {
+                        ...kanji,
+                        glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+                        meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
+                    },
+                    adminCookies,
+                )
+            ).id;
         }
 
         await deckService.create(

@@ -27,7 +27,7 @@ jobs:
         needs: lint
         services:
             postgres:
-                image: postgres
+                image: ankane/pgvector
                 env:
                     POSTGRES_DB: momokado_test
                     POSTGRES_PASSWORD: postgres

@@ -58,6 +58,7 @@ export class MultiConfig implements IConfig {
                 secret: this.get('momokado', 'recoverToken', 'secret'),
                 lifetime: this.get('momokado', 'recoverToken', 'lifetime'),
             },
+            answerCount: this.get('momokado', 'answerCount'),
         };
         this.database = {
             engine: this.get('database', 'engine'),

@@ -5,12 +5,14 @@ import { AddOrUpdateWordRequest } from '@momokado/dictionary/dtos/add-or-update-
 import { PartOfSpeech } from '@momokado/dictionary/dtos/part-of-speech.dto';
 import { SearchMode } from '@momokado/dictionary/dtos/search-mode.dto';
 import { SearchResponse } from '@momokado/dictionary/dtos/search-response.dto';
+import { GLYPH_EMBEDDING_SIZE, MEANING_EMBEDDING_SIZE } from '@momokado/dictionary/models/kanji.model';
 import { Like } from '@momokado/framework/util/types/like';
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AccountTestService } from '@test/utils/auth/account.test-service';
 import { KanjiTestService } from '@test/utils/dictionary/kanji.test-service';
 import { WordTestService } from '@test/utils/dictionary/word.test-service';
+import { createZeroVector } from '@test/utils/vector';
 import request from 'supertest';
 
 describe('GET /api/1/dictionary', () => {
@@ -60,16 +62,22 @@ describe('GET /api/1/dictionary', () => {
                 kanji: '日',
                 readings: ['ひ', 'び', 'か', 'にち', 'じつ'],
                 meanings: ['day', 'sun'],
+                glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+                meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
             },
             {
                 kanji: '火',
                 readings: ['ひ', 'び', 'ほ', 'か'],
                 meanings: ['fire'],
+                glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+                meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
             },
             {
                 kanji: '月',
                 readings: ['つき', 'げつ', 'がつ'],
                 meanings: ['month', 'moon'],
+                glyphEmbedding: createZeroVector(GLYPH_EMBEDDING_SIZE),
+                meaningEmbedding: createZeroVector(MEANING_EMBEDDING_SIZE),
             },
         ];
         for (const kanji of kanjis) {

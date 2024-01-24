@@ -25,7 +25,13 @@ export class KanjiController {
     @Post()
     @Version('1')
     public async addOrUpdate(@Body() request: AddOrUpdateKanjiRequest): Promise<AddOrUpdateKanjiResponse> {
-        const newKanji = await this.kanjiService.addOrUpdate(request.kanji, request.readings, request.meanings);
+        const newKanji = await this.kanjiService.addOrUpdate(
+            request.kanji,
+            request.glyphEmbedding,
+            request.meaningEmbedding,
+            request.readings,
+            request.meanings,
+        );
         return {
             id: newKanji.id,
         };
