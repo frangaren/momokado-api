@@ -125,7 +125,6 @@
         ],
         "coverageDirectory": "../coverage",
         "testEnvironment": "node",
-        "restoreMocks": true,
-        "workerIdleMemoryLimit": "512MB"
+        "restoreMocks": true
     }
 }
