@@ -1,17 +1,10 @@
-import { Exclude, Expose } from 'class-transformer';
-import { IsEmpty, IsJWT, IsNotEmpty } from 'class-validator';
+import { Expose } from 'class-transformer';
+import { IsJWT, IsNotEmpty } from 'class-validator';
 
 /**
  * A request to verify an account.
  */
 export class VerifyRequest {
-    /**
-     * The account id.
-     */
-    @Exclude()
-    @IsEmpty()
-    public accountId!: number;
-
     /**
      * The verification token.
      */

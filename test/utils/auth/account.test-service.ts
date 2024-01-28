@@ -49,7 +49,7 @@ export class AccountTestService {
         const verificationToken = UrlBuilder.createFromUrl(verificationUrl).getQueryParams().get('verification_token')!;
 
         const response = await request(this.server)
-            .post(`/api/1/auth/accounts/${id}/verifications`)
+            .post(`/api/1/auth/accounts/verifications`)
             .set('Authorization', `Bearer ${verificationToken}`)
             .send();
         const body = response.body as VerifyResponse;

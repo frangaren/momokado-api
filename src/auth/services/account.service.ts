@@ -3,6 +3,7 @@ import { AccessTokenPayload } from '@momokado/auth/dtos/access-token-payload.dto
 import { RecoverTokenPayload } from '@momokado/auth/dtos/recover-token-payload.dto';
 import { RefreshTokenPayload } from '@momokado/auth/dtos/refresh-token-payload.dto';
 import { VerificationTokenPayload } from '@momokado/auth/dtos/verification-token-payload.dto';
+import { AccountNotVerifiedError } from '@momokado/auth/errors/account-not-verified.error';
 import { WrongEmailOrPasswordError } from '@momokado/auth/errors/wrong-email-or-password.error';
 import { Account } from '@momokado/auth/models/account.model';
 import { IAccountRepository } from '@momokado/auth/repositories/account.repository';
@@ -158,6 +159,11 @@ export class AccountService {
      * @returns The access and refresh tokens.
      */
     public async signIn(account: Account): Promise<{ accessToken: string; refreshToken: string }> {
+        if (!account.isVerified) {
+            await this.sendVerificationMailTo(account);
+            throw new AccountNotVerifiedError(account);
+        }
+
         const accessTokenPayload = AccessTokenPayload.for(account);
         const accessToken = await this.accessTokenService.sign(accessTokenPayload);
 
@@ -224,6 +230,7 @@ export class AccountService {
         );
         const queryParams = url.getQueryParams();
         queryParams.add(this.config.momokado.recoverToken.queryName, token);
+        queryParams.add('email', account.email);
         return url.toString();
     }
 

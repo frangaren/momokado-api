@@ -139,7 +139,7 @@ export class AccountController {
      * @returns An account verification response.
      */
     @UseGuards(VerificationGuard)
-    @Post('/accounts/:accountId/verifications')
+    @Post('/accounts/verifications')
     @Version('1')
     @HttpCode(HttpStatus.OK)
     public async verify(@Req() request: Request): Promise<VerifyResponse> {
@@ -172,15 +172,15 @@ export class AccountController {
         const { accessToken, refreshToken } = await this.accountService.signIn(account);
 
         response.cookie(this.config.momokado.accessToken.cookieName, accessToken, {
+            maxAge: this.config.momokado.accessToken.lifetime.as('milliseconds'),
             httpOnly: true,
-            sameSite: 'strict',
-            secure: true,
+            sameSite: 'lax',
         });
 
         response.cookie(this.config.momokado.refreshToken.cookieName, refreshToken, {
+            maxAge: this.config.momokado.refreshToken.lifetime.as('milliseconds'),
             httpOnly: true,
-            sameSite: 'strict',
-            secure: true,
+            sameSite: 'lax',
         });
 
         response.json({
@@ -202,15 +202,15 @@ export class AccountController {
         const { accessToken, refreshToken } = await this.accountService.refresh(account);
 
         response.cookie(this.config.momokado.accessToken.cookieName, accessToken, {
+            maxAge: this.config.momokado.accessToken.lifetime.as('milliseconds'),
             httpOnly: true,
-            sameSite: 'strict',
-            secure: true,
+            sameSite: 'lax',
         });
 
         response.cookie(this.config.momokado.refreshToken.cookieName, refreshToken, {
+            maxAge: this.config.momokado.refreshToken.lifetime.as('milliseconds'),
             httpOnly: true,
-            sameSite: 'strict',
-            secure: true,
+            sameSite: 'lax',
         });
 
         response.json({
@@ -230,17 +230,9 @@ export class AccountController {
     public signOut(@Req() request: Request, @Res() response: Response): void {
         const account = request.user as Account;
 
-        response.clearCookie(this.config.momokado.accessToken.cookieName, {
-            httpOnly: true,
-            sameSite: 'strict',
-            secure: true,
-        });
+        response.clearCookie(this.config.momokado.accessToken.cookieName, {});
 
-        response.clearCookie(this.config.momokado.refreshToken.cookieName, {
-            httpOnly: true,
-            sameSite: 'strict',
-            secure: true,
-        });
+        response.clearCookie(this.config.momokado.refreshToken.cookieName, {});
 
         response.json({
             accountId: account.id,

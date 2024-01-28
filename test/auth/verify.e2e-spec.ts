@@ -9,7 +9,7 @@ import { Test } from '@nestjs/testing';
 import { AccountTestService } from '@test/utils/auth/account.test-service';
 import request from 'supertest';
 
-describe('POST /api/1/auth/accounts/:id/verifications', () => {
+describe('POST /api/1/auth/accounts/verifications', () => {
     let app: INestApplication;
     let accountService: AccountTestService;
     let mailer: MockMailer;
@@ -43,7 +43,7 @@ describe('POST /api/1/auth/accounts/:id/verifications', () => {
         const verificationToken = UrlBuilder.createFromUrl(verificationUrl).getQueryParams().get('verification_token')!;
 
         const response = await request(app.getHttpServer())
-            .post(`/api/1/auth/accounts/${id}/verifications`)
+            .post(`/api/1/auth/accounts/verifications`)
             .set('Authorization', `Bearer ${verificationToken}`)
             .send();
 
@@ -62,7 +62,7 @@ describe('POST /api/1/auth/accounts/:id/verifications', () => {
         const verificationToken = UrlBuilder.createFromUrl(verificationUrl).getQueryParams().get('verification_token')!;
 
         const response = await request(app.getHttpServer())
-            .post(`/api/1/auth/accounts/${id}/verifications`)
+            .post(`/api/1/auth/accounts/verifications`)
             .set('Authorization', `Bearer ${verificationToken}`)
             .send();
 
@@ -85,7 +85,7 @@ describe('POST /api/1/auth/accounts/:id/verifications', () => {
         const verificationToken = UrlBuilder.createFromUrl(verificationUrl).getQueryParams().get('verification_token')!;
 
         await request(app.getHttpServer())
-            .post(`/api/1/auth/accounts/${id}/verifications`)
+            .post(`/api/1/auth/accounts/verifications`)
             .set('Authorization', `Bearer ${verificationToken}`)
             .send();
 
@@ -102,7 +102,7 @@ describe('POST /api/1/auth/accounts/:id/verifications', () => {
         const password = '$95ydK\\:>70A';
         const { id } = await accountService.signUp({ email, password });
 
-        const response = await request(app.getHttpServer()).post(`/api/1/auth/accounts/${id}/verifications`).send();
+        const response = await request(app.getHttpServer()).post(`/api/1/auth/accounts/verifications`).send();
 
         expect(response.statusCode).toBe(HttpStatus.UNAUTHORIZED);
         expect(response.body).toHaveProperty('message');
@@ -119,7 +119,7 @@ describe('POST /api/1/auth/accounts/:id/verifications', () => {
             'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
 
         const response = await request(app.getHttpServer())
-            .post(`/api/1/auth/accounts/${id}/verifications`)
+            .post(`/api/1/auth/accounts/verifications`)
             .set('Authorization', `Bearer ${badToken}`)
             .send();
 
@@ -127,30 +127,5 @@ describe('POST /api/1/auth/accounts/:id/verifications', () => {
         expect(response.body).toHaveProperty('message');
 
         await accountService.delete(id);
-    });
-
-    it('should return an error with status 403 if the token is valid but does not match the account', async () => {
-        const email1 = 'someone1@test.momokado.com';
-        const password1 = '$95ydK\\:>70A';
-        const { id: id1 } = await accountService.signUp({ email: email1, password: password1 });
-
-        const verificationMail = mailer.findOne({ to: [email1], template: 'auth/account/verify' })!;
-        const verificationUrl: string = verificationMail.context['verificationUrl'];
-        const verificationToken = UrlBuilder.createFromUrl(verificationUrl).getQueryParams().get('verification_token')!;
-
-        const email2 = 'someone2@test.momokado.com';
-        const password2 = '$95ydK\\:>70A';
-        const { id: id2 } = await accountService.signUp({ email: email2, password: password2 });
-
-        const response = await request(app.getHttpServer())
-            .post(`/api/1/auth/accounts/${id2}/verifications`)
-            .set('Authorization', `Bearer ${verificationToken}`)
-            .send();
-
-        expect(response.statusCode).toBe(HttpStatus.FORBIDDEN);
-        expect(response.body).toHaveProperty('message');
-
-        await accountService.delete(id1);
-        await accountService.delete(id2);
     });
 });

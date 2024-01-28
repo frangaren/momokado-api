@@ -43,8 +43,6 @@ export class VerificationTokenStrategy extends PassportStrategy(Strategy, 'verif
             throw new InvalidTokenError(undefined, error);
         }
 
-        if (parseInt(request.params['accountId']!) !== payload.accountId) throw new MismatchedVerificationTokenError();
-
         const account = await this.accountService.get(payload.accountId);
         if (!account) throw new InvalidTokenError(undefined);
         if (account.email !== payload.email) throw new MismatchedVerificationTokenError();

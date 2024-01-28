@@ -35,4 +35,9 @@ export function configureApp(app: INestApplication): void {
     app.useGlobalPipes(new ValidationPipe({ transform: true }));
 
     app.useGlobalInterceptors(new LoggingInterceptor());
+
+    app.enableCors({
+        origin: [/https?:\/\/localhost:[\d]+/, /https?:\/\/momokado.com/],
+        credentials: true,
+    });
 }

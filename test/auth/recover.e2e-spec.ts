@@ -8,7 +8,7 @@ import { Test } from '@nestjs/testing';
 import { AccountTestService } from '@test/utils/auth/account.test-service';
 import request from 'supertest';
 
-describe('POST /api/1/auth/recover-requests', () => {
+describe('PUT /api/1/auth/recover-requests', () => {
     let app: INestApplication;
     let accountService: AccountTestService;
 

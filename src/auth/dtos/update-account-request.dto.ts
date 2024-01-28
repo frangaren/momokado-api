@@ -1,6 +1,6 @@
 import { Credentials } from '@momokado/auth/dtos/credentials.dto';
 import { Expose, Type } from 'class-transformer';
-import { IsEmail, IsNotEmpty, IsStrongPassword, ValidateNested } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsOptional, IsStrongPassword, ValidateNested } from 'class-validator';
 
 /**
  * A request to update an account.
@@ -19,6 +19,7 @@ export class UpdateAccountRequest {
      * The email of the account.
      */
     @Expose()
+    @IsOptional()
     @IsEmail()
     public email!: string;
 
@@ -26,6 +27,7 @@ export class UpdateAccountRequest {
      * The password of the account.
      */
     @Expose()
+    @IsOptional()
     @IsStrongPassword()
     public password!: string;
 }
