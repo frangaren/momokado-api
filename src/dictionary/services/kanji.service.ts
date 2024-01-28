@@ -20,7 +20,13 @@ export class KanjiService {
      * @param meanings The meanings of the kanji.
      * @returns A kanji entity.
      */
-    public async addOrUpdate(kanji: string, rawReadings: string[], meanings: string[]): Promise<Kanji> {
+    public async addOrUpdate(
+        kanji: string,
+        glyphEmbedding: number[],
+        meaningEmbedding: number[],
+        rawReadings: string[],
+        meanings: string[],
+    ): Promise<Kanji> {
         const readings: string[] = [];
         for (const rawReading of rawReadings) {
             try {
@@ -40,7 +46,7 @@ export class KanjiService {
             return existingKanji;
         }
 
-        const newKanji = Kanji.from(kanji, readings, meanings);
+        const newKanji = Kanji.from(kanji, glyphEmbedding, meaningEmbedding, readings, meanings);
         newKanji.id = await this.kanjiRepository.save(newKanji);
 
         return newKanji;
@@ -96,6 +102,41 @@ export class KanjiService {
      */
     public async findByMeaning(meaning: string): Promise<Kanji[]> {
         const kanji = await this.kanjiRepository.findByMeaning(meaning);
+        return kanji;
+    }
+
+    /**
+     * Finds random kanjis.
+     * @param count The count.
+     * @param excluded Exclued kanji ids.
+     * @return A random array of kanji.
+     */
+    public async findRandom(count: number, excluded?: number[]): Promise<Kanji[]> {
+        const kanji = await this.kanjiRepository.findRandom(count, excluded);
+        return kanji;
+    }
+
+    /**
+     * Finds random kanjis by meaning.
+     * @param count The count.
+     * @param target The target kanji.
+     * @returns A random array of similar kanji by meaning.
+     */
+    public async findWithSimilarMeaning(count: number, target: Kanji): Promise<Kanji[]> {
+        const kanji = await this.kanjiRepository.findRandomWeightedByMeaning(count, target.meaningEmbedding, [
+            target.id,
+        ]);
+        return kanji;
+    }
+
+    /**
+     * Finds random kanjis by glyph.
+     * @param count The count.
+     * @param target The target kanji.
+     * @returns A random array of similar kanji by glyph.
+     */
+    public async findWithSimilarGlyph(count: number, target: Kanji): Promise<Kanji[]> {
+        const kanji = await this.kanjiRepository.findRandomWeightedByGlyph(count, target.glyphEmbedding, [target.id]);
         return kanji;
     }
 }

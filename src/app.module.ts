@@ -5,6 +5,7 @@ import { IConfig } from '@momokado/framework/config/config.protocol';
 import { MailModule, MailModuleParams } from '@momokado/framework/mail/mail.module';
 import { PersistenceModule, PersistenceModuleParams } from '@momokado/framework/persistence/persistence.module';
 import { LibraryModule } from '@momokado/library/library.module';
+import { StudyModule } from '@momokado/study/study.module';
 import { Module } from '@nestjs/common';
 import { WinstonModule, WinstonModuleOptions, utilities } from 'nest-winston';
 import { ClsModule } from 'nestjs-cls';
@@ -36,6 +37,7 @@ import winston from 'winston';
         AuthModule,
         DictionaryModule,
         LibraryModule,
+        StudyModule,
     ],
 })
 export class AppModule {}

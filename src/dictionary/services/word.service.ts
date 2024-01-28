@@ -96,4 +96,15 @@ export class WordService {
         const words = await this.wordRepository.findByMeaning(meaning);
         return words;
     }
+
+    /**
+     * Finds random words.
+     * @param count The count.
+     * @param excluded Exclued word ids.
+     * @return A random array of words.
+     */
+    public async findRandom(count: number, excluded?: number[]): Promise<Word[]> {
+        const words = await this.wordRepository.findRandom(count, excluded);
+        return words;
+    }
 }
