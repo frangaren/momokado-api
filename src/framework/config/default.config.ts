@@ -39,7 +39,7 @@ export class DefaultConfig implements IConfig {
             secret: 'jcFlc2UxkpaOrSL8PqSzM3ZpsnDYVuwL',
             lifetime: Duration.fromDurationLike({ minutes: 30 }),
         },
-        answerCount: 4,
+        answerCount: 3,
     };
 
     public readonly database: IDatabaseConfig = {

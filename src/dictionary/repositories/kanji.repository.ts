@@ -276,7 +276,7 @@ export class KanjiRepository extends AbstractRepository<Kanji> implements IKanji
     private embeddingWeightedPriority(embeddingColumn: string, target: number[]): Literal {
         const targetString = target as unknown as string;
         return literal(
-            `-LOG(GREATEST(RANDOM(), 1e-10))/GREATEST(1 - (${embeddingColumn} <=> '${targetString}') / 2, 1e-10)`,
+            `-LOG(GREATEST(RANDOM(), 1e-10))/GREATEST(1 - (${embeddingColumn} <=> '[${targetString}]') / 2, 1e-10)`,
         );
     }
 }

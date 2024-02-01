@@ -26,6 +26,7 @@ export class SearchService {
      * @returns The search results.
      */
     public async search(query: string): Promise<SearchResult> {
+        query = query.toLowerCase();
         const hasJapaneseCharacters = query.split('').some(char => isJapanese(char));
         if (hasJapaneseCharacters) return this.searchByJapanese(query);
         try {

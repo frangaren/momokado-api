@@ -40,20 +40,15 @@ export class QuestionService {
      */
     private async generateKanjiQuestion(kanjiId: number): Promise<Question<ConceptType.KANJI, Kanji>> {
         const answer = await this.kanjiService.get(kanjiId);
-        const type = this.getRandomQuestionType();
         const direction = this.getRandomQuestionDirection();
         let options: Kanji[];
-        if (type === QuestionType.RANDOM) {
-            options = await this.kanjiService.findRandom(this.config.momokado.answerCount, [answer.id]);
+        if (direction === QuestionDirection.DIRECT) {
+            options = await this.kanjiService.findWithSimilarMeaning(this.config.momokado.answerCount, answer);
         } else {
-            if (direction === QuestionDirection.DIRECT) {
-                options = await this.kanjiService.findWithSimilarMeaning(this.config.momokado.answerCount, answer);
-            } else {
-                options = await this.kanjiService.findWithSimilarGlyph(this.config.momokado.answerCount, answer);
-            }
+            options = await this.kanjiService.findWithSimilarGlyph(this.config.momokado.answerCount, answer);
         }
         return {
-            type,
+            type: QuestionType.EMBEDDINGS,
             direction,
             conceptType: ConceptType.KANJI,
             answer,

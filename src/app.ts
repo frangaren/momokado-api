@@ -37,7 +37,7 @@ export function configureApp(app: INestApplication): void {
     app.useGlobalInterceptors(new LoggingInterceptor());
 
     app.enableCors({
-        origin: [/https?:\/\/localhost:[\d]+/, /https?:\/\/momokado.com/],
+        origin: [/https?:\/\/localhost:[\d]+/, /https?:\/\/192.168.1.142:[\d]+/, /https?:\/\/momokado.com/],
         credentials: true,
     });
 }

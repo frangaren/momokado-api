@@ -1,6 +1,6 @@
 import { createDtoValidator } from '@momokado/framework/util/dto';
 import { Expose } from 'class-transformer';
-import { IsEnum, IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsEnum, IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 import { SearchMode } from './search-mode.dto';
 
 /**
@@ -21,6 +21,7 @@ export class SearchRequest {
      * The mode of the search.
      */
     @Expose()
+    @IsOptional()
     @IsEnum(SearchMode)
     public mode: SearchMode = SearchMode.AUTO;
 }
