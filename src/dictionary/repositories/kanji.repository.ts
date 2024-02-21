@@ -278,7 +278,7 @@ export class KanjiRepository extends AbstractRepository<Kanji> implements IKanji
         if (typeof target === 'string') targetString = target;
         else targetString = '[' + target.join(',') + ']';
         return literal(
-            `-LOG(GREATEST(RANDOM(), 1e-10))/GREATEST(1 - (${embeddingColumn} <=> '${targetString}') / 2, 1e-10)`,
+            `-LOG(GREATEST(0.5 * RANDOM(), 1e-10))/GREATEST(1 - (${embeddingColumn} <=> '${targetString}') / 2, 1e-10)`,
         );
     }
 }
