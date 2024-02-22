@@ -7,6 +7,11 @@ import { Injectable } from '@nestjs/common';
 import { Op, col, fn, literal, where } from 'sequelize';
 
 /**
+ * Maximum number of word retrieved.
+ */
+const WORD_LIMIT = 500;
+
+/**
  * The interface for a repository for words.
  */
 export interface IWordRepository extends IRepository<Word> {
@@ -77,6 +82,7 @@ export class WordRepository extends AbstractRepository<Word> implements IWordRep
                 },
             },
             order: [[fn('LENGTH', col('word')), 'ASC']],
+            limit: WORD_LIMIT,
             ...sequelizeOptions,
         });
         return entity;
@@ -91,6 +97,7 @@ export class WordRepository extends AbstractRepository<Word> implements IWordRep
                 },
             },
             order: [[fn('LENGTH', col('reading')), 'ASC']],
+            limit: WORD_LIMIT,
             ...sequelizeOptions,
         });
         return entity;
@@ -125,6 +132,7 @@ export class WordRepository extends AbstractRepository<Word> implements IWordRep
                     'ANY (SELECT to_tsvector("meanings_filter"."meaning") FROM "word_meanings" AS "meanings_filter" WHERE "Word"."id" = "meanings_filter"."word_id")',
                 ),
             ),
+            limit: WORD_LIMIT,
             ...sequelizeOptions,
         });
         return entity;
