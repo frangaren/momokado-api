@@ -99,7 +99,18 @@ export class WordRepository extends AbstractRepository<Word> implements IWordRep
     public async findByWordAndReading(word: string, reading: string, options?: IRepositoryOptions): Promise<Word[]> {
         const wordEntities = await this.findByWord(word, options);
         const readingEntities = await this.findByReading(reading, options);
-        const entities = [...wordEntities, ...readingEntities];
+        const idsInEntities = new Set();
+        const entities = [];
+        for (const word of wordEntities) {
+            if (idsInEntities.has(word.id)) continue;
+            entities.push(word);
+            idsInEntities.add(word.id);
+        }
+        for (const word of readingEntities) {
+            if (idsInEntities.has(word.id)) continue;
+            entities.push(word);
+            idsInEntities.add(word.id);
+        }
         entities.sort((a, b) => a.reading.length - b.reading.length);
         return entities;
     }
