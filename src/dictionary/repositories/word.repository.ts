@@ -9,7 +9,7 @@ import { Op, col, fn, literal, where } from 'sequelize';
 /**
  * Maximum number of word retrieved.
  */
-const WORD_LIMIT = 500;
+const WORD_LIMIT = 100;
 
 /**
  * The interface for a repository for words.
@@ -119,7 +119,7 @@ export class WordRepository extends AbstractRepository<Word> implements IWordRep
             idsInEntities.add(word.id);
         }
         entities.sort((a, b) => a.reading.length - b.reading.length);
-        return entities;
+        return entities.slice(0, WORD_LIMIT);
     }
 
     public async findByMeaning(meaning: string, options?: IRepositoryOptions): Promise<Word[]> {
